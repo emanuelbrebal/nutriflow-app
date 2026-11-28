@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('description', 200)->nullable();
             $table->time('time');
             $table->boolean('skipped')->default(false);
-            
+
             $table->string('justification', 200)->nullable();
 
             $table->timestamps();

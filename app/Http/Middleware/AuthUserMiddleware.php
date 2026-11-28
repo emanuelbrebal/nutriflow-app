@@ -16,9 +16,10 @@ class AuthUserMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if(!Auth::guard('web')->check()){
+        if (! Auth::guard('web')->check()) {
             return redirect()->route('login.redirect')->with(['error' => 'Você precisa fazer o login para acessar!']);
         }
+
         return $next($request);
     }
 }

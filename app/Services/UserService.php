@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Enums\AccountTypeEnum;
 use App\Enums\StatusEnum;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -19,16 +18,16 @@ class UserService
         $passwordString = $request->input('password');
         $user = Auth::guard('web')->user();
 
-        if (!Hash::check($passwordString, $user->password)) {
+        if (! Hash::check($passwordString, $user->password)) {
             $user->update([
-                'password' => Hash::make($passwordString)
+                'password' => Hash::make($passwordString),
             ]);
+
             return true;
         }
 
         return false;
     }
-
 
     public function deleteAccount()
     {
@@ -37,11 +36,13 @@ class UserService
         if ($user->account_status != StatusEnum::Inactive) {
             $user->update(
                 [
-                    'account_status' => StatusEnum::Inactive
+                    'account_status' => StatusEnum::Inactive,
                 ]
             );
+
             return true;
         }
+
         return false;
     }
 }

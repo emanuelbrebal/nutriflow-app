@@ -3,17 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Enums\NutritionistSpecialtyEnum;
-use App\Http\Controllers\Controller;
 use App\Http\Requests\CodeLinkRequest;
 use App\Http\Requests\NutritionistOnboardingRequest;
 use App\Services\NutritionistService;
 use Exception;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
-use Illuminate\Http\RedirectResponse;
 
 class NutritionistController extends Controller
 {
@@ -21,14 +20,13 @@ class NutritionistController extends Controller
         protected NutritionistService $nutritionistService
     ) {}
 
-
     public function redirectOnboardingForm(): InertiaResponse
     {
         return Inertia::render('Nutritionist/OnboardingForm', [
             'user' => Auth::user(),
             'enums' => [
-                'specialties' => NutritionistSpecialtyEnum::options()
-            ]
+                'specialties' => NutritionistSpecialtyEnum::options(),
+            ],
         ]);
     }
 
@@ -38,12 +36,12 @@ class NutritionistController extends Controller
             DB::beginTransaction();
 
             $userData = [
-                'mobile_number' => $request->mobile_number
+                'mobile_number' => $request->mobile_number,
             ];
 
             $nutritionistData = [
                 'crn' => $request->crn,
-                'specialty' => $request->specialty
+                'specialty' => $request->specialty,
             ];
 
             $this->nutritionistService->updateProfile(
@@ -60,10 +58,10 @@ class NutritionistController extends Controller
                 ->with('success', 'Perfil profissional configurado com sucesso!');
         } catch (\Throwable $e) {
             DB::rollBack();
+
             return redirect()->back()->with('error', 'Ocorreu um erro ao configurar o perfil. Por favor, tente novamente.');
         }
     }
-
 
     public function redirectMyPatients(): InertiaResponse
     {
@@ -75,10 +73,9 @@ class NutritionistController extends Controller
 
         return Inertia::render('Nutritionist/MyPatients', [
             'user' => $user,
-            'patients' => $patients
+            'patients' => $patients,
         ]);
     }
-
 
     public function linkPatient(CodeLinkRequest $request): RedirectResponse
     {
@@ -96,13 +93,11 @@ class NutritionistController extends Controller
             return back()->with('success', "Paciente: {$patientName}, vinculado com sucesso!");
         } catch (Throwable $e) {
             DB::rollBack();
-            $errorMessage = 'Ocorreu um erro inesperado ao tentar vincular o paciente. Tente novamente. Detalhes: ' . $e->getMessage();
+            $errorMessage = 'Ocorreu um erro inesperado ao tentar vincular o paciente. Tente novamente. Detalhes: '.$e->getMessage();
 
             return back()->with('error', $errorMessage);
         }
     }
-
-
 
     public function unlinkPatient(int $patientUserId): RedirectResponse
     {
@@ -110,26 +105,24 @@ class NutritionistController extends Controller
             DB::beginTransaction();
             $this->nutritionistService->unlinkPatient(Auth::user(), $patientUserId);
             DB::commit();
+
             return back()->with('success', 'Paciente removido da sua lista com sucesso.');
         } catch (Exception $e) {
             DB::rollBack();
+
             return back()->with('error', 'Ocorreu um erro inesperado ao remover o paciente. Tente novamente.');
         }
     }
-
-
 
     public function redirectSetNewEvaluation(): InertiaResponse
     {
         return Inertia::render('Nutritionist/EvaluationsForm');
     }
 
-
     public function redirectSetNewDietaryProtocol(): InertiaResponse
     {
         return Inertia::render('Nutritionist/DietBuilder');
     }
-
 
     public function updateMyProfile(Request $request): RedirectResponse
     {
@@ -140,7 +133,7 @@ class NutritionistController extends Controller
 
             $userData = $request->only([
                 'name',
-                'mobile_number'
+                'mobile_number',
             ]);
 
             $nutritionistData = $request->only([
@@ -160,6 +153,7 @@ class NutritionistController extends Controller
             return back()->with('success', 'Perfil atualizado com sucesso!');
         } catch (\Throwable $e) {
             DB::rollBack();
+
             // Logar o erro $e
             return back()->with('error', 'Ocorreu um erro ao atualizar o perfil. Tente novamente.');
         }

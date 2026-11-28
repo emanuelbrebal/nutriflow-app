@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use App\Enums\ObjectivesEnum;
+use Illuminate\Database\Eloquent\Model;
 
 class Protocols extends Model
 {
@@ -14,7 +14,7 @@ class Protocols extends Model
         'end_date',
         'objective',
         'message',
-        'is_active'
+        'is_active',
     ];
 
     protected $casts = [
@@ -32,5 +32,4 @@ class Protocols extends Model
     {
         return $this->hasMany(Meals::class);
     }
-    
 }

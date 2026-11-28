@@ -17,14 +17,14 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
 
             $table->foreignId('linked_nutritionist')
-                ->nullable() 
+                ->nullable()
                 ->constrained('nutritionists')
                 ->onDelete('set null');
 
             $table->date('birth_date')->nullable();
             $table->float('height')->nullable();
             $table->float('weight')->nullable();
-            
+
             $table->integer('biological_sex')->nullable();
             $table->integer('activity_level')->nullable();
             $table->integer('main_objective')->nullable();

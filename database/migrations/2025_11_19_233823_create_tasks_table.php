@@ -13,13 +13,12 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
-            
+
             $table->foreignId('planner_id')->constrained()->onDelete('cascade');
 
             $table->string('description', 50);
             $table->boolean('finished')->default(false);
             $table->date('due_date')->nullable();
-            
 
             $table->timestamps();
         });

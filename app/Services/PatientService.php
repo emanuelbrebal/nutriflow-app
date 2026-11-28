@@ -17,23 +17,23 @@ class PatientService
             ->where('account_type', AccountTypeEnum::Nutritionist)
             ->first();
 
-        if (!$nutritionistUser || $nutritionistUser->account_status == StatusEnum::Inactive) {
+        if (! $nutritionistUser || $nutritionistUser->account_status == StatusEnum::Inactive) {
             return [
                 'success' => false,
                 'type' => 'validation',
-                'message' => 'Este código não pertence a um nutricionista ativo.'
+                'message' => 'Este código não pertence a um nutricionista ativo.',
             ];
         }
 
         $patient = $patientUser->patient;
 
         $patient->update([
-            'linked_nutritionist' => $nutritionistUser->nutritionist->id
+            'linked_nutritionist' => $nutritionistUser->nutritionist->id,
         ]);
 
         return [
             'success' => true,
-            'nutritionist_name' => $nutritionistUser->name
+            'nutritionist_name' => $nutritionistUser->name,
         ];
     }
 
@@ -63,7 +63,7 @@ class PatientService
             'height',
             'weight',
             'main_objective',
-            'activity_level'
+            'activity_level',
         ]);
 
         $user->patient()->updateOrCreate(
@@ -71,7 +71,6 @@ class PatientService
             $patientData
         );
     }
-
 
     private function handleProfilePictureUpload(User $user, UploadedFile $photo): string
     {

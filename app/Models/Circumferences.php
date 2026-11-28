@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Circumferences extends Model
 {
-    protected $table = "circumferences";
+    protected $table = 'circumferences';
 
     protected $fillable = [
         'circ_neck_mm',
@@ -16,12 +16,11 @@ class Circumferences extends Model
         'circ_hip_mm',
         'circ_arm_mm',
         'circ_thigh_mm',
-        'circ_calf_mm'
+        'circ_calf_mm',
     ];
 
     public function physicalEvaluation()
     {
         return $this->belongsTo(PhysicalEvaluations::class);
     }
-
 }

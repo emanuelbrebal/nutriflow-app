@@ -12,7 +12,7 @@ enum NutritionistSpecialtyEnum: int
     case Oncology = 6;
     case Gerontology = 7;
     case PublicHealth = 8;
-    case FoodService = 9; 
+    case FoodService = 9;
 
     public function getLabel(): string
     {
@@ -31,7 +31,7 @@ enum NutritionistSpecialtyEnum: int
 
     public static function options(): array
     {
-        return array_map(fn($case) => [
+        return array_map(fn ($case) => [
             'value' => $case->value,
             'label' => $case->getLabel(),
         ], self::cases());

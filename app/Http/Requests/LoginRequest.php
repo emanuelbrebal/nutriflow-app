@@ -23,7 +23,7 @@ class LoginRequest extends FormRequest
     {
         return [
             'email' => 'required|string|email',
-            'password' => 'required|string'
+            'password' => 'required|string',
         ];
     }
 
@@ -32,7 +32,7 @@ class LoginRequest extends FormRequest
         return [
             'email.required' => 'O campo e-mail é obrigatório.',
             'email.email' => 'Por favor, insira um e-mail válido.',
-            
+
             'password.required' => 'O campo senha é obrigatório.',
         ];
     }

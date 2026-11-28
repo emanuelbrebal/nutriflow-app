@@ -23,6 +23,7 @@ class AuthPatientMiddleware
             if ($user && $user->account_type == AccountTypeEnum::Patient) {
                 return $next($request);
             }
+
             return redirect()->route('login.redirect')->with(['error' => 'Acesso negado!']);
         }
 

@@ -6,7 +6,6 @@ namespace App\Models;
 use App\Enums\AccountTypeEnum;
 use App\Enums\PlanLevelEnum;
 use App\Enums\StatusEnum;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -31,7 +30,7 @@ class User extends Authenticatable
         'plan_level',
         'account_status',
         'mobile_number',
-        'profile_picture_path'
+        'profile_picture_path',
     ];
 
     /**
@@ -59,10 +58,10 @@ class User extends Authenticatable
             'account_status' => StatusEnum::class,
         ];
     }
-    
+
     protected $appends = [
         'plan_label',
-        'account_type_label'
+        'account_type_label',
     ];
 
     protected static function booted()

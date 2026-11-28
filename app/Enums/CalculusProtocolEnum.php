@@ -10,7 +10,7 @@ enum CalculusProtocolEnum: int
 
     public function getLabel(): string
     {
-         return match($this) {
+        return match ($this) {
             self::Pollock3 => 'Pollock 3 Dobras (Padrão)',
             self::Pollock7 => 'Pollock 7 Dobras (Completo)',
             self::Guedes => 'Guedes (População Brasileira)',

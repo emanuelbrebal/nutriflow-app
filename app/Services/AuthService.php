@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Enums\AccountTypeEnum;
 use App\Enums\PlanLevelEnum;
 use App\Enums\StatusEnum;
 use App\Models\User;

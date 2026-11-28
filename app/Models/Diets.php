@@ -9,7 +9,7 @@ class Diets extends Model
     protected $fillable = [
         'nutritionist_id',
         'title',
-        'description'
+        'description',
     ];
 
     public function nutritionist()

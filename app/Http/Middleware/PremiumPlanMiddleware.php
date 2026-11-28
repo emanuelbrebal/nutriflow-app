@@ -20,6 +20,7 @@ class PremiumPlanMiddleware
         if (Auth::guard('web')->user()->plan_level == PlanLevelEnum::Premium) {
             return $next($request);
         }
+
         return redirect()->route('plans.upgrade')->withMessages(['error' => 'Você precisa fazer o upgrade de seu plano para continuar!']);
     }
 }

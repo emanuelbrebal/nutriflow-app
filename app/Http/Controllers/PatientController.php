@@ -5,9 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ActivityLevelEnum;
 use App\Enums\BiologicalSexEnum;
 use App\Enums\ObjectivesEnum;
-use App\Http\Controllers\LoginController;
 use App\Http\Requests\CodeLinkRequest;
-use App\Http\Requests\OnboardingFillRequest;
 use App\Http\Requests\PatientOnboardingUpdateRequest;
 use App\Services\PatientService;
 use App\Services\UserService;
@@ -31,7 +29,7 @@ class PatientController extends Controller
         $user->load(['patient.activeProtocol.meals']);
 
         return Inertia::render('User/MyDashboard', [
-            'user' => $user
+            'user' => $user,
         ]);
     }
 
@@ -39,7 +37,7 @@ class PatientController extends Controller
     {
         return Inertia::render('User/OnboardingForm', [
             'user' => Auth::user(),
-            'enums' => $this->getEnums()
+            'enums' => $this->getEnums(),
         ]);
     }
 
@@ -59,9 +57,11 @@ class PatientController extends Controller
             $user = $this->userService->getAuthUser();
             $result = $this->patientService->linkNutritionist($user, $request->code);
             DB::commit();
+
             return back()->with('success', "Você foi vinculado ao Dr(a). {$result['nutritionist_name']} com sucesso!");
         } catch (Exception $e) {
             DB::rollBack();
+
             return back()->with('error', 'Erro ao vincular nutricionista. Por favor, verifique o código ou tente novamente.');
         }
     }
@@ -73,9 +73,11 @@ class PatientController extends Controller
             $user = $this->userService->getAuthUser();
             $this->patientService->unlinkNutritionist($user);
             DB::commit();
-            return back()->with('success', "Você não está mais vinculado ao nutricionista. Para continuar usando o sistema, por favor vincule-se a outro nutricionista!");
+
+            return back()->with('success', 'Você não está mais vinculado ao nutricionista. Para continuar usando o sistema, por favor vincule-se a outro nutricionista!');
         } catch (Exception $e) {
             DB::rollBack();
+
             return back()->with('error', 'Erro ao desvincular um nutricionista');
         }
     }
@@ -87,9 +89,11 @@ class PatientController extends Controller
             $user = $this->userService->getAuthUser();
             $this->patientService->updateProfile($user, $request);
             DB::commit();
+
             return redirect()->route('user.my-profile')->with('success', 'Perfil atualizado com sucesso!');
         } catch (Exception $e) {
             DB::rollBack();
+
             return back()->with('error', 'Erro ao preencher formulário onboarding');
         }
     }
@@ -101,9 +105,11 @@ class PatientController extends Controller
             $user = $this->userService->getAuthUser();
             $this->patientService->updateProfile($user, $request);
             DB::commit();
+
             return redirect()->route('user.my-profile')->with('success', 'Perfil atualizado com sucesso!');
         } catch (Exception $e) {
             DB::rollBack();
+
             return back()->with('error', 'Erro ao atualizar o perfil');
         }
     }
@@ -115,9 +121,11 @@ class PatientController extends Controller
             $user = $this->userService->getAuthUser();
             $this->patientService->deactivateAccount($user);
             DB::commit();
+
             return $this->loginController->logout($request);
         } catch (Exception $e) {
             DB::rollBack();
+
             return back()->with(['error', 'Essa conta já está desativada.']);
         }
     }

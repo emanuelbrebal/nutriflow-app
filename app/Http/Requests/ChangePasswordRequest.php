@@ -22,7 +22,7 @@ class ChangePasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'password' => ['required', 'min:6']
+            'password' => ['required', 'min:6'],
         ];
     }
 
@@ -30,7 +30,7 @@ class ChangePasswordRequest extends FormRequest
     {
         return [
             'required' => 'A senha é um campo obrigatório',
-            'min' => 'A senha precisa ter no mínimo 6 caracteres'
+            'min' => 'A senha precisa ter no mínimo 6 caracteres',
         ];
     }
 }

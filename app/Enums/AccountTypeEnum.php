@@ -11,8 +11,8 @@ enum AccountTypeEnum: int
 
     public function getLabel(): string
     {
-       return match ($this) {
-            self::Student => 'Aluno(a)',      
+        return match ($this) {
+            self::Student => 'Aluno(a)',
             self::Nutritionist => 'Nutricionista',
             self::Patient => 'Paciente',
             self::Admin => 'Administrador',
@@ -21,7 +21,7 @@ enum AccountTypeEnum: int
 
     public static function options(): array
     {
-        return array_map(fn($case) => [
+        return array_map(fn ($case) => [
             'value' => $case->value,
             'label' => $case->getLabel(),
         ], self::cases());

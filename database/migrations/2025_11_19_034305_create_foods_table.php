@@ -16,7 +16,7 @@ return new class extends Migration
 
             $table->string('photo_path')->nullable();
             $table->string('name');
-    
+
             $table->float('calories');
             $table->float('carbos');
             $table->float('fats');

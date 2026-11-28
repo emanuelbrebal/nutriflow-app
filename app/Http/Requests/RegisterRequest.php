@@ -2,10 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\AccountTypeEnum;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
-use App\Enums\AccountTypeEnum; 
-use Illuminate\Validation\Rules\Enum; 
+use Illuminate\Validation\Rules\Enum;
 
 class RegisterRequest extends FormRequest
 {
@@ -29,16 +28,17 @@ class RegisterRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'min:2', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'min:6'], 
+            'password' => ['required', 'min:6'],
             'account_type' => ['required', new Enum(AccountTypeEnum::class)],
         ];
     }
+
     public function messages(): array
     {
         return [
             'account_type.required' => "O campo 'Eu sou...' é obrigatório.",
-            
-            'account_type.enum' => 'O tipo de conta selecionado é inválido.', 
+
+            'account_type.enum' => 'O tipo de conta selecionado é inválido.',
 
             'name.required' => "O campo 'Nome Completo' é obrigatório.",
             'name.string' => "O campo 'Nome Completo' deve ser um nome válido.",

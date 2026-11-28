@@ -17,7 +17,7 @@ enum BiologicalSexEnum: int
 
     public static function options(): array
     {
-        return array_map(fn($case) => [
+        return array_map(fn ($case) => [
             'value' => $case->value,
             'label' => $case->getLabel(),
         ], self::cases());

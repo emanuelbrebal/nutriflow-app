@@ -16,9 +16,9 @@ return new class extends Migration
             $table->foreignId('meal_id')->constrained('meals');
             $table->foreignId('food_id')->constrained('foods');
 
-            $table->float('quantity'); 
+            $table->float('quantity');
             $table->string('unit')->default('g');
-            
+
             $table->timestamps();
         });
     }

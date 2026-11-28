@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class SkinFolds extends Model
 {
-    protected $table = "skin_folds";
+    protected $table = 'skin_folds';
 
     protected $fillable = [
         'fold_triceps_mm',

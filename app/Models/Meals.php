@@ -13,7 +13,7 @@ class Meals extends Model
         'time',
         'is_substitute',
         'skipped',
-        'justification'
+        'justification',
     ];
 
     protected $casts = [
