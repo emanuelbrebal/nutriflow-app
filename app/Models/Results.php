@@ -27,6 +27,13 @@ class Results extends Model
 
     protected function casts(): array
     {
-        return ['calculus_protocol' => CalculusProtocolEnum::class];
+        return [
+            'calculus_protocol' => CalculusProtocolEnum::class,
+            'imc' => 'float',
+            'body_fat_percentage' => 'float',
+            'fat_mass' => 'float',
+            'lean_mass' => 'float',
+            'basal_metabolic_rate' => 'float',
+        ];
     }
 }
