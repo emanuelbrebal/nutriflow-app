@@ -9,10 +9,19 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_returns_a_successful_response()
+    public function test_landing_page_responde_200(): void
     {
-        $response = $this->get('/');
+        $this->get('/')->assertOk();
+    }
 
-        $response->assertStatus(200);
+    public function test_helpers_criam_nutricionista_e_paciente_autenticados(): void
+    {
+        $nutritionist = $this->actingAsNutritionist();
+        $this->assertNotNull($nutritionist->nutritionist);
+        $this->assertAuthenticatedAs($nutritionist);
+
+        $patient = $this->actingAsPatient();
+        $this->assertNotNull($patient->patient);
+        $this->assertAuthenticatedAs($patient);
     }
 }
