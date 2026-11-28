@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { PinInput, PinInputGroup, PinInputSlot } from '@/components/ui/pin-input';
-import { router } from '@inertiajs/vue3';
+import { router, usePage } from '@inertiajs/vue3';
 import { AlertCircle, Link2 } from 'lucide-vue-next';
 import { ref } from 'vue';
 import { route } from 'ziggy-js';
@@ -13,6 +14,9 @@ const props = defineProps({
     },
 });
 
+const page = usePage();
+const consentText = (page.props.consentTexts as { nutritionist_access?: string } | undefined)?.nutritionist_access;
+const consent = ref(false);
 const nutriCode = ref<string[]>([]);
 
 const handleLink = () => {
@@ -22,6 +26,7 @@ const handleLink = () => {
         route('user.link-nutritionist.post'),
         {
             code: codeString,
+            consent: consent.value,
         },
         {
             preserveScroll: true,
@@ -80,7 +85,13 @@ const handleLink = () => {
                     </div>
 
                     <div class="flex w-full justify-center gap-1">
-                        <PinInput id="pin-input" v-model="nutriCode" placeholder="○" class="flex items-center gap-2" @complete="handleLink">
+                        <PinInput
+                            id="pin-input"
+                            v-model="nutriCode"
+                            placeholder="○"
+                            class="flex items-center gap-2"
+                            @complete="consent && handleLink()"
+                        >
                             <PinInputGroup>
                                 <PinInputSlot
                                     v-for="(id, index) in 6"
@@ -92,11 +103,18 @@ const handleLink = () => {
                         </PinInput>
                     </div>
 
+                    <div class="flex w-full items-start gap-3">
+                        <Checkbox id="link-consent" :model-value="consent" @update:model-value="(v) => (consent = v === true)" class="mt-1" />
+                        <label for="link-consent" class="text-xs leading-relaxed text-gray-600">
+                            {{ consentText }}
+                        </label>
+                    </div>
+
                     <div class="flex w-full justify-center md:justify-end">
                         <Button
                             class="w-full min-w-[150px] bg-green-600 font-bold text-white transition-all hover:bg-green-700 md:w-auto"
                             @click="handleLink"
-                            :disabled="nutriCode.length < 6"
+                            :disabled="nutriCode.length < 6 || !consent"
                         >
                             Vincular Agora
                         </Button>

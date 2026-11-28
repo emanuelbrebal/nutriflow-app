@@ -5,10 +5,13 @@ namespace App\Http\Controllers;
 use App\Enums\AccountTypeEnum;
 use App\Enums\ActivityLevelEnum;
 use App\Enums\BiologicalSexEnum;
+use App\Enums\ConsentTypeEnum;
 use App\Enums\NutritionistSpecialtyEnum;
 use App\Enums\ObjectivesEnum;
 use App\Http\Requests\ChangePasswordRequest;
 use App\Services\AuthService;
+use App\Services\ConsentService;
+use App\Services\PatientService;
 use App\Services\UserService;
 use Exception;
 use Illuminate\Http\Request;
@@ -17,7 +20,7 @@ use Inertia\Inertia;
 
 class UserController extends Controller
 {
-    public function __construct(private UserService $userService, private AuthService $authService) {}
+    public function __construct(private UserService $userService, private AuthService $authService, private PatientService $patientService) {}
 
     public function redirectMyProfile()
     {
@@ -34,9 +37,20 @@ class UserController extends Controller
 
         $user->load(['patient.nutritionist.user']);
 
+        $consents = app(ConsentService::class);
+
         return Inertia::render('User/MyProfile', [
             'user' => $user,
             'enums' => $this->getEnums(),
+            'linkRequests' => $this->patientService->openLinkRequests($user)->map(fn ($r) => [
+                'id' => $r->id,
+                'nutritionist_name' => $r->nutritionist->user->name,
+                'nutritionist_crn' => $r->nutritionist->crn,
+                'expires_at' => $r->expires_at->toIso8601String(),
+            ])->values(),
+            'consentTexts' => [
+                'nutritionist_access' => $consents->text(ConsentTypeEnum::NutritionistAccess),
+            ],
         ]);
     }
 

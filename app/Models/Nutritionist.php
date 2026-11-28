@@ -44,6 +44,11 @@ class Nutritionist extends Model
         return $this->hasMany(PhysicalEvaluations::class);
     }
 
+    public function linkRequests()
+    {
+        return $this->hasMany(LinkRequest::class);
+    }
+
     public function protocols()
     {
         return $this->hasMany(Protocols::class);

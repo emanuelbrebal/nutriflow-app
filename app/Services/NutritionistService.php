@@ -3,7 +3,10 @@
 namespace App\Services;
 
 use App\Enums\AccountTypeEnum;
+use App\Enums\ConsentTypeEnum;
+use App\Enums\LinkRequestStatusEnum;
 use App\Enums\StatusEnum;
+use App\Models\LinkRequest;
 use App\Models\Patient;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
@@ -29,48 +32,42 @@ class NutritionistService
         );
     }
 
-    public function linkPatient(User $nutritionistUser, string $patientIdentifier): array
+    /**
+     * Fluxo A: o nutricionista informa o código do paciente. Cria um pedido pendente;
+     * o vínculo só existe depois do aceite do paciente. Toda falha devolve a mesma
+     * mensagem, para não revelar se o código existe, está vinculado ou inativo.
+     */
+    public function requestLink(User $nutritionistUser, string $code): array
     {
-        $patientUser = User::Where('user_code', $patientIdentifier)
+        $fail = ['success' => false, 'message' => ConsentService::INVALID_CODE_MESSAGE];
+
+        $nutritionist = $nutritionistUser->nutritionist;
+        $patientUser = User::where('user_code', strtoupper($code))
             ->where('account_type', AccountTypeEnum::Patient)
+            ->where('account_status', StatusEnum::Active->value)
             ->first();
 
-        if (! $patientUser) {
-            return [
-                'success' => false,
-                'message' => 'Paciente não encontrado com este código.',
-            ];
+        $patient = $patientUser?->patient;
+
+        if (! $nutritionist || ! $patient || $patient->linked_nutritionist !== null) {
+            return $fail;
         }
 
-        if (! $patientUser->patient) {
-            return [
-                'success' => false,
-                'message' => 'Este usuário ainda não completou o perfil de paciente.',
-            ];
+        $request = LinkRequest::where('nutritionist_id', $nutritionist->id)
+            ->where('patient_id', $patient->id)
+            ->open()
+            ->first();
+
+        if (! $request) {
+            LinkRequest::create([
+                'nutritionist_id' => $nutritionist->id,
+                'patient_id' => $patient->id,
+                'status' => LinkRequestStatusEnum::Pending,
+                'expires_at' => now()->addDays((int) config('consent.link_request_days', 7)),
+            ]);
         }
 
-        if ($patientUser->patient->linked_nutritionist && $patientUser->patient->linked_nutritionist !== $nutritionistUser->nutritionist->id) {
-            return [
-                'success' => false,
-                'message' => 'Este paciente já está vinculado a outro profissional.',
-            ];
-        }
-
-        if ($patientUser->patient->linked_nutritionist === $nutritionistUser->nutritionist->id) {
-            return [
-                'success' => false,
-                'message' => 'Este paciente já faz parte da sua lista.',
-            ];
-        }
-
-        $patientUser->patient->update([
-            'linked_nutritionist' => $nutritionistUser->nutritionist->id,
-        ]);
-
-        return [
-            'success' => true,
-            'patient_name' => $patientUser->name,
-        ];
+        return ['success' => true];
     }
 
     public function unlinkPatient(User $nutritionistUser, int $patientId): array
@@ -87,6 +84,7 @@ class NutritionistService
         }
 
         $patient->update(['linked_nutritionist' => null]);
+        app(ConsentService::class)->revoke($patient->user, ConsentTypeEnum::NutritionistAccess);
 
         return [
             'success' => true,
@@ -100,7 +98,11 @@ class NutritionistService
             return false;
         }
 
-        Patient::where('linked_nutritionist', $user->nutritionist->id)->update(['linked_nutritionist' => null]);
+        $consents = app(ConsentService::class);
+        Patient::with('user')->where('linked_nutritionist', $user->nutritionist->id)->get()->each(function (Patient $patient) use ($consents) {
+            $patient->update(['linked_nutritionist' => null]);
+            $consents->revoke($patient->user, ConsentTypeEnum::NutritionistAccess);
+        });
 
         $user->update(['account_status' => StatusEnum::Inactive]);
 

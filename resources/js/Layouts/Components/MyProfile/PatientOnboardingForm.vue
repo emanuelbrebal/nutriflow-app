@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Field, FieldDescription, FieldGroup, FieldLabel, FieldLegend, FieldSeparator, FieldSet } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -12,6 +13,7 @@ interface SelectOption {
 }
 
 interface PageEnums {
+    consentText: string;
     enums: {
         objectives: SelectOption[];
         activity_levels: SelectOption[];
@@ -32,6 +34,7 @@ const form = useForm({
     weight: '',
     main_objective: null as string | number | null,
     activity_level: null as string | number | null,
+    consent: false,
 });
 
 const handleFileChange = (e: Event) => {
@@ -220,8 +223,22 @@ const submit = () => {
                     </div>
                 </FieldSet>
 
+                <div class="rounded-lg border border-gray-200 bg-gray-50 p-4">
+                    <div class="flex items-start gap-3">
+                        <Checkbox id="consent" :model-value="form.consent" @update:model-value="(v) => (form.consent = v === true)" class="mt-1" />
+                        <label for="consent" class="text-sm leading-relaxed text-gray-700">
+                            {{ page.props.consentText }}
+                        </label>
+                    </div>
+                    <p v-if="form.errors.consent" class="mt-2 text-xs text-red-500">{{ form.errors.consent }}</p>
+                </div>
+
                 <div class="flex justify-end pt-4">
-                    <Button type="submit" :disabled="form.processing" class="bg-green-600 px-8 font-bold text-white hover:bg-green-700">
+                    <Button
+                        type="submit"
+                        :disabled="form.processing || !form.consent"
+                        class="bg-green-600 px-8 font-bold text-white hover:bg-green-700"
+                    >
                         <span v-if="form.processing">Salvando...</span>
                         <span v-else>Salvar Perfil</span>
                     </Button>

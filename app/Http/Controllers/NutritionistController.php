@@ -80,22 +80,17 @@ class NutritionistController extends Controller
     public function linkPatient(CodeLinkRequest $request): RedirectResponse
     {
         try {
-            DB::beginTransaction();
-            $result = $this->nutritionistService->linkPatient(
-                Auth::user(),
-                $request->input('code')
-            );
+            $result = $this->nutritionistService->requestLink(Auth::user(), $request->input('code'));
 
-            $patientName = $result['patient_name'] ?? 'Nome Desconhecido';
+            if (! $result['success']) {
+                return back()->with('error', $result['message']);
+            }
 
-            DB::commit();
+            return back()->with('success', 'Pedido de vínculo enviado. O paciente aparecerá na sua lista depois de aceitar.');
+        } catch (\Throwable $e) {
+            report($e);
 
-            return back()->with('success', "Paciente: {$patientName}, vinculado com sucesso!");
-        } catch (Throwable $e) {
-            DB::rollBack();
-            $errorMessage = 'Ocorreu um erro inesperado ao tentar vincular o paciente. Tente novamente. Detalhes: '.$e->getMessage();
-
-            return back()->with('error', $errorMessage);
+            return back()->with('error', 'Ocorreu um erro inesperado ao tentar vincular o paciente. Tente novamente.');
         }
     }
 
