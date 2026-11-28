@@ -14,9 +14,11 @@ return new class extends Migration
     {
         Schema::create('protocols', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('patient_id')->constrained('patients');
+            $table->foreignId('patient_id')->constrained('patients')->cascadeOnDelete();
 
-            $table->foreignId('diet_id')->constrained('diets');
+            $table->foreignId('nutritionist_id')->nullable()->constrained('nutritionists')->nullOnDelete();
+
+            $table->string('title');
 
             $table->date('start_date');
             $table->date('end_date');

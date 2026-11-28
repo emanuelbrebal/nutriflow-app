@@ -11,14 +11,9 @@ class Results extends Model
         'imc',
         'body_fat_percentage',
         'fat_mass',
-        'light_mass',
+        'lean_mass',
         'basal_metabolic_rate',
     ];
-
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
 
     public function physicalEvaluation()
     {

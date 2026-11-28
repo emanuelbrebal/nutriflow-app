@@ -2,12 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Meals extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'protocol_id',
+        'order',
         'title',
         'description',
         'time',
@@ -28,7 +32,8 @@ class Meals extends Model
 
     public function foods()
     {
-        return $this->belongsToMany(Foods::class, 'meals_foods')
+        return $this->belongsToMany(Foods::class, 'meals_foods', 'meal_id', 'food_id')
+            ->using(MealFoods::class)
             ->withPivot(['quantity', 'unit'])
             ->withTimestamps();
     }

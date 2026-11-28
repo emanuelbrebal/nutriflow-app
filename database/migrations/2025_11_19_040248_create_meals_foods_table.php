@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('meals_foods', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('meal_id')->constrained('meals');
+            $table->foreignId('meal_id')->constrained('meals')->cascadeOnDelete();
             $table->foreignId('food_id')->constrained('foods');
 
             $table->float('quantity');
