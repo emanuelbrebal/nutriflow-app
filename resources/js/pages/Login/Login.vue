@@ -1,61 +1,57 @@
 <script setup>
-import { useForm, Link } from "@inertiajs/vue3";
 import AuthLayout from '@/Layouts/AuthLayout.vue';
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Link, useForm } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
 
 const form = useForm({
-  email: '',
-  password: '',
+    email: '',
+    password: '',
 });
 
 const submit = () => {
-  form.post(route('login.post'), {
-    onError: () => form.reset('password'),
-  });
+    form.post(route('login.post'), {
+        onError: () => form.reset('password'),
+    });
 };
 
 defineOptions({
-  layout: AuthLayout,
+    layout: AuthLayout,
 });
 </script>
 
 <template>
-  <div class="min-h-[50vh] flex flex-col justify-center">
-    <h2 class="text-2xl font-bold mb-8 text-center">Acessar conta</h2>
+    <div class="flex min-h-[50vh] flex-col justify-center">
+        <h2 class="mb-8 text-center text-2xl font-bold">Acessar conta</h2>
 
-    <form class="space-y-4" @submit.prevent="submit">
+        <form class="space-y-4" @submit.prevent="submit">
+            <div>
+                <Label class="mb-2" for="email">E-mail</Label>
+                <Input id="email" type="email" placeholder="seu@email.com" v-model="form.email" autocomplete="username" />
+                <div v-if="form.errors.email" class="mt-1 text-sm text-red-500">
+                    {{ form.errors.email }}
+                </div>
+            </div>
 
-      <div>
-        <Label class="mb-2" for="email">E-mail</Label>
-        <Input id="email" type="email" placeholder="seu@email.com" v-model="form.email" autocomplete="username" />
-        <div v-if="form.errors.email" class="text-red-500 text-sm mt-1">
-          {{ form.errors.email }}
-        </div>
-      </div>
+            <div>
+                <Label class="mb-2" for="password">Senha</Label>
+                <Input id="password" type="password" placeholder="********" v-model="form.password" autocomplete="current-password" />
+                <div v-if="form.errors.password" class="mt-1 text-sm text-red-500">
+                    {{ form.errors.password }}
+                </div>
+            </div>
 
-      <div>
-        <Label class="mb-2" for="password">Senha</Label>
-        <Input id="password" type="password" placeholder="********" v-model="form.password"
-          autocomplete="current-password" />
-        <div v-if="form.errors.password" class="text-red-500 text-sm mt-1">
-          {{ form.errors.password }}
-        </div>
-      </div>
+            <Button class="mt-4 w-full" type="submit" :disabled="form.processing">
+                <span v-if="form.processing">Entrando...</span>
+                <span v-else>Entrar</span>
+            </Button>
+        </form>
 
-      <Button class="w-full mt-4" type="submit" :disabled="form.processing">
-        <span v-if="form.processing">Entrando...</span>
-        <span v-else>Entrar</span>
-      </Button>
-    </form>
-
-    <p class="mt-6 text-sm text-gray-500 text-center">
-      Não tem conta?
-      <Link :href="route('register.redirect')" class="font-bold text-green-500 hover:underline">
-      Cadastre-se
-      </Link>
-    </p>
-  </div>
+        <p class="mt-6 text-center text-sm text-gray-500">
+            Não tem conta?
+            <Link :href="route('register.redirect')" class="font-bold text-green-500 hover:underline"> Cadastre-se </Link>
+        </p>
+    </div>
 </template>

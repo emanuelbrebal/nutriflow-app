@@ -17,7 +17,7 @@ export type AppPageProps<T extends Record<string, unknown> = Record<string, unkn
 };
 
 export interface User {
-  id: number;
+    id: number;
     name: string;
     email: string;
     email_verified_at: string | null;
@@ -31,7 +31,7 @@ export interface User {
     plan_level: number;
     account_status: number;
 
-    birth_date: string; 
+    birth_date: string;
     height: number;
     weight: number;
     biological_sex: string;

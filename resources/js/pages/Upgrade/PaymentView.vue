@@ -5,7 +5,6 @@ defineOptions({
 });
 
 import Payment from '@/Layouts/Components/Plans/Payment.vue';
-
 </script>
 
 <template>
