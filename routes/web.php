@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\EvaluationController;
+use App\Http\Controllers\FoodController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\NutritionistController;
 use App\Http\Controllers\PatientController;
+use App\Http\Controllers\ProtocolController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\AuthNutritionistMiddleware;
 use App\Http\Middleware\AuthPatientMiddleware;
@@ -31,6 +33,8 @@ Route::middleware(AuthUserMiddleware::class)->group(function () {
     Route::get('/upgrade-plan', function () {
         return Inertia::render('Upgrade/UpgradePlan');
     })->name('plans.upgrade');
+
+    Route::get('/foods/search', [FoodController::class, 'search'])->name('foods.search');
 
     Route::post('/logout-post', [LoginController::class, 'logout'])->name('logout');
 
@@ -72,6 +76,8 @@ Route::middleware(AuthUserMiddleware::class)->group(function () {
                     Route::get('/patients/{patient}/evaluations/create', 'create')->middleware('can:treat,patient')->name('nutritionist.evaluations.create');
                     Route::post('/patients/{patient}/evaluations', 'store')->middleware('can:treat,patient')->name('nutritionist.evaluations.store');
                 });
+
+                Route::post('/patients/{patient}/protocols', [ProtocolController::class, 'store'])->middleware('can:treat,patient')->name('nutritionist.protocols.store');
 
                 Route::get('/patients/{patient}/new-dietary-protocol', 'redirectSetNewDietaryProtocol')->middleware('can:treat,patient')->name('nutritionist.redirect.diet_builder');
             });
