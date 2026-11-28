@@ -131,7 +131,7 @@ class LinkRequestFlowTest extends TestCase
         $this->post(route('nutritionist.link-patient'), ['code' => $patient->user_code]);
         $this->actingAs($patient)->post(route('user.link-request.accept', LinkRequest::firstOrFail()));
 
-        $this->actingAs($nutri)->post(route('nutritionist.unlink-patient', $patient->id));
+        $this->actingAs($nutri)->post(route('nutritionist.unlink-patient', $patient->patient->id));
 
         $this->assertNull($patient->patient->fresh()->linked_nutritionist);
         $this->assertNotNull(Consent::where('user_id', $patient->id)->firstOrFail()->revoked_at);

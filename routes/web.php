@@ -60,10 +60,10 @@ Route::middleware(AuthUserMiddleware::class)->group(function () {
                 Route::post('/user/update', 'updateMyProfile')->name('nutritionist.update.post');
                 Route::get('/my-patients', 'redirectMyPatients')->name('nutritionist.my-patients');
                 Route::post('/link-patient', 'linkPatient')->middleware('throttle:link-code')->name('nutritionist.link-patient');
-                Route::post('/unlink-patient/{patientUserId}', 'unlinkPatient')->name('nutritionist.unlink-patient');
+                Route::post('/unlink-patient/{patient}', 'unlinkPatient')->middleware('can:unlink,patient')->name('nutritionist.unlink-patient');
 
-                Route::get('/set-new-evaluation', 'redirectSetNewEvaluation')->name('nutritionist.redirect.set_new_evaluation');
-                Route::get('/set-new-dietary-protocol', 'redirectSetNewDietaryProtocol')->name('nutritionist.redirect.diet_builder');
+                Route::get('/patients/{patient}/new-evaluation', 'redirectSetNewEvaluation')->middleware('can:treat,patient')->name('nutritionist.redirect.set_new_evaluation');
+                Route::get('/patients/{patient}/new-dietary-protocol', 'redirectSetNewDietaryProtocol')->middleware('can:treat,patient')->name('nutritionist.redirect.diet_builder');
             });
         });
     });

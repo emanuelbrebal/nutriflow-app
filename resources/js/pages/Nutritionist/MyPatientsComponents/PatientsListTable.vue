@@ -70,7 +70,7 @@ const getInitials = (name: string) => {
                     <TableCell class="text-center">
                         <div class="flex flex-col items-center gap-1">
                             <Button as-child size="sm" class="h-8 w-full max-w-[100px] bg-orange-400 text-white hover:bg-orange-500">
-                                <Link :href="route('nutritionist.redirect.diet_builder', { patientId: patient.id })">
+                                <Link :href="route('nutritionist.redirect.diet_builder', { patient: patient.id })">
                                     <FileText class="mr-1.5 h-3 w-3" />
                                     Dietas
                                 </Link>
@@ -84,7 +84,7 @@ const getInitials = (name: string) => {
                     <TableCell class="text-center">
                         <div class="flex flex-col items-center gap-1">
                             <Button as-child size="sm" class="h-8 w-full max-w-[100px] bg-blue-400 text-white hover:bg-blue-500">
-                                <Link :href="route('nutritionist.redirect.set_new_evaluation', { patientId: patient.id })">
+                                <Link :href="route('nutritionist.redirect.set_new_evaluation', { patient: patient.id })">
                                     <Activity class="mr-1.5 h-3 w-3" />
                                     Avaliar
                                 </Link>

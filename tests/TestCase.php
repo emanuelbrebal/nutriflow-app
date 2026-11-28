@@ -3,11 +3,12 @@
 namespace Tests;
 
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Tests\Concerns\BuildsAccessMatrix;
 use Tests\Concerns\CreatesUsers;
 
 abstract class TestCase extends BaseTestCase
 {
-    use CreatesUsers;
+    use BuildsAccessMatrix, CreatesUsers;
 
     protected function setUp(): void
     {

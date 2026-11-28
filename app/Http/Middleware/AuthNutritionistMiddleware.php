@@ -23,6 +23,6 @@ class AuthNutritionistMiddleware
             return $next($request);
         }
 
-        return redirect()->back()->with(['error' => 'Acesso negado!']);
+        abort(403, 'Acesso negado!');
     }
 }
