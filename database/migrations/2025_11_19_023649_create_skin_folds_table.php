@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('skin_folds', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('physical_evaluation_id')->constrained('physical_evaluations')->onDelete('cascade')->unique();
+            $table->foreignId('physical_evaluation_id')->unique()->constrained('physical_evaluations')->onDelete('cascade');
 
             $table->float('fold_triceps_mm')->nullable();
             $table->float('fold_biceps_mm')->nullable();

@@ -14,16 +14,16 @@ return new class extends Migration
         Schema::create('circumferences', function (Blueprint $table) {
             $table->id();
 
-            $table->foreignId('physical_evaluation_id')->constrained('physical_evaluations')->onDelete('cascade')->unique();
+            $table->foreignId('physical_evaluation_id')->unique()->constrained('physical_evaluations')->onDelete('cascade');
 
-            $table->float('circ_neck_mm')->nullable();
-            $table->float('circ_chest_mm')->nullable();
-            $table->float('circ_waist_mm')->nullable();
-            $table->float('circ_abdomen_mm')->nullable();
-            $table->float('circ_hip_mm')->nullable();
-            $table->float('circ_arm_mm')->nullable();
-            $table->float('circ_thigh_mm')->nullable();
-            $table->float('circ_calf_mm')->nullable();
+            $table->float('circ_neck_cm')->nullable();
+            $table->float('circ_chest_cm')->nullable();
+            $table->float('circ_waist_cm')->nullable();
+            $table->float('circ_abdomen_cm')->nullable();
+            $table->float('circ_hip_cm')->nullable();
+            $table->float('circ_arm_cm')->nullable();
+            $table->float('circ_thigh_cm')->nullable();
+            $table->float('circ_calf_cm')->nullable();
 
             $table->timestamps();
         });

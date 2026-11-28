@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('meal_logs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
 
-            $table->foreignId('meal_id')->nullable()->constrained('meals');
+            $table->foreignId('meal_id')->nullable()->constrained('meals')->nullOnDelete();
 
             $table->dateTime('eaten_at');
 

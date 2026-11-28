@@ -16,6 +16,8 @@ return new class extends Migration
 
             $table->foreignId('physical_evaluation_id')->constrained()->onDelete('cascade');
 
+            $table->unsignedTinyInteger('calculus_protocol')->nullable(); // CalculusProtocolEnum
+
             $table->float('imc');
             $table->float('body_fat_percentage');
             $table->float('fat_mass');
