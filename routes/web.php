@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EvaluationController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\NutritionistController;
 use App\Http\Controllers\PatientController;
@@ -66,7 +67,12 @@ Route::middleware(AuthUserMiddleware::class)->group(function () {
                 Route::post('/link-patient', 'linkPatient')->middleware('throttle:link-code')->name('nutritionist.link-patient');
                 Route::post('/unlink-patient/{patient}', 'unlinkPatient')->middleware('can:unlink,patient')->name('nutritionist.unlink-patient');
 
-                Route::get('/patients/{patient}/new-evaluation', 'redirectSetNewEvaluation')->middleware('can:treat,patient')->name('nutritionist.redirect.set_new_evaluation');
+                Route::controller(EvaluationController::class)->group(function () {
+                    Route::get('/patients/{patient}/evaluations', 'index')->middleware('can:view,patient')->name('nutritionist.evaluations.index');
+                    Route::get('/patients/{patient}/evaluations/create', 'create')->middleware('can:treat,patient')->name('nutritionist.evaluations.create');
+                    Route::post('/patients/{patient}/evaluations', 'store')->middleware('can:treat,patient')->name('nutritionist.evaluations.store');
+                });
+
                 Route::get('/patients/{patient}/new-dietary-protocol', 'redirectSetNewDietaryProtocol')->middleware('can:treat,patient')->name('nutritionist.redirect.diet_builder');
             });
         });

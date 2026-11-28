@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Importações de componentes de UI
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,25 +7,67 @@ import Textarea from '@/components/ui/textarea/Textarea.vue';
 
 import Metrics from '@/Layouts/Components/Nutritionist/NewEvaluation/Metrics.vue';
 import ProfessionalLayout from '@/Layouts/ProfessionalLayout.vue';
+import { Link, useForm } from '@inertiajs/vue3';
+import { route } from 'ziggy-js';
+
 defineOptions({
     layout: ProfessionalLayout,
 });
 
-const data_atual = new Date();
+const props = defineProps<{
+    patient: { id: number; name: string; weight: number | null; height: number | null; profile_complete: boolean };
+    skinfoldSites: { key: string; label: string }[];
+    today: string;
+}>();
 
-const dia = data_atual.getDay();
-const mes = data_atual.getMonth() + 1;
-const ano = data_atual.getFullYear();
+const form = useForm<Record<string, any>>({
+    evaluation_date: props.today,
+    weight_kg: props.patient.weight ?? '',
+    height_cm: props.patient.height ?? '',
+    calculus_protocol: 1,
+    observations: '',
+    circ_neck_cm: '',
+    circ_chest_cm: '',
+    circ_waist_cm: '',
+    circ_abdomen_cm: '',
+    circ_hip_cm: '',
+    circ_arm_cm: '',
+    circ_thigh_cm: '',
+    circ_calf_cm: '',
+    fold_triceps_mm: '',
+    fold_biceps_mm: '',
+    fold_subscapular_mm: '',
+    fold_chest_mm: '',
+    fold_midaxillary_mm: '',
+    fold_suprailiac_mm: '',
+    fold_abdominal_mm: '',
+    fold_thigh_mm: '',
+    fold_calf_mm: '',
+});
 
-const data_de_hoje = `${dia}/${mes}/${ano}`;
+const submit = () => {
+    form.post(route('nutritionist.evaluations.store', { patient: props.patient.id }), { preserveScroll: true });
+};
 </script>
 
 <template>
-    <div class="h-full p-4 md:p-6">
-        <div class="mb-6 flex items-center justify-between">
-            <h1 class="text-3xl font-bold">Registrar Nova Avaliação</h1>
-            <Button>Salvar Avaliação</Button>
+    <form class="h-full p-4 md:p-6" @submit.prevent="submit">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-2">
+            <div>
+                <h1 class="text-3xl font-bold">Registrar Nova Avaliação</h1>
+                <p class="text-gray-600">Paciente: {{ patient.name }}</p>
+            </div>
+            <div class="flex gap-2">
+                <Button as-child variant="outline" type="button">
+                    <Link :href="route('nutritionist.evaluations.index', { patient: patient.id })">Ver histórico</Link>
+                </Button>
+                <Button type="submit" :disabled="form.processing">Salvar Avaliação</Button>
+            </div>
         </div>
+
+        <p v-if="!patient.profile_complete" class="mb-4 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+            O paciente ainda não informou sexo biológico e data de nascimento no perfil. Esses dados são necessários para calcular a avaliação.
+        </p>
 
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <main class="space-y-4 lg:col-span-2">
@@ -36,62 +77,37 @@ const data_de_hoje = `${dia}/${mes}/${ano}`;
                     </CardHeader>
                     <CardContent class="grid grid-cols-1 gap-4 md:grid-cols-3">
                         <div class="space-y-2">
-                            <Label for="assessment_date">Data da Avaliação</Label>
-                            <Input id="assessment_date" type="date" :value="data_de_hoje" />
+                            <Label for="evaluation_date">Data da Avaliação</Label>
+                            <Input id="evaluation_date" name="evaluation_date" type="date" v-model="form.evaluation_date" />
+                            <p v-if="form.errors.evaluation_date" class="text-xs text-red-500">{{ form.errors.evaluation_date }}</p>
                         </div>
                         <div class="space-y-2">
-                            <Label for="weight">Peso (kg)</Label>
-                            <Input id="weight" type="number" step="0.1" value="70.5" />
+                            <Label for="weight_kg">Peso (kg)</Label>
+                            <Input id="weight_kg" name="weight_kg" type="number" step="0.1" v-model="form.weight_kg" />
+                            <p v-if="form.errors.weight_kg" class="text-xs text-red-500">{{ form.errors.weight_kg }}</p>
                         </div>
                         <div class="space-y-2">
-                            <Label for="height">Altura (cm)</Label>
-                            <Input id="height" type="number" value="175" />
+                            <Label for="height_cm">Altura (cm)</Label>
+                            <Input id="height_cm" name="height_cm" type="number" step="0.1" v-model="form.height_cm" />
+                            <p v-if="form.errors.height_cm" class="text-xs text-red-500">{{ form.errors.height_cm }}</p>
                         </div>
                     </CardContent>
                 </Card>
-                <Metrics />
+                <Metrics :form="form" :sites="skinfoldSites" />
             </main>
 
             <aside class="grid gap-4 lg:col-span-1">
-                <Card class="sticky top-6">
-                    <CardHeader>
-                        <CardTitle>Resultados (Calculado)</CardTitle>
-                    </CardHeader>
-                    <CardContent class="space-y-4">
-                        <div class="flex items-baseline justify-between">
-                            <span class="text-gray-600">IMC:</span>
-                            <span class="text-2xl font-bold">22.9</span>
-                        </div>
-                        <div class="flex items-baseline justify-between">
-                            <span class="text-gray-600">% de Gordura:</span>
-                            <span class="text-2xl font-bold text-blue-600">21.5%</span>
-                        </div>
-                        <div class="flex items-baseline justify-between">
-                            <span class="text-gray-600">Massa Gorda (kg):</span>
-                            <span class="text-2xl font-bold">15.1 kg</span>
-                        </div>
-                        <div class="flex items-baseline justify-between">
-                            <span class="text-gray-600">Massa Magra (kg):</span>
-                            <span class="text-2xl font-bold text-green-600">55.4 kg</span>
-                        </div>
-                        <div class="flex items-baseline justify-between">
-                            <span class="text-gray-600">TMB (kcal):</span>
-                            <span class="text-2xl font-bold">1650 kcal</span>
-                        </div>
-                    </CardContent>
-                </Card>
                 <Card>
                     <CardHeader>
                         <CardTitle>Observações</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <Textarea
-                            placeholder="Digite as observações da consulta..."
-                            value="Paciente relata boa adesão à dieta. Sentiu melhora na disposição. Aumentar foco em hidratação."
-                        />
+                        <Textarea v-model="form.observations" name="observations" placeholder="Digite as observações da consulta..." />
+                        <p v-if="form.errors.observations" class="mt-1 text-xs text-red-500">{{ form.errors.observations }}</p>
                     </CardContent>
                 </Card>
+                <p class="text-sm text-gray-500">Os resultados (IMC, % de gordura, massas e TMB) são calculados ao salvar e aparecem no histórico.</p>
             </aside>
         </div>
-    </div>
+    </form>
 </template>

@@ -84,7 +84,7 @@ const getInitials = (name: string) => {
                     <TableCell class="text-center">
                         <div class="flex flex-col items-center gap-1">
                             <Button as-child size="sm" class="h-8 w-full max-w-[100px] bg-blue-400 text-white hover:bg-blue-500">
-                                <Link :href="route('nutritionist.redirect.set_new_evaluation', { patient: patient.id })">
+                                <Link :href="route('nutritionist.evaluations.create', { patient: patient.id })">
                                     <Activity class="mr-1.5 h-3 w-3" />
                                     Avaliar
                                 </Link>
