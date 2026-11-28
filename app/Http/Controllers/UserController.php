@@ -55,6 +55,8 @@ class UserController extends Controller
             $changed = $this->userService->changePassword($request);
             DB::commit();
             if ($changed) {
+                $request->session()->regenerate();
+
                 return redirect()->back()->with(['success' => 'Senha alterada com suceso!']);
             }
 

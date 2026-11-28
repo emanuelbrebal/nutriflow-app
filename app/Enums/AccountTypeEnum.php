@@ -19,6 +19,30 @@ enum AccountTypeEnum: int
         };
     }
 
+    /**
+     * Tipos de conta que podem ser criados por cadastro público.
+     *
+     * @return list<self>
+     */
+    public static function registrable(): array
+    {
+        return [self::Patient, self::Nutritionist];
+    }
+
+    /** @return list<int> */
+    public static function registrableValues(): array
+    {
+        return array_map(fn (self $case) => $case->value, self::registrable());
+    }
+
+    public static function registrableOptions(): array
+    {
+        return array_map(fn (self $case) => [
+            'value' => $case->value,
+            'label' => $case->getLabel(),
+        ], self::registrable());
+    }
+
     public static function options(): array
     {
         return array_map(fn ($case) => [

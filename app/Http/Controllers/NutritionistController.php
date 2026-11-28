@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Enums\NutritionistSpecialtyEnum;
 use App\Http\Requests\CodeLinkRequest;
 use App\Http\Requests\NutritionistOnboardingRequest;
+use App\Http\Requests\NutritionistProfileUpdateRequest;
 use App\Services\NutritionistService;
 use Exception;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
@@ -124,27 +124,17 @@ class NutritionistController extends Controller
         return Inertia::render('Nutritionist/DietBuilder');
     }
 
-    public function updateMyProfile(Request $request): RedirectResponse
+    public function updateMyProfile(NutritionistProfileUpdateRequest $request): RedirectResponse
     {
-        // Se o Request não for um FormRequest, a validação deve ser feita aqui ou no Service.
-        // Assumimos que o Service lida com a validação ou que um FormRequest foi omitido.
         try {
             DB::beginTransaction();
 
-            $userData = $request->only([
-                'name',
-                'mobile_number',
-            ]);
-
-            $nutritionistData = $request->only([
-                'crn',
-                'specialty',
-            ]);
+            $data = $request->validated();
 
             $this->nutritionistService->updateProfile(
                 Auth::user(),
-                $userData,
-                $nutritionistData,
+                ['name' => $data['name'], 'mobile_number' => $data['mobile_number']],
+                ['crn' => $data['crn'], 'specialty' => $data['specialty']],
                 $request->file('profile_picture')
             );
 
@@ -153,8 +143,8 @@ class NutritionistController extends Controller
             return back()->with('success', 'Perfil atualizado com sucesso!');
         } catch (\Throwable $e) {
             DB::rollBack();
+            report($e);
 
-            // Logar o erro $e
             return back()->with('error', 'Ocorreu um erro ao atualizar o perfil. Tente novamente.');
         }
     }

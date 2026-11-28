@@ -4,7 +4,8 @@ namespace App\Http\Requests;
 
 use App\Enums\AccountTypeEnum;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rules\Enum;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class RegisterRequest extends FormRequest
 {
@@ -28,8 +29,8 @@ class RegisterRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'min:2', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'min:6'],
-            'account_type' => ['required', new Enum(AccountTypeEnum::class)],
+            'password' => ['required', 'string', Password::min(8)],
+            'account_type' => ['required', Rule::in(AccountTypeEnum::registrableValues())],
         ];
     }
 
@@ -38,7 +39,7 @@ class RegisterRequest extends FormRequest
         return [
             'account_type.required' => "O campo 'Eu sou...' é obrigatório.",
 
-            'account_type.enum' => 'O tipo de conta selecionado é inválido.',
+            'account_type.in' => 'O tipo de conta selecionado é inválido.',
 
             'name.required' => "O campo 'Nome Completo' é obrigatório.",
             'name.string' => "O campo 'Nome Completo' deve ser um nome válido.",
@@ -52,7 +53,7 @@ class RegisterRequest extends FormRequest
 
             'password.required' => 'Por favor, informe sua senha.',
             'password.confirmed' => 'A confirmação da senha não confere.',
-            'password.min' => 'A senha precisa ter no mínimo 6 caracteres',
+            'password.min' => 'A senha precisa ter no mínimo 8 caracteres.',
         ];
     }
 }

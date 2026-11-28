@@ -18,6 +18,7 @@ import { useForm } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
 
 const form = useForm({
+    current_password: '',
     password: '',
 });
 
@@ -28,7 +29,7 @@ const handlePasswordChange = () => {
             form.reset();
         },
         onError: () => {
-            form.reset('password');
+            form.reset('current_password', 'password');
         },
     });
 };
@@ -61,6 +62,18 @@ const handlePasswordChange = () => {
                     </AlertDialogHeader>
 
                     <div class="space-y-2 py-4">
+                        <Label for="current_password">Senha atual</Label>
+                        <Input
+                            id="current_password"
+                            type="password"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                            v-model="form.current_password"
+                            :class="{ 'border-red-500': form.errors.current_password }"
+                        />
+                        <div v-if="form.errors.current_password" class="text-xs font-medium text-red-500">
+                            {{ form.errors.current_password }}
+                        </div>
                         <Label for="password">Nova Senha</Label>
                         <Input
                             id="password"
