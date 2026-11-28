@@ -30,7 +30,7 @@ class OnboardingMiddleware
                 $routeName = 'nutritionist.onboarding-form';
             }
 
-            return redirect()->route($routeName)->with(['error', 'Por favor, complete seu cadastro primeiro!']);
+            return redirect()->route($routeName)->with('error', 'Por favor, complete seu cadastro primeiro!');
         }
 
         return $next($request);

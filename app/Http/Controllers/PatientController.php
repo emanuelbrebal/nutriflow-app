@@ -10,7 +10,6 @@ use App\Http\Requests\PatientOnboardingUpdateRequest;
 use App\Services\PatientService;
 use App\Services\UserService;
 use Exception;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
@@ -18,7 +17,6 @@ use Inertia\Inertia;
 class PatientController extends Controller
 {
     public function __construct(
-        private LoginController $loginController,
         private PatientService $patientService,
         private UserService $userService
     ) {}
@@ -111,22 +109,6 @@ class PatientController extends Controller
             DB::rollBack();
 
             return back()->with('error', 'Erro ao atualizar o perfil');
-        }
-    }
-
-    public function deleteMyAccount(Request $request)
-    {
-        try {
-            DB::beginTransaction();
-            $user = $this->userService->getAuthUser();
-            $this->patientService->deactivateAccount($user);
-            DB::commit();
-
-            return $this->loginController->logout($request);
-        } catch (Exception $e) {
-            DB::rollBack();
-
-            return back()->with(['error', 'Essa conta já está desativada.']);
         }
     }
 }

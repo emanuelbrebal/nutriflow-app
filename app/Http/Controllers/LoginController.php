@@ -66,10 +66,7 @@ class LoginController extends Controller
 
     public function logout(Request $request)
     {
-        $this->authService->logout();
-
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $this->authService->logoutAndInvalidate($request);
 
         return redirect()->route('login.redirect');
     }
