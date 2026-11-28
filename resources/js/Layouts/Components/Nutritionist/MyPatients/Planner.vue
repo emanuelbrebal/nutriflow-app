@@ -13,7 +13,7 @@ const tasks = ref([
         id: 1,
         done: false,
         task: 'Montar protocolo inicial',
-        patient: 'Ana Silva',
+        patient: 'Paciente exemplo',
         due: '20/10/2025',
         priority: 'Alta',
     },

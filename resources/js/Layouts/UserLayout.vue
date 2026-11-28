@@ -23,6 +23,7 @@ const user = computed(() => page.props.auth.user);
 
         <template #navigation-links>
             <Link :href="route('user.my-dashboard')" class="block hover:text-gray-200">Meu Painel</Link>
+            <Link :href="route('user.my-diet')" class="block hover:text-gray-200">Minha Dieta</Link>
         </template>
         <slot />
     </AppLayout>
