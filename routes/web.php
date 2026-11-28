@@ -15,6 +15,10 @@ Route::get('/', function () {
     return Inertia::render('Index');
 })->name('ladingpage.redirect');
 
+Route::get('/privacidade', function () {
+    return Inertia::render('Privacy');
+})->name('privacy');
+
 Route::controller(LoginController::class)->group(function () {
     Route::get('/sign-in', 'redirectLogin')->name('login.redirect');
     Route::post('/login-post', 'login')->middleware('throttle:login')->name('login.post');

@@ -131,6 +131,9 @@ import PlansCards from '@/Layouts/Components/Plans/PlansCards.vue';
             </div>
         </section>
 
-        <footer class="bg-gray-100 py-10 text-center text-gray-700">&copy; 2025 Nutriflow. Todos os direitos reservados.</footer>
+        <footer class="bg-gray-100 py-10 text-center text-gray-700">
+            &copy; 2025 Nutriflow. Todos os direitos reservados. ·
+            <a href="/privacidade" class="underline">Privacidade</a>
+        </footer>
     </div>
 </template>

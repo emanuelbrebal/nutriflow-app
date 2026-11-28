@@ -144,15 +144,4 @@ class PatientService
 
         return $newPath;
     }
-
-    public function deactivateAccount(User $user): bool
-    {
-        if ($user->account_status == StatusEnum::Inactive) {
-            return false;
-        }
-
-        $user->update(['account_status' => StatusEnum::Inactive]);
-
-        return true;
-    }
 }
