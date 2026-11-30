@@ -84,6 +84,11 @@ Capturadas com Chromium headless em 1366 px (desktop) e 390 px (mobile), com dad
 ![Minha dieta (desktop)](docs/screenshots/07-paciente-dieta-desktop.png)
 ![Histórico de avaliações (desktop)](docs/screenshots/05-avaliacao-historico-desktop.png)
 
+## Diagramas
+
+- [Diagrama do banco de dados](docs/diagramas/banco-de-dados.md)
+- [Diagramas de atividades: vínculo com consentimento, avaliação e dieta](docs/diagramas/fluxo-de-atividades.md)
+
 ## Roadmap
 
 Acompanhado nos milestones do repositório no GitHub.
