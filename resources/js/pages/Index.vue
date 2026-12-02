@@ -295,12 +295,9 @@ const faq = [
           <p>© {{ new Date().getFullYear() }} NutriFlow · projeto de portfólio, dados fictícios</p>
         </div>
 
-        <p
-          class="font-display pointer-events-none mt-8 text-center text-[22vw] leading-[0.8] font-extrabold tracking-tighter text-floresta-2 select-none lg:text-[15rem]"
-          aria-hidden="true"
-        >
-          nutriflow
-        </p>
+        <svg class="pointer-events-none mt-8 w-full select-none" viewBox="0 0 1000 210" aria-hidden="true" focusable="false">
+          <text x="500" y="168" text-anchor="middle" textLength="990" lengthAdjust="spacingAndGlyphs" class="font-display" font-weight="800" font-size="230" style="fill: var(--nf-floresta-2)">nutriflow</text>
+        </svg>
       </div>
     </footer>
   </div>

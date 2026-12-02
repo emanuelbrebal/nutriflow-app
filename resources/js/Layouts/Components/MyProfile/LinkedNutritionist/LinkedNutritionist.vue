@@ -11,7 +11,7 @@ const props = defineProps({
 </script>
 
 <template>
-  <div class="w-full flex flex-row items-center gap-4 rounded-xl shadow-sm border border-linha bg-superficie p-6 mb-4">
+  <div class="mb-4 flex w-full flex-wrap items-center gap-4 rounded-xl bg-superficie p-5 shadow-card sm:p-6">
     <div>
       <Avatar class="w-18 h-18 justify-self-center ">
         <AvatarImage :src="props.nutritionist.user.profile_picture_path ? `/storage/${props.nutritionist.user.profile_picture_path}` : ''" :alt="nutritionist.user.name"
@@ -37,7 +37,7 @@ const props = defineProps({
       </p>
     </div>
 
-    <div class="flex gap-2">
+    <div class="flex w-full gap-2 sm:ml-auto sm:w-auto">
       <UnlinkNutritionist />
     </div>
   </div>
