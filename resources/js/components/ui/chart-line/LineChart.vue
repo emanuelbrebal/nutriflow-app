@@ -84,7 +84,7 @@ function handleLegendItemClick(d: BulletLegendItemInterface, i: number) {
         :tick-format="xFormatter ?? ((v: number) => data[v]?.[index])"
         :grid-line="false"
         :tick-line="false"
-        tick-text-color="hsl(var(--vis-text-color))"
+        tick-text-color="var(--nf-tinta-2)"
       />
       <VisAxis
         v-if="showYAxis"
@@ -95,10 +95,10 @@ function handleLegendItemClick(d: BulletLegendItemInterface, i: number) {
         :grid-line="showGridLine"
         :attributes="{
           [Axis.selectors.grid]: {
-            class: 'text-muted',
+            class: 'nf-grid',
           },
         }"
-        tick-text-color="hsl(var(--vis-text-color))"
+        tick-text-color="var(--nf-tinta-2)"
       />
 
       <slot />

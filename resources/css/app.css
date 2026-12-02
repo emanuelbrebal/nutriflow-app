@@ -204,3 +204,8 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* grade dos gráficos Unovis */
+.nf-grid line {
+    stroke: var(--nf-linha);
+}

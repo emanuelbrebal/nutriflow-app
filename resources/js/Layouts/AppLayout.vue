@@ -53,9 +53,10 @@ onBeforeUnmount(() => stop());
 
     <aside
       id="menu-lateral"
-      class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-linha bg-superficie px-5 py-6 transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:translate-x-0"
+      class="fixed inset-y-0 left-0 z-50 w-72 border-r border-linha bg-superficie transition-transform duration-300 lg:static lg:w-64 lg:shrink-0 lg:translate-x-0"
       :class="open ? 'translate-x-0' : '-translate-x-full'"
     >
+      <div class="flex h-full flex-col overflow-y-auto px-5 py-6 lg:sticky lg:top-0 lg:h-screen">
       <div class="hidden px-2 lg:block">
         <Wordmark />
       </div>
@@ -97,6 +98,7 @@ onBeforeUnmount(() => stop());
           <LogOut class="size-[18px]" aria-hidden="true" />
           Encerrar sessão
         </Link>
+      </div>
       </div>
     </aside>
 
