@@ -8,6 +8,7 @@ use App\Enums\BiologicalSexEnum;
 use App\Enums\NutritionistSpecialtyEnum;
 use App\Enums\ObjectivesEnum;
 use App\Http\Requests\ChangePasswordRequest;
+use App\Services\AuthService;
 use App\Services\UserService;
 use Exception;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ use Inertia\Inertia;
 
 class UserController extends Controller
 {
-    public function __construct(private UserService $userService, private LoginController $loginController) {}
+    public function __construct(private UserService $userService, private AuthService $authService) {}
 
     public function redirectMyProfile()
     {
@@ -74,13 +75,17 @@ class UserController extends Controller
             DB::beginTransaction();
             $deleted = $this->userService->deleteAccount();
             DB::commit();
+
             if ($deleted) {
-                $this->loginController->logout($request);
+                $this->authService->logoutAndInvalidate($request);
+
+                return redirect()->route('login.redirect')->with('success', 'Sua conta foi desativada com sucesso.');
             }
 
-            return redirect()->back()->with('error', 'Algo deu errado ao desativar a conta');
+            return redirect()->back()->with('error', 'Essa conta já está desativada.');
         } catch (Exception $e) {
             DB::rollBack();
+            report($e);
 
             return redirect()->back()->with('error', 'Algo deu errado ao tentar desativar a conta');
         }

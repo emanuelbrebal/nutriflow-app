@@ -2,13 +2,27 @@
 
 namespace App\Http\Middleware;
 
-use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
 
 class HandleInertiaRequests extends Middleware
 {
+    /** Campos do usuário compartilhados com o frontend (nunca o model inteiro). */
+    public const SHARED_USER_FIELDS = [
+        'id',
+        'name',
+        'email',
+        'account_type',
+        'plan_level',
+        'account_status',
+        'profile_picture_path',
+        'user_code',
+        'plan_label',
+        'account_type_label',
+    ];
+
     /**
      * The root template that's loaded on the first page visit.
      *
@@ -37,14 +51,11 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
-
         return [
             ...parent::share($request),
             'name' => config('app.name'),
-            'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
-                'user' => $request->user(),
+                'user' => $request->user() ? Arr::only($request->user()->toArray(), self::SHARED_USER_FIELDS) : null,
             ],
             'ziggy' => [
                 ...(new Ziggy)->toArray(),

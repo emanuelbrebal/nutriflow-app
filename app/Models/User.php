@@ -99,11 +99,11 @@ class User extends Authenticatable
 
     public function getPlanLabelAttribute()
     {
-        return $this->plan_level->getLabel();
+        return $this->plan_level?->getLabel();
     }
 
     public function getAccountTypeLabelAttribute()
     {
-        return $this->account_type->getLabel();
+        return $this->account_type?->getLabel();
     }
 }

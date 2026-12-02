@@ -7,24 +7,13 @@ use App\Http\Controllers\UserController;
 use App\Http\Middleware\AuthNutritionistMiddleware;
 use App\Http\Middleware\AuthPatientMiddleware;
 use App\Http\Middleware\AuthUserMiddleware;
-use App\Http\Middleware\IntermediatePlanMiddleware;
 use App\Http\Middleware\OnboardingMiddleware;
-use App\Http\Middleware\PremiumPlanMiddleware;
-use App\Http\Middleware\UnlinkedPatientMiddleware;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
     return Inertia::render('Index');
 })->name('ladingpage.redirect');
-
-Route::get('/upgrade-plan', function () {
-    return Inertia::render('Upgrade/UpgradePlan');
-})->name('plans.upgrade');
-
-Route::get('/upgrade-plan/payment', function () {
-    return Inertia::render('Upgrade/PaymentView');
-})->name('payment.redirect');
 
 Route::controller(LoginController::class)->group(function () {
     Route::get('/sign-in', 'redirectLogin')->name('login.redirect');
@@ -34,6 +23,10 @@ Route::controller(LoginController::class)->group(function () {
 });
 
 Route::middleware(AuthUserMiddleware::class)->group(function () {
+    Route::get('/upgrade-plan', function () {
+        return Inertia::render('Upgrade/UpgradePlan');
+    })->name('plans.upgrade');
+
     Route::post('/logout-post', [LoginController::class, 'logout'])->name('logout');
 
     Route::controller(UserController::class)->group(function () {
@@ -52,19 +45,6 @@ Route::middleware(AuthUserMiddleware::class)->group(function () {
             Route::middleware(OnboardingMiddleware::class)->group(function () {
                 Route::post('/user/update', 'updateMyProfile')->name('user.update.post');
                 Route::get('/dashboard', 'redirectMyDashboard')->name('user.my-dashboard');
-                Route::post('/user/delete', 'deleteMyAccount')->name('user.delete.post');
-
-                Route::middleware(UnlinkedPatientMiddleware::class)->group(function () {
-                    Route::get('/my-meals', 'redirectMyMeals')->name('user.my-meals');
-                });
-
-                Route::middleware(IntermediatePlanMiddleware::class)->group(function () {
-                    Route::get('/progresses', 'redirectProgresses')->name('user.progresses');
-                });
-
-                Route::middleware(PremiumPlanMiddleware::class)->group(function () {
-                    Route::get('/analysis', 'redirectAnalysis')->name('user.analysis');
-                });
             });
         });
     });

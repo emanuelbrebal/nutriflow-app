@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\PlanLevelEnum;
 use App\Enums\StatusEnum;
 use App\Models\User;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -36,5 +37,14 @@ class AuthService
     public function logout(): void
     {
         Auth::guard('web')->logout();
+    }
+
+    /** Encerra a sessão: logout, invalida a sessão e renova o token CSRF. */
+    public function logoutAndInvalidate(Request $request): void
+    {
+        $this->logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
     }
 }

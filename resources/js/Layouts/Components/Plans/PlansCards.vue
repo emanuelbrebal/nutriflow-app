@@ -77,9 +77,7 @@ function goBack() {
                     </ul>
                 </CardContent>
                 <CardFooter>
-                    <Button as-child class="w-full bg-green-500 hover:bg-green-600">
-                        <Link :href="route('payment.redirect', { plan: 'intermediario' })">Assinar Plano</Link>
-                    </Button>
+                    <Button class="w-full bg-green-500 hover:bg-green-600" disabled>Em breve</Button>
                 </CardFooter>
             </Card>
 
@@ -98,9 +96,7 @@ function goBack() {
                     </ul>
                 </CardContent>
                 <CardFooter>
-                    <Button as-child class="w-full">
-                        <Link :href="route('payment.redirect', { plan: 'premium' })">Assinar Plano</Link>
-                    </Button>
+                    <Button class="w-full" disabled>Em breve</Button>
                 </CardFooter>
             </Card>
         </div>
