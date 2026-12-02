@@ -1,31 +1,20 @@
 <script setup lang="ts">
-import { Link, usePage } from '@inertiajs/vue3';
+import NavItem from '@/Layouts/Components/Shell/NavItem.vue';
+import UserGreeting from '@/Layouts/Components/Shell/UserGreeting.vue';
+import { ClipboardList, Salad, UsersRound } from 'lucide-vue-next';
 import AppLayout from './AppLayout.vue';
-import { computed } from 'vue';
-
-const page = usePage();
-const user = computed(() => page.props.auth.user)
 </script>
 
 <template>
   <AppLayout>
     <template #user-greeting>
-      <div class="flex flex-col gap-2" v-if="user">
-        <span>
-          Olá, {{ user.name }}
-        </span>
-        <span class="text-gray-400">
-          {{ user.account_type_label }}
-          •
-          {{ user.plan_label }}
-        </span>
-
-      </div>
+      <UserGreeting />
     </template>
 
     <template #navigation-links>
-      <Link :href="route('nutritionist.my-patients')" class="block hover:text-gray-200">Meus Pacientes</Link>
-      <a href="#" class="block hover:text-gray-200">Gerenciar Cardápios</a>
+      <NavItem to="nutritionist.my-patients" label="Meus pacientes" :icon="UsersRound" />
+      <NavItem to="nutritionist.redirect.set_new_evaluation" label="Avaliações" :icon="ClipboardList" />
+      <NavItem to="nutritionist.redirect.diet_builder" label="Montador de dieta" :icon="Salad" />
     </template>
 
     <slot />

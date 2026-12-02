@@ -1,81 +1,111 @@
 <script setup lang="ts">
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Link, usePage } from '@inertiajs/vue3';
-import { route } from 'ziggy-js';
 import FlashMessages from '@/Layouts/Components/FlashMessages.vue';
-import { computed } from 'vue';
-
+import Wordmark from '@/Layouts/Components/Shell/Wordmark.vue';
+import { Link, router, usePage } from '@inertiajs/vue3';
+import { LogOut, Menu, UserRound, X } from 'lucide-vue-next';
+import { computed, onBeforeUnmount, ref } from 'vue';
+import { route } from 'ziggy-js';
 
 const page = usePage();
-const user = computed(() => page.props.auth.user);
+const user = computed(() => page.props.auth.user as any);
+const initials = computed(() => (user.value?.name ?? 'NF').substring(0, 2).toUpperCase());
+
+const open = ref(false);
+const stop = router.on('navigate', () => (open.value = false));
+onBeforeUnmount(() => stop());
 </script>
 
 <template>
-  <div class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-md">
+  <div class="fixed top-6 left-1/2 z-[60] w-full max-w-md -translate-x-1/2 px-4">
     <FlashMessages />
   </div>
 
-  <div class="flex">
+  <a
+    href="#conteudo"
+    class="sr-only z-[70] rounded-full bg-floresta px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+  >
+    Pular para o conteúdo
+  </a>
+
+  <div class="min-h-screen bg-fundo lg:flex">
+    <!-- barra superior (até 1024px) -->
+    <header class="sticky top-0 z-40 flex items-center justify-between border-b border-linha bg-superficie/90 px-4 py-3 backdrop-blur lg:hidden">
+      <Wordmark />
+      <button
+        type="button"
+        class="press inline-flex size-10 items-center justify-center rounded-full border border-linha bg-superficie"
+        :aria-expanded="open"
+        aria-controls="menu-lateral"
+        @click="open = !open"
+      >
+        <component :is="open ? X : Menu" class="size-5" aria-hidden="true" />
+        <span class="sr-only">{{ open ? 'Fechar menu' : 'Abrir menu' }}</span>
+      </button>
+    </header>
+
+    <div
+      v-if="open"
+      class="fixed inset-0 z-40 bg-floresta/40 backdrop-blur-sm lg:hidden"
+      aria-hidden="true"
+      @click="open = false"
+    />
+
     <aside
-      class="w-64 bg-white border-r-4 border-[#5AD598] text-black p-6 pdl-4 flex flex-col justify-content-evenly h-screen sticky top-0">
-      <section id="header-top" class="h-fit">
+      id="menu-lateral"
+      class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-linha bg-superficie px-5 py-6 transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:translate-x-0"
+      :class="open ? 'translate-x-0' : '-translate-x-full'"
+    >
+      <div class="hidden px-2 lg:block">
+        <Wordmark />
+      </div>
 
-        <h1 class="text-4xl font-bold mb-6 text-[#5AD598] justify-self-center">Nutriflow</h1>
-        <div id="user-info" class="flex flex-col justify-center m-4">
-          <div id="user-avatar" class="mb-4">
-            <Avatar class="w-24 h-24 justify-self-center ">
-              <AvatarImage :src="user.profile_picture_path ? `/storage/${user.profile_picture_path}` : ''"
-                :alt="user.name" class="object-cover border-[#1dd177] border-3 rounded-full"/>
-              <AvatarFallback>
-                {{ user.name.substring(0, 2).toUpperCase() }}
-              </AvatarFallback>
-            </Avatar>
-          </div>
-          <div id="hello-user">
-            <span>
-              <slot name="user-greeting" />
-            </span>
-          </div>
+      <div v-if="user" class="mt-8 flex items-center gap-3 rounded-2xl bg-fundo p-3">
+        <Avatar class="size-11 shrink-0">
+          <AvatarImage
+            :src="user.profile_picture_path ? `/storage/${user.profile_picture_path}` : ''"
+            :alt="user.name"
+            class="object-cover"
+          />
+          <AvatarFallback class="bg-floresta font-display text-sm font-bold text-white">{{ initials }}</AvatarFallback>
+        </Avatar>
+        <div class="min-w-0">
+          <slot name="user-greeting" />
         </div>
-      </section>
+      </div>
 
-      <nav id="navigation" class="flex-1 space-y-4 m-4">
+      <nav aria-label="Navegação principal" class="mt-6 flex flex-1 flex-col gap-1">
+        <p class="px-4 pb-2 text-xs font-semibold tracking-wider text-tinta-2 uppercase">Menu</p>
         <slot name="navigation-links" />
       </nav>
 
-      <hr>
-      <section id="header-bottom" class="flex flex-col justify-content-evenly">
-        <div id="upgrade-tag" class="bg-[#00B359] flex flex-col items-center p-3 rounded-lg text-white gap-[6px] mb-4">
-          <span id="upgrade-title" class="font-bold">
-            Melhore seu Plano
-          </span>
-          <span id="upgrade-trust">
-            Desbloqueie análises, recursos avançados e IA.
-          </span>
-          <Link :href="route('plans.upgrade')"
-            class="bg-[#49D18D] text-white p-1 rounded hover:bg-[#3db376] transition">
-          Fazer Upgrade
-          </Link>
-        </div>
-
-        <div id="profile" class="m-4">
-          <Link :href="route('user.my-profile')" class="block hover:text-gray-500 transition">Meu Perfil</Link>
-          <Link :href="route('logout')" method="post" as="button" type="button"
-            class="block hover:text-gray-500 transition mt-2">
+      <div class="flex flex-col gap-1 border-t border-linha pt-4">
+        <Link
+          :href="route('user.my-profile')"
+          class="press flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold text-tinta-2 hover:bg-fundo hover:text-tinta"
+        >
+          <UserRound class="size-[18px]" aria-hidden="true" />
+          Meu perfil
+        </Link>
+        <Link
+          :href="route('logout')"
+          method="post"
+          as="button"
+          type="button"
+          class="press flex items-center gap-3 rounded-full px-4 py-2.5 text-left text-sm font-semibold text-tinta-2 hover:bg-fundo hover:text-tinta"
+        >
+          <LogOut class="size-[18px]" aria-hidden="true" />
           Encerrar sessão
-          </Link>
-        </div>
-      </section>
+        </Link>
+      </div>
     </aside>
 
-    <div class="flex-1 flex flex-col bg-[#e1e1e1] min-h-screen h-fit">
-
-      <main class="flex-1 p-6">
+    <div class="flex min-h-screen min-w-0 flex-1 flex-col">
+      <main id="conteudo" class="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
         <slot />
       </main>
-
-      <footer class="bg-gray-200 text-center p-4 text-sm text-gray-600">
-        © 2025 - Nutriflow. Todos os direitos reservados.
+      <footer class="px-4 pb-6 text-xs text-tinta-2 sm:px-6 lg:px-10">
+        © {{ new Date().getFullYear() }} NutriFlow · projeto de portfólio com dados fictícios
       </footer>
     </div>
   </div>

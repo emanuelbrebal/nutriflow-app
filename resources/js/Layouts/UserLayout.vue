@@ -1,35 +1,21 @@
 <script setup lang="ts">
+import NavItem from '@/Layouts/Components/Shell/NavItem.vue';
+import UserGreeting from '@/Layouts/Components/Shell/UserGreeting.vue';
+import { ChartNoAxesColumn, LayoutDashboard, TrendingUp, UtensilsCrossed } from 'lucide-vue-next';
 import AppLayout from './AppLayout.vue';
-import { Link, usePage } from '@inertiajs/vue3';
-import { computed } from 'vue';
-
-const page = usePage();
-
-const user = computed(() => page.props.auth.user);
-
 </script>
 
 <template>
   <AppLayout>
     <template #user-greeting>
-      <div class="flex flex-col gap-2" v-if="user">
-        <span>
-          Olá, {{ user.name }}
-        </span>
-        <span class="text-gray-400">
-          {{ user.account_type_label }}
-          •
-          {{ user.plan_label }}
-        </span>
-
-      </div>
+      <UserGreeting />
     </template>
 
     <template #navigation-links>
-      <Link :href="route('user.my-dashboard')" class="block hover:text-gray-200">Meu Painel</Link>
-      <Link :href="route('user.my-meals')" class="block hover:text-gray-200">Minhas Refeições</Link>
-      <Link :href="route('user.progresses')" class="block hover:text-gray-200">Progressos</Link>
-      <Link :href="route('user.analysis')" class="block hover:text-gray-200">Análises</Link>
+      <NavItem to="user.my-dashboard" label="Meu painel" :icon="LayoutDashboard" />
+      <NavItem to="user.my-meals" label="Minhas refeições" :icon="UtensilsCrossed" />
+      <NavItem to="user.progresses" label="Progressos" :icon="TrendingUp" />
+      <NavItem to="user.analysis" label="Análises" :icon="ChartNoAxesColumn" />
     </template>
     <slot />
   </AppLayout>
