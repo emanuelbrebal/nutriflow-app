@@ -70,26 +70,11 @@ class NutritionistService
         return ['success' => true];
     }
 
-    public function unlinkPatient(User $nutritionistUser, int $patientId): array
+    /** Desfaz o vínculo (a autorização é verificada pela Policy na rota). */
+    public function unlinkPatient(Patient $patient): void
     {
-        $patient = Patient::where('user_id', $patientId)
-            ->where('linked_nutritionist', $nutritionistUser->nutritionist->id)
-            ->first();
-
-        if (! $patient) {
-            return [
-                'success' => false,
-                'message' => 'Paciente não encontrado ou não pertence à sua lista.',
-            ];
-        }
-
         $patient->update(['linked_nutritionist' => null]);
         app(ConsentService::class)->revoke($patient->user, ConsentTypeEnum::NutritionistAccess);
-
-        return [
-            'success' => true,
-            'message' => 'Vínculo removido com sucesso.',
-        ];
     }
 
     public function deactivateAccount(User $user): bool

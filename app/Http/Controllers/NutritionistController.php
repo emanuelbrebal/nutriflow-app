@@ -6,6 +6,7 @@ use App\Enums\NutritionistSpecialtyEnum;
 use App\Http\Requests\CodeLinkRequest;
 use App\Http\Requests\NutritionistOnboardingRequest;
 use App\Http\Requests\NutritionistProfileUpdateRequest;
+use App\Models\Patient;
 use App\Services\NutritionistService;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -67,9 +68,9 @@ class NutritionistController extends Controller
     {
         $user = Auth::user();
 
-        $user->load(['nutritionist.patients.user']);
-
-        $patients = $user->nutritionist?->patients ?? [];
+        $patients = $user->nutritionist
+            ? Patient::linkedTo($user->nutritionist)->with('user')->get()
+            : collect();
 
         return Inertia::render('Nutritionist/MyPatients', [
             'user' => $user,
@@ -94,29 +95,34 @@ class NutritionistController extends Controller
         }
     }
 
-    public function unlinkPatient(int $patientUserId): RedirectResponse
+    public function unlinkPatient(Patient $patient): RedirectResponse
     {
         try {
             DB::beginTransaction();
-            $this->nutritionistService->unlinkPatient(Auth::user(), $patientUserId);
+            $this->nutritionistService->unlinkPatient($patient);
             DB::commit();
 
             return back()->with('success', 'Paciente removido da sua lista com sucesso.');
         } catch (Exception $e) {
             DB::rollBack();
+            report($e);
 
             return back()->with('error', 'Ocorreu um erro inesperado ao remover o paciente. Tente novamente.');
         }
     }
 
-    public function redirectSetNewEvaluation(): InertiaResponse
+    public function redirectSetNewEvaluation(Patient $patient): InertiaResponse
     {
-        return Inertia::render('Nutritionist/EvaluationsForm');
+        return Inertia::render('Nutritionist/EvaluationsForm', [
+            'patient' => ['id' => $patient->id, 'name' => $patient->user->name],
+        ]);
     }
 
-    public function redirectSetNewDietaryProtocol(): InertiaResponse
+    public function redirectSetNewDietaryProtocol(Patient $patient): InertiaResponse
     {
-        return Inertia::render('Nutritionist/DietBuilder');
+        return Inertia::render('Nutritionist/DietBuilder', [
+            'patient' => ['id' => $patient->id, 'name' => $patient->user->name],
+        ]);
     }
 
     public function updateMyProfile(NutritionistProfileUpdateRequest $request): RedirectResponse

@@ -26,6 +26,12 @@ class Patient extends Model
         'birth_date' => 'date',
     ];
 
+    /** Pacientes vinculados ao nutricionista informado. */
+    public function scopeLinkedTo($query, Nutritionist $nutritionist)
+    {
+        return $query->where('linked_nutritionist', $nutritionist->id);
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class);
