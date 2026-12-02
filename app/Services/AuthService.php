@@ -12,7 +12,12 @@ class AuthService
 {
     public function authenticate(string $email, string $password, bool $remember = false): bool
     {
-        return Auth::attempt(['email' => $email, 'password' => $password], $remember);
+        // Contas desativadas ("excluídas") não autenticam, com a mesma falha genérica de credenciais.
+        return Auth::attempt([
+            'email' => $email,
+            'password' => $password,
+            fn ($query) => $query->where('account_status', '!=', StatusEnum::Inactive->value),
+        ], $remember);
     }
 
     public function registerUser(array $data): User

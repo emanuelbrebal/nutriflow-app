@@ -26,13 +26,16 @@ class LoginController extends Controller
     public function redirectRegister()
     {
         return Inertia::render('Login/Register')
-            ->with(['accountTypes' => AccountTypeEnum::options()]);
+            ->with(['accountTypes' => AccountTypeEnum::registrableOptions()]);
     }
 
     public function login(LoginRequest $request)
     {
         try {
-            $this->authService->authenticate($request->email, $request->password);
+            if (! $this->authService->authenticate($request->email, $request->password)) {
+                return redirect()->back()->withInput($request->only('email'))
+                    ->with('error', 'Credenciais incorretas.');
+            }
 
             $request->session()->regenerate();
             $user = Auth::user();
@@ -57,7 +60,7 @@ class LoginController extends Controller
         } catch (Exception $e) {
             DB::rollBack();
 
-            return redirect()->back()->with(['error', 'Algo deu errado ao cadastrar conta. Por favor, tente novamente.']);
+            return redirect()->back()->with('error', 'Algo deu errado ao cadastrar conta. Por favor, tente novamente.');
         }
     }
 

@@ -28,9 +28,9 @@ Route::get('/upgrade-plan/payment', function () {
 
 Route::controller(LoginController::class)->group(function () {
     Route::get('/sign-in', 'redirectLogin')->name('login.redirect');
-    Route::post('/login-post', 'login')->name('login.post');
+    Route::post('/login-post', 'login')->middleware('throttle:login')->name('login.post');
     Route::get('/sign-up', 'redirectRegister')->name('register.redirect');
-    Route::post('/register-post', 'register')->name('register.post');
+    Route::post('/register-post', 'register')->middleware('throttle:register')->name('register.post');
 });
 
 Route::middleware(AuthUserMiddleware::class)->group(function () {
