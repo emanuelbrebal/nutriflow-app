@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\ConsentTypeEnum;
+use App\Services\ConsentService;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PatientOnboardingUpdateRequest extends FormRequest
@@ -22,6 +24,8 @@ class PatientOnboardingUpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
+            // Obrigatório até haver consentimento ativo (versão vigente) para tratamento de dados de saúde.
+            'consent' => $this->needsHealthConsent() ? ['accepted'] : ['nullable', 'boolean'],
             'name' => ['nullable', 'string', 'max:255'],
 
             'profile_picture' => ['nullable', 'image', 'max:5120'],
@@ -38,6 +42,7 @@ class PatientOnboardingUpdateRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'consent.accepted' => 'Para continuar é preciso autorizar o tratamento dos seus dados de saúde.',
             'numeric' => 'Este campo deve conter apenas números.',
             'date' => 'Por favor, insira uma data válida.',
             'string' => 'Este campo deve ser um texto.',
@@ -55,5 +60,12 @@ class PatientOnboardingUpdateRequest extends FormRequest
             'weight.min' => 'O peso mínimo permitido é 20kg.',
             'weight.max' => 'O peso máximo permitido é 500kg.',
         ];
+    }
+
+    private function needsHealthConsent(): bool
+    {
+        $user = $this->user();
+
+        return ! $user || ! app(ConsentService::class)->hasActive($user, ConsentTypeEnum::HealthDataProcessing);
     }
 }

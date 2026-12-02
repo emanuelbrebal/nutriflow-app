@@ -4,9 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Enums\ActivityLevelEnum;
 use App\Enums\BiologicalSexEnum;
+use App\Enums\ConsentTypeEnum;
 use App\Enums\ObjectivesEnum;
 use App\Http\Requests\CodeLinkRequest;
 use App\Http\Requests\PatientOnboardingUpdateRequest;
+use App\Models\LinkRequest;
+use App\Services\ConsentService;
 use App\Services\PatientService;
 use App\Services\UserService;
 use Exception;
@@ -36,6 +39,7 @@ class PatientController extends Controller
         return Inertia::render('User/OnboardingForm', [
             'user' => Auth::user(),
             'enums' => $this->getEnums(),
+            'consentText' => app(ConsentService::class)->text(ConsentTypeEnum::HealthDataProcessing),
         ]);
     }
 
@@ -51,17 +55,40 @@ class PatientController extends Controller
     public function linkNutritionist(CodeLinkRequest $request)
     {
         try {
-            DB::beginTransaction();
             $user = $this->userService->getAuthUser();
-            $result = $this->patientService->linkNutritionist($user, $request->code);
-            DB::commit();
+            $result = $this->patientService->linkNutritionist($user, $request->input('code'));
+
+            if (! $result['success']) {
+                return back()->with('error', $result['message']);
+            }
 
             return back()->with('success', "Você foi vinculado ao Dr(a). {$result['nutritionist_name']} com sucesso!");
         } catch (Exception $e) {
-            DB::rollBack();
+            report($e);
 
-            return back()->with('error', 'Erro ao vincular nutricionista. Por favor, verifique o código ou tente novamente.');
+            return back()->with('error', 'Erro ao vincular nutricionista. Por favor, tente novamente.');
         }
+    }
+
+    private function respondLinkRequest(LinkRequest $linkRequest, bool $accept)
+    {
+        $result = $this->patientService->respondToLinkRequest($this->userService->getAuthUser(), $linkRequest, $accept);
+
+        if (! $result['success']) {
+            return back()->with('error', $result['message']);
+        }
+
+        return back()->with('success', $accept ? 'Vínculo aceito. Seu nutricionista agora pode acompanhar você.' : 'Pedido de vínculo recusado.');
+    }
+
+    public function acceptLinkRequest(LinkRequest $linkRequest)
+    {
+        return $this->respondLinkRequest($linkRequest, true);
+    }
+
+    public function declineLinkRequest(LinkRequest $linkRequest)
+    {
+        return $this->respondLinkRequest($linkRequest, false);
     }
 
     public function unlinkNutritionist()

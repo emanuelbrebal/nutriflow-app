@@ -10,6 +10,7 @@ import { useForm, usePage } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
 
 import LinkNutritionistCard from '@/Layouts/Components/MyProfile/LinkedNutritionist/LinkNutritionistCard.vue';
+import LinkRequestCard, { type LinkRequestItem } from '@/Layouts/Components/MyProfile/LinkedNutritionist/LinkRequestCard.vue';
 import LinkedNutritionist from '@/Layouts/Components/MyProfile/LinkedNutritionist/LinkedNutritionist.vue';
 import ChangePassword from '@/Layouts/Components/modals/ChangePassword.vue';
 import DeleteAccount from '@/Layouts/Components/modals/DeleteAccount.vue';
@@ -28,6 +29,8 @@ interface SelectOption {
 }
 
 interface PageEnums {
+    linkRequests: LinkRequestItem[];
+    consentTexts: { nutritionist_access: string };
     enums: {
         objectives: SelectOption[];
         activity_levels: SelectOption[];
@@ -82,7 +85,13 @@ const submitProfileUpdate = () => {
             <main class="lg:col-span-2">
                 <div class="mb-6">
                     <LinkedNutritionist v-if="user.patient?.nutritionist" :nutritionist="user.patient.nutritionist" />
-                    <LinkNutritionistCard v-else :user-code="user.user_code" />
+                    <template v-else>
+                        <LinkRequestCard
+                            :requests="page.props.linkRequests ?? []"
+                            :consent-text="page.props.consentTexts?.nutritionist_access ?? ''"
+                        />
+                        <LinkNutritionistCard :user-code="user.user_code" />
+                    </template>
                 </div>
 
                 <form @submit.prevent="submitProfileUpdate">

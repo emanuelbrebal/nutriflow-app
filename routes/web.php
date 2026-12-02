@@ -39,7 +39,9 @@ Route::middleware(AuthUserMiddleware::class)->group(function () {
         Route::controller(PatientController::class)->group(function () {
             Route::get('/onboarding-form', 'redirectOnboardingForm')->name('user.onboarding-form');
             Route::post('/onboarding-form', 'fillOnboardingForm')->name('user.onboarding-form.post');
-            Route::post('/link-nutritionist', 'linkNutritionist')->name('user.link-nutritionist.post');
+            Route::post('/link-nutritionist', 'linkNutritionist')->middleware('throttle:link-code')->name('user.link-nutritionist.post');
+            Route::post('/link-requests/{linkRequest}/accept', 'acceptLinkRequest')->name('user.link-request.accept');
+            Route::post('/link-requests/{linkRequest}/decline', 'declineLinkRequest')->name('user.link-request.decline');
             Route::post('/unlink-nutritionist', 'unlinkNutritionist')->name('user.unlink-nutritionist.post');
 
             Route::middleware(OnboardingMiddleware::class)->group(function () {
@@ -57,7 +59,7 @@ Route::middleware(AuthUserMiddleware::class)->group(function () {
             Route::middleware(OnboardingMiddleware::class)->group(function () {
                 Route::post('/user/update', 'updateMyProfile')->name('nutritionist.update.post');
                 Route::get('/my-patients', 'redirectMyPatients')->name('nutritionist.my-patients');
-                Route::post('/link-patient', 'linkPatient')->name('nutritionist.link-patient');
+                Route::post('/link-patient', 'linkPatient')->middleware('throttle:link-code')->name('nutritionist.link-patient');
                 Route::post('/unlink-patient/{patientUserId}', 'unlinkPatient')->name('nutritionist.unlink-patient');
 
                 Route::get('/set-new-evaluation', 'redirectSetNewEvaluation')->name('nutritionist.redirect.set_new_evaluation');

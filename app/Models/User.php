@@ -92,6 +92,11 @@ class User extends Authenticatable
         return $this->account_type === AccountTypeEnum::Nutritionist;
     }
 
+    public function consents()
+    {
+        return $this->hasMany(Consent::class);
+    }
+
     public function patient()
     {
         return $this->hasOne(Patient::class);

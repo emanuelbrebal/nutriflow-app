@@ -22,6 +22,11 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by(Str::lower((string) $request->input('email')).'|'.$request->ip());
         });
 
+        // 10 tentativas por minuto por usuário nos endpoints de código de vínculo.
+        RateLimiter::for('link-code', function (Request $request) {
+            return Limit::perMinute(10)->by((string) ($request->user()?->id ?? $request->ip()));
+        });
+
         // 10 cadastros por hora por IP.
         RateLimiter::for('register', function (Request $request) {
             return Limit::perHour(10)->by((string) $request->ip());
