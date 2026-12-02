@@ -101,7 +101,7 @@ const handleLink = () => {
 
                     <div class="w-full flex md:justify-end justify-center">
                         <Button
-                            class="w-full md:w-auto min-w-[150px] bg-floresta hover:bg-floresta-2 text-white font-bold transition-all"
+                            class="w-full md:w-auto min-w-[150px] bg-floresta hover:bg-floresta-2 text-white font-bold"
                             @click="handleLink" :disabled="nutriCode.length < 6">
                             Vincular Agora
                         </Button>

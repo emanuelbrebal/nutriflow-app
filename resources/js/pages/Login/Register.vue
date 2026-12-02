@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BusyLabel from '@/Layouts/Components/Shell/BusyLabel.vue';
 import AuthLayout from '@/Layouts/AuthLayout.vue';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,7 +45,7 @@ const submit = () => {
     <form class="space-y-4" @submit.prevent="submit">
 
       <div>
-        <Label class="mb-2 block" for="account_type">Eu sou...</Label>
+        <Label class="mb-2 block" for="account_type">Tipo de conta</Label>
         <Select v-model="form.account_type">
           <SelectTrigger id="account_type">
             <SelectValue placeholder="Selecione seu perfil" />
@@ -62,7 +63,7 @@ const submit = () => {
 
       <div>
         <Label class="mb-2 block" for="name">Nome completo</Label>
-        <Input id="name" type="text" placeholder="Digite seu nome" v-model="form.name" />
+        <Input id="name" name="name" type="text" placeholder="Ana Silva" v-model="form.name" autocomplete="name" />
         <div v-if="form.errors.name" class="text-destructive text-sm mt-1">
           {{ form.errors.name }}
         </div>
@@ -70,7 +71,7 @@ const submit = () => {
 
       <div>
         <Label class="mb-2 block" for="email">E-mail</Label>
-        <Input id="email" type="email" placeholder="seu@email.com" v-model="form.email" />
+        <Input id="email" name="email" type="email" inputmode="email" placeholder="voce@exemplo.com" v-model="form.email" autocomplete="email" spellcheck="false" autocapitalize="none" />
         <div v-if="form.errors.email" class="text-destructive text-sm mt-1">
           {{ form.errors.email }}
         </div>
@@ -78,20 +79,20 @@ const submit = () => {
 
       <div>
         <Label class="mb-2 block" for="password">Senha</Label>
-        <Input id="password" type="password" placeholder="••••••••" v-model="form.password" />
+        <Input id="password" name="password" type="password" v-model="form.password" autocomplete="new-password" />
         <div v-if="form.errors.password" class="text-destructive text-sm mt-1">
           {{ form.errors.password }}
         </div>
       </div>
 
       <Button class="w-full mt-4" type="submit" :disabled="form.processing">
-        {{ form.processing ? 'Criando conta...' : 'Continuar' }}
+        <BusyLabel :busy="form.processing" label="Continuar" />
       </Button>
     </form>
 
     <p class="mt-6 text-sm text-tinta-2 text-center">
       Já tem conta?
-      <Link :href="route('login.redirect')" class="text-menta-texto hover:underline font-semibold">Faça login</Link>
+      <Link :href="route('login.redirect')" class="alvo justify-center font-semibold text-menta-texto hover:underline">Entrar</Link>
     </p>
 
     <p class="mt-4 text-xs text-tinta-2 text-center px-4">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BusyLabel from '@/Layouts/Components/Shell/BusyLabel.vue';
 import { useForm } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
 import {
@@ -74,7 +75,6 @@ const handlePasswordChange = () => {
                         <Input 
                             id="password" 
                             type="password" 
-                            placeholder="••••••••" 
                             v-model="form.password"
                             @keydown.enter.prevent="handlePasswordChange"
                             :class="{ 'border-destructive': form.errors.password }"
@@ -94,8 +94,7 @@ const handlePasswordChange = () => {
                             class="bg-destructive hover:bg-destructive/90 text-white"
                             :disabled="form.processing"
                         >
-                            <span v-if="form.processing">Alterando...</span>
-                            <span v-else>Sim, alterar senha</span>
+                            <BusyLabel :busy="form.processing" label="Alterar senha" />
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>

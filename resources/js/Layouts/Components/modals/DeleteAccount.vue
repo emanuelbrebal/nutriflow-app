@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BusyLabel from '@/Layouts/Components/Shell/BusyLabel.vue';
 import { ref } from 'vue';
 import { router } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
@@ -77,8 +78,7 @@ const handleDeleteAccount = () => {
                             class="bg-destructive hover:bg-destructive/90 text-white border-none"
                             :disabled="isLoading"
                         >
-                            <span v-if="isLoading">Desativando...</span>
-                            <span v-else>Sim, desativar conta</span>
+                            <BusyLabel :busy="isLoading" label="Desativar conta" />
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>

@@ -10,6 +10,7 @@ withDefaults(defineProps<{ tone?: 'dark' | 'light' }>(), { tone: 'dark' });
     <span
       class="font-display text-[1.45rem] leading-none font-bold tracking-[-0.035em]"
       :class="tone === 'dark' ? 'text-floresta' : 'text-white'"
+      translate="no"
     >nutriflow</span>
   </span>
 </template>

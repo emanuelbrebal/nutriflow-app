@@ -52,22 +52,26 @@ onMounted(() => watch(emblaApi, (api) => api?.on('select', sync).on('reInit', sy
     </div>
 
     <div class="mt-6 flex items-center justify-between gap-4">
-      <div class="flex gap-2">
+      <div class="flex">
         <button
           v-for="(t, i) in telas"
           :key="t.titulo"
           type="button"
-          class="h-2.5 rounded-full transition-all duration-300"
-          :class="i === atual ? 'w-8 bg-floresta' : 'w-2.5 bg-input hover:bg-tinta-2'"
+          class="group flex h-11 min-w-11 items-center justify-center"
           :aria-label="`Ir para ${t.titulo}`"
           :aria-current="i === atual ? 'true' : undefined"
           @click="emblaApi?.scrollTo(i)"
-        />
+        >
+          <span
+            class="block h-2.5 rounded-full transition-colors"
+            :class="i === atual ? 'w-8 bg-floresta' : 'w-2.5 bg-input group-hover:bg-tinta-2'"
+          />
+        </button>
       </div>
       <div class="flex gap-2">
         <button
           type="button"
-          class="press flex size-11 items-center justify-center rounded-full border border-input bg-superficie disabled:opacity-40"
+          class="press flex size-11 items-center justify-center rounded-lg border border-input bg-superficie disabled:opacity-40"
           :disabled="!podeVoltar"
           aria-label="Tela anterior"
           @click="emblaApi?.scrollPrev()"
@@ -76,7 +80,7 @@ onMounted(() => watch(emblaApi, (api) => api?.on('select', sync).on('reInit', sy
         </button>
         <button
           type="button"
-          class="press flex size-11 items-center justify-center rounded-full bg-floresta text-white disabled:opacity-40"
+          class="press flex size-11 items-center justify-center rounded-lg bg-floresta text-white disabled:opacity-40"
           :disabled="!podeAvancar"
           aria-label="Próxima tela"
           @click="emblaApi?.scrollNext()"

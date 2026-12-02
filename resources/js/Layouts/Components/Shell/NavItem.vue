@@ -23,7 +23,7 @@ const active = computed(() => {
   <Link
     :href="route(to)"
     :aria-current="active ? 'page' : undefined"
-    class="press group flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors"
+    class="press group flex items-center gap-3 rounded-lg px-4 py-2.5 pointer-coarse:min-h-11 text-sm font-semibold transition-colors"
     :class="active ? 'bg-menta-claro text-floresta' : 'text-tinta-2 hover:bg-fundo hover:text-tinta'"
   >
     <component

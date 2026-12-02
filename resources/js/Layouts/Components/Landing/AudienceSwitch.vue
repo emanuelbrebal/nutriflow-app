@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { AnimatePresence, motion } from 'motion-v';
 import { ChartNoAxesCombined, ClipboardList, Droplet, Salad, Target, UsersRound } from 'lucide-vue-next';
-import { computed, ref } from 'vue';
+import { guardarNaUrl } from '@/lib/url';
+import { computed, ref, watch } from 'vue';
 
 const perfis = {
   nutri: {
@@ -28,7 +29,9 @@ const perfis = {
   },
 } as const;
 type Chave = keyof typeof perfis;
-const ativo = ref<Chave>('nutri');
+const inicial = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('perfil') === 'paciente' ? 'paciente' : 'nutri';
+const ativo = ref<Chave>(inicial);
+watch(ativo, (v) => guardarNaUrl('perfil', v === 'nutri' ? null : v));
 const p = computed(() => perfis[ativo.value]);
 
 function teclado(e: KeyboardEvent) {
@@ -51,7 +54,7 @@ function teclado(e: KeyboardEvent) {
         :aria-selected="ativo === k"
         aria-controls="painel-perfil"
         :tabindex="ativo === k ? 0 : -1"
-        class="relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors"
+        class="relative rounded-full px-5 py-2.5 text-sm font-semibold transition-colors pointer-coarse:min-h-11"
         :class="ativo === k ? 'text-white' : 'text-tinta-2 hover:text-tinta'"
         @click="ativo = k as Chave"
       >
@@ -93,6 +96,8 @@ function teclado(e: KeyboardEvent) {
             :src="p.img"
             :alt="p.alt"
             loading="lazy"
+            :width="ativo === 'paciente' ? 780 : 2049"
+            :height="ativo === 'paciente' ? 1688 : 1230"
             :initial="{ opacity: 0, y: 30, scale: 0.96 }"
             :animate="{ opacity: 1, y: 0, scale: 1 }"
             :exit="{ opacity: 0, y: -20, scale: 0.98 }"

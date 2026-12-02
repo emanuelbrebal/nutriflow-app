@@ -34,7 +34,7 @@ onBeforeUnmount(() => stop());
       <Wordmark />
       <button
         type="button"
-        class="press inline-flex size-10 items-center justify-center rounded-full border border-linha bg-superficie"
+        class="press inline-flex size-11 items-center justify-center rounded-lg border border-linha bg-superficie"
         :aria-expanded="open"
         aria-controls="menu-lateral"
         @click="open = !open"
@@ -56,7 +56,7 @@ onBeforeUnmount(() => stop());
       class="fixed inset-y-0 left-0 z-50 w-72 border-r border-linha bg-superficie transition-transform duration-300 lg:static lg:w-64 lg:shrink-0 lg:translate-x-0"
       :class="open ? 'translate-x-0' : '-translate-x-full'"
     >
-      <div class="flex h-full flex-col overflow-y-auto px-5 py-6 lg:sticky lg:top-0 lg:h-screen">
+      <div class="flex h-full flex-col overflow-y-auto overscroll-contain px-5 py-6 lg:sticky lg:top-0 lg:h-screen">
       <div class="hidden px-2 lg:block">
         <Wordmark />
       </div>
@@ -83,7 +83,7 @@ onBeforeUnmount(() => stop());
       <div class="flex flex-col gap-1 border-t border-linha pt-4">
         <Link
           :href="route('user.my-profile')"
-          class="press flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold text-tinta-2 hover:bg-fundo hover:text-tinta"
+          class="press flex items-center gap-3 rounded-lg px-4 py-2.5 pointer-coarse:min-h-11 text-sm font-semibold text-tinta-2 hover:bg-fundo hover:text-tinta"
         >
           <UserRound class="size-[18px]" aria-hidden="true" />
           Meu perfil
@@ -93,7 +93,7 @@ onBeforeUnmount(() => stop());
           method="post"
           as="button"
           type="button"
-          class="press flex items-center gap-3 rounded-full px-4 py-2.5 text-left text-sm font-semibold text-tinta-2 hover:bg-fundo hover:text-tinta"
+          class="press flex items-center gap-3 rounded-lg px-4 py-2.5 pointer-coarse:min-h-11 text-left text-sm font-semibold text-tinta-2 hover:bg-fundo hover:text-tinta"
         >
           <LogOut class="size-[18px]" aria-hidden="true" />
           Encerrar sessão

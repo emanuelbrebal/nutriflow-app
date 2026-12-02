@@ -74,7 +74,7 @@
     --sidebar-border: var(--nf-linha);
     --sidebar-ring: var(--nf-menta-texto);
 
-    --radius: 1.25rem;
+    --radius: 1rem; /* cards 16px; controles 12px (radius-lg) */
 
     /* Unovis */
     --vis-font-family: var(--font-sans);
@@ -158,6 +158,33 @@
     }
     html {
         -webkit-text-size-adjust: 100%;
+        color-scheme: light;
+        scrollbar-color: #b9c9c2 transparent;
+        -webkit-tap-highlight-color: rgb(90 213 152 / 0.25);
+    }
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    label,
+    summary {
+        touch-action: manipulation;
+    }
+    ::selection {
+        background: var(--nf-menta-claro);
+        color: var(--nf-floresta);
+    }
+    .on-dark ::selection {
+        background: var(--nf-menta);
+        color: var(--nf-floresta);
+    }
+    input,
+    textarea {
+        caret-color: var(--nf-menta-texto);
+    }
+    a {
+        text-underline-offset: 0.2em;
     }
     body {
         @apply bg-background text-foreground font-sans antialiased;
@@ -167,6 +194,10 @@
     h2,
     h3 {
         @apply font-display tracking-tight;
+        text-wrap: balance;
+    }
+    p {
+        text-wrap: pretty;
     }
     :focus-visible {
         outline: 2px solid var(--ring);
@@ -208,4 +239,14 @@
 /* grade dos gráficos Unovis */
 .nf-grid line {
     stroke: var(--nf-linha);
+}
+
+/* alvo de toque: em tela de toque, todo controle pequeno ganha no mínimo 44×44 px */
+@utility alvo {
+    @media (pointer: coarse) {
+        min-height: 2.75rem;
+        min-width: 2.75rem;
+        display: inline-flex;
+        align-items: center;
+    }
 }

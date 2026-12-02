@@ -12,7 +12,7 @@ import { Link } from '@inertiajs/vue3';
 
     <div class="mx-auto grid min-h-[calc(100vh-3rem)] w-full max-w-5xl grid-cols-1 overflow-hidden rounded-2xl bg-superficie shadow-card sm:min-h-[calc(100vh-5rem)] md:grid-cols-2">
       <section class="on-dark relative hidden flex-col justify-between overflow-hidden bg-floresta p-10 text-white md:flex">
-        <Link href="/" class="w-fit rounded-full"><Wordmark tone="light" /></Link>
+        <Link href="/" class="alvo w-fit rounded-lg"><Wordmark tone="light" /></Link>
 
         <div class="relative z-10">
           <h1 class="font-display text-4xl leading-[1.05] font-bold text-balance">A dieta da consulta, acompanhada no dia a dia.</h1>
@@ -27,7 +27,7 @@ import { Link } from '@inertiajs/vue3';
       </section>
 
       <section class="flex flex-col justify-center p-6 sm:p-10">
-        <div class="mb-8 md:hidden"><Link href="/" class="w-fit rounded-full"><Wordmark /></Link></div>
+        <div class="mb-8 md:hidden"><Link href="/" class="alvo w-fit rounded-lg"><Wordmark /></Link></div>
         <slot />
       </section>
     </div>

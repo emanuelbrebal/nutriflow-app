@@ -10,13 +10,15 @@ import Metrics from '@/Layouts/Components/Nutritionist/NewEvaluation/Metrics.vue
 import ProfessionalLayout from '@/Layouts/ProfessionalLayout.vue';
 import { paciente } from '@/lib/demo';
 import { Head } from '@inertiajs/vue3';
+import { guardarNaUrl, lerDaUrl } from '@/lib/url';
 import { Save } from 'lucide-vue-next';
+import { ref, watch } from 'vue';
 
 defineOptions({ layout: ProfessionalLayout });
 
 const dataDeHoje = new Date().toISOString().slice(0, 10);
-const abaInicial =
-  typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('aba') === 'historico' ? 'historico' : 'nova';
+const aba = ref(lerDaUrl('aba', ['nova', 'historico'] as const, 'nova'));
+watch(aba, (v) => guardarNaUrl('aba', v === 'nova' ? null : v));
 
 const resultados = [
   { label: '% de gordura', valor: '21,5', un: '%' },
@@ -31,7 +33,7 @@ const resultados = [
   <Head title="Avaliações" />
 
   <div class="mx-auto flex max-w-6xl flex-col gap-6">
-    <Tabs :default-value="abaInicial" class="gap-6">
+    <Tabs v-model="aba" class="gap-6">
       <header class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p class="text-sm font-semibold text-tinta-2">Avaliação física · {{ paciente.nome }}</p>
@@ -100,7 +102,7 @@ const resultados = [
                 <Textarea
                   id="obs"
                   class="min-h-28"
-                  placeholder="Digite as observações da consulta..."
+                  placeholder="Digite as observações da consulta…"
                   model-value="Paciente relata boa adesão à dieta. Sentiu melhora na disposição. Aumentar foco em hidratação."
                 />
               </CardContent>

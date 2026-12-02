@@ -112,7 +112,7 @@ const pctKcal = computed(() => Math.round((totais.value.kcal / m.kcal) * 100));
     <!-- totais: barra fixa no celular/tablet -->
     <section
       aria-label="Totais do protocolo"
-      class="on-dark fixed inset-x-3 bottom-3 z-30 rounded-2xl bg-floresta p-4 text-white shadow-float lg:hidden"
+      class="on-dark fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-2xl bg-floresta p-4 text-white shadow-float lg:hidden"
     >
       <div class="flex items-baseline justify-between">
         <p class="num text-2xl font-bold">{{ fmt.int(totais.kcal) }}<span class="text-sm font-semibold text-neblina"> / {{ fmt.int(m.kcal) }} kcal</span></p>

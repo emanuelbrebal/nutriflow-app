@@ -25,7 +25,7 @@ const estado = computed(() => (pct.value > 105 ? 'acima' : pct.value >= 95 ? 'ok
       aria-valuemin="0"
       :aria-valuemax="meta"
     >
-      <div class="h-full rounded-full transition-[width] duration-500" :style="{ width: `${Math.min(pct, 100)}%`, background: cor }" />
+      <div class="h-full w-full origin-left rounded-full transition-transform duration-500" :style="{ transform: `scaleX(${Math.min(pct, 100) / 100})`, background: cor }" />
     </div>
     <p v-if="!compacto" class="mt-1 text-xs text-neblina">
       {{ estado === 'ok' ? 'Dentro da meta' : estado === 'acima' ? `${fmt.int(atual - meta)} ${unidade} acima` : `faltam ${fmt.int(meta - atual)} ${unidade}` }}

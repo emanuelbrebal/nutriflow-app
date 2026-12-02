@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BusyLabel from '@/Layouts/Components/Shell/BusyLabel.vue';
 import { ref } from 'vue';
 import { router } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
@@ -59,8 +60,7 @@ const handleUnlink = () => {
             class="bg-destructive hover:bg-destructive/90 text-white"
             :disabled="isLoading"
         >
-            <span v-if="isLoading">Processando...</span>
-            <span v-else>Sim, cancelar vínculo</span>
+            <BusyLabel :busy="isLoading" label="Cancelar vínculo" />
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>

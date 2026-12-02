@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BusyLabel from '@/Layouts/Components/Shell/BusyLabel.vue';
 import { useForm, usePage } from '@inertiajs/vue3';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -135,7 +136,7 @@ const submit = () => {
               <FieldLabel for="biological_sex">Sexo Biológico</FieldLabel>
               <Select v-model="form.biological_sex">
                 <SelectTrigger id="biological_sex" :class="{ 'border-destructive': form.errors.biological_sex }">
-                  <SelectValue placeholder="Selecione..." />
+                  <SelectValue placeholder="Selecione…" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem v-for="option in options.biological_sex" :key="String(option.value)"
@@ -231,8 +232,7 @@ const submit = () => {
         <div class="flex justify-end pt-4">
           <Button type="submit" :disabled="form.processing"
             class="bg-floresta hover:bg-floresta-2 text-white font-bold px-8">
-            <span v-if="form.processing">Salvando...</span>
-            <span v-else>Salvar Perfil</span>
+            <BusyLabel :busy="form.processing" label="Salvar perfil" />
           </Button>
         </div>
 

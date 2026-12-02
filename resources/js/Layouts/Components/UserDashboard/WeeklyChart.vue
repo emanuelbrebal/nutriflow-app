@@ -3,7 +3,11 @@ import { LineChart } from '@/components/ui/chart-line';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { hoje, semana } from '@/lib/demo';
 import { token } from '@/lib/tokens';
-import { onMounted, ref } from 'vue';
+import { guardarNaUrl, lerDaUrl } from '@/lib/url';
+import { onMounted, ref, watch } from 'vue';
+
+const grafico = ref(lerDaUrl('grafico', ['cal', 'macros', 'agua'] as const, 'cal'));
+watch(grafico, (v) => guardarNaUrl('grafico', v === 'cal' ? null : v));
 
 const pronto = ref(false);
 const cores = ref({ menta: '', floresta: '', proteina: '', gordura: '', agua: '', linha: '' });
@@ -27,7 +31,7 @@ const num = (t: number | Date) => (typeof t === 'number' ? t.toLocaleString('pt-
 
 <template>
   <section aria-labelledby="semana-titulo" class="flex flex-col gap-4 rounded-2xl bg-superficie p-5 shadow-card sm:p-6">
-    <Tabs default-value="cal" class="gap-4">
+    <Tabs v-model="grafico" class="gap-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h2 id="semana-titulo" class="text-lg font-semibold">Últimos 7 dias</h2>
         <TabsList aria-label="Indicador do gráfico">

@@ -1,4 +1,5 @@
 <script setup>
+import BusyLabel from '@/Layouts/Components/Shell/BusyLabel.vue';
 import { useForm, Link } from "@inertiajs/vue3";
 import AuthLayout from '@/Layouts/AuthLayout.vue';
 import { Button } from "@/components/ui/button"
@@ -30,7 +31,7 @@ defineOptions({
 
       <div>
         <Label class="mb-2" for="email">E-mail</Label>
-        <Input id="email" type="email" placeholder="seu@email.com" v-model="form.email" autocomplete="username" />
+        <Input id="email" name="email" type="email" inputmode="email" placeholder="voce@exemplo.com" v-model="form.email" autocomplete="username" spellcheck="false" autocapitalize="none" />
         <div v-if="form.errors.email" class="text-destructive text-sm mt-1">
           {{ form.errors.email }}
         </div>
@@ -38,7 +39,7 @@ defineOptions({
 
       <div>
         <Label class="mb-2" for="password">Senha</Label>
-        <Input id="password" type="password" placeholder="********" v-model="form.password"
+        <Input id="password" name="password" type="password" v-model="form.password"
           autocomplete="current-password" />
         <div v-if="form.errors.password" class="text-destructive text-sm mt-1">
           {{ form.errors.password }}
@@ -46,14 +47,13 @@ defineOptions({
       </div>
 
       <Button class="w-full mt-4" type="submit" :disabled="form.processing">
-        <span v-if="form.processing">Entrando...</span>
-        <span v-else>Entrar</span>
+        <BusyLabel :busy="form.processing" label="Entrar" />
       </Button>
     </form>
 
     <p class="mt-6 text-sm text-tinta-2 text-center">
       Não tem conta?
-      <Link :href="route('register.redirect')" class="font-bold text-menta-texto hover:underline">
+      <Link :href="route('register.redirect')" class="alvo justify-center font-bold text-menta-texto hover:underline">
       Cadastre-se
       </Link>
     </p>

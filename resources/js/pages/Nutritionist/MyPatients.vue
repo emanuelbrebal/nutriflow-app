@@ -38,7 +38,7 @@ defineProps<{
           Pacientes vinculados
           <TooltipProvider>
             <Tooltip>
-              <TooltipTrigger class="rounded-full">
+              <TooltipTrigger class="alvo justify-center rounded-full">
                 <Info class="size-4" aria-hidden="true" /><span class="sr-only">Sobre esta tela</span>
               </TooltipTrigger>
               <TooltipContent>
@@ -68,7 +68,7 @@ defineProps<{
 
     <div class="relative">
       <Label for="patient-search" class="sr-only">Buscar paciente</Label>
-      <Input id="patient-search" type="text" placeholder="Buscar paciente por nome, código ou e-mail..." class="h-12 rounded-full pl-11" />
+      <Input id="patient-search" type="text" placeholder="Buscar paciente por nome, código ou e-mail…" class="h-12 rounded-lg pl-11" />
       <Search class="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-tinta-2" aria-hidden="true" />
     </div>
 

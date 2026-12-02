@@ -145,7 +145,7 @@ const submitProfileUpdate = () => {
                                 <Select v-model="form.biological_sex">
                                     <SelectTrigger id="biological_sex"
                                         :class="{ 'border-destructive': form.errors.biological_sex }">
-                                        <SelectValue placeholder="Selecione..." />
+                                        <SelectValue placeholder="Selecione…" />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem v-for="option in options.biological_sex" :key="String(option.value)"

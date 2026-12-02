@@ -61,7 +61,7 @@ const faq = [
           :exit="{ y: -80, opacity: 0 }"
           :transition="{ type: 'spring', stiffness: 260, damping: 26 }"
         >
-          <a href="#" class="rounded-full" aria-label="Voltar ao topo"><LogoMark :size="28" /></a>
+          <a href="#" class="alvo justify-center rounded-lg" aria-label="Voltar ao topo"><LogoMark :size="28" /></a>
           <ul class="hidden items-center gap-6 text-sm font-semibold text-tinta-2 sm:flex">
             <li v-for="l in nav" :key="l.href"><a :href="l.href" class="rounded hover:text-tinta">{{ l.label }}</a></li>
           </ul>
@@ -78,11 +78,11 @@ const faq = [
         </svg>
 
         <nav aria-label="Principal" class="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-          <Link href="/" class="rounded-full" aria-label="NutriFlow, início"><Wordmark tone="light" /></Link>
+          <Link href="/" class="alvo rounded-lg" aria-label="NutriFlow, início"><Wordmark tone="light" /></Link>
           <ul class="hidden items-center gap-7 text-sm font-semibold text-neblina md:flex">
-            <li v-for="l in nav" :key="l.href"><a :href="l.href" class="rounded hover:text-white">{{ l.label }}</a></li>
+            <li v-for="l in nav" :key="l.href"><a :href="l.href" class="alvo rounded hover:text-white">{{ l.label }}</a></li>
           </ul>
-          <Link :href="route('login.redirect')" class="press rounded-full border border-neblina/40 px-4 py-2 text-sm font-semibold hover:bg-floresta-2">
+          <Link :href="route('login.redirect')" class="press alvo rounded-lg border border-neblina/40 px-4 py-2 text-sm font-semibold hover:bg-floresta-2">
             Entrar
           </Link>
         </nav>
@@ -96,8 +96,8 @@ const faq = [
                   :key="`${p}-${i}`"
                   class="inline-block"
                   :class="i >= destaque ? 'text-menta' : ''"
-                  :initial="{ opacity: 0, y: '0.5em', filter: 'blur(8px)' }"
-                  :animate="{ opacity: 1, y: 0, filter: 'blur(0px)' }"
+                  :initial="{ opacity: 0, y: '0.4em' }"
+                  :animate="{ opacity: 1, y: 0 }"
                   :transition="{ duration: 0.6, delay: 0.1 + i * 0.06, ease: [0.22, 1, 0.36, 1] }"
                 >
                   {{ p }}
@@ -111,7 +111,7 @@ const faq = [
               <Button variant="accent" size="lg" as-child>
                 <Link :href="route('register.redirect')">Testar com dados de exemplo <ArrowRight aria-hidden="true" /></Link>
               </Button>
-              <a href="#telas" class="rounded px-1 font-semibold text-white underline decoration-menta decoration-2 underline-offset-8 hover:decoration-amarelo">
+              <a href="#telas" class="alvo rounded px-1 font-semibold text-white underline decoration-menta decoration-2 underline-offset-8 hover:decoration-amarelo">
                 Ver as telas
               </a>
             </div>
@@ -166,7 +166,7 @@ const faq = [
                 <ArrowRight class="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <p class="text-center text-sm text-floresta">
-                Já tem conta? <Link :href="route('login.redirect')" class="font-semibold underline underline-offset-4">Entrar</Link>
+                Já tem conta? <Link :href="route('login.redirect')" class="alvo justify-center font-semibold underline underline-offset-4">Entrar</Link>
               </p>
             </div>
           </div>
@@ -176,7 +176,7 @@ const faq = [
           <h2 id="faq-titulo" class="text-center text-4xl font-bold sm:text-5xl">Perguntas frequentes</h2>
           <div class="mt-10 flex flex-col gap-3">
             <details v-for="(f, i) in faq" :key="f.q" :open="i === 0" class="group rounded-2xl bg-superficie p-5 shadow-card open:ring-2 open:ring-menta">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded font-semibold [&::-webkit-details-marker]:hidden">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded font-semibold [&::-webkit-details-marker]:hidden">
                 {{ f.q }}
                 <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-fundo text-lg transition-transform group-open:rotate-45" aria-hidden="true">+</span>
               </summary>
@@ -193,8 +193,8 @@ const faq = [
         <div class="mx-auto max-w-6xl px-5 pt-28 pb-10 sm:px-8 sm:pt-32">
           <div class="flex flex-col justify-between gap-6 text-sm text-neblina sm:flex-row sm:items-center">
             <ul class="flex flex-wrap gap-6">
-              <li v-for="l in nav" :key="l.href"><a :href="l.href" class="rounded hover:text-white">{{ l.label }}</a></li>
-              <li><Link :href="route('login.redirect')" class="rounded hover:text-white">Entrar</Link></li>
+              <li v-for="l in nav" :key="l.href"><a :href="l.href" class="alvo rounded hover:text-white">{{ l.label }}</a></li>
+              <li><Link :href="route('login.redirect')" class="alvo rounded hover:text-white">Entrar</Link></li>
             </ul>
             <p>Projeto de portfólio de Emanuel Brebal · dados fictícios</p>
           </div>

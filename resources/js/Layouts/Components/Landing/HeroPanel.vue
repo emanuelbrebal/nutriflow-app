@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import NumberFlow from '@number-flow/vue';
-import { motion, useScroll, useSpring, useTransform } from 'motion-v';
+import { motion } from 'motion-v';
 import { Droplet, Leaf, Target } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
 
@@ -12,13 +12,6 @@ onMounted(() =>
     progresso.value = 0.62;
   }, 450),
 );
-
-// parallax leve dos selos flutuantes enquanto o hero sai da tela
-const { scrollY } = useScroll();
-const suave = useSpring(scrollY, { stiffness: 120, damping: 30 });
-const sobe = useTransform(suave, [0, 600], [0, -90]);
-const desce = useTransform(suave, [0, 600], [0, 60]);
-const gira = useTransform(suave, [0, 600], [12, 40]);
 
 const barras = [
   { l: 'Proteínas', v: 59, c: 'var(--nf-proteina)' },
@@ -65,10 +58,10 @@ const C = 2 * Math.PI * 50;
           <div class="flex justify-between text-xs font-semibold"><span>{{ b.l }}</span><span class="text-tinta-2">{{ b.v }}%</span></div>
           <div class="mt-1 h-2 overflow-hidden rounded-full bg-muted">
             <motion.div
-              class="h-full rounded-full"
-              :style="{ background: b.c }"
-              :initial="{ width: '0%' }"
-              :animate="{ width: `${b.v}%` }"
+              class="h-full origin-left rounded-full"
+              :style="{ background: b.c, width: `${b.v}%` }"
+              :initial="{ scaleX: 0 }"
+              :animate="{ scaleX: 1 }"
               :transition="{ duration: 1.1, delay: 0.6 + i * 0.12, ease: [0.22, 1, 0.36, 1] }"
             />
           </div>
@@ -76,20 +69,20 @@ const C = 2 * Math.PI * 50;
       </div>
     </motion.div>
 
-    <motion.div :style="{ y: sobe }" class="absolute -top-7 right-6 lg:right-auto lg:-left-6">
+    <div class="absolute -top-7 right-6 lg:right-auto lg:-left-6">
       <div class="flex size-14 -rotate-6 items-center justify-center rounded-2xl bg-proteina shadow-float">
         <Target class="size-7 text-floresta" />
       </div>
-    </motion.div>
-    <motion.div :style="{ y: desce }" class="absolute -right-3 -bottom-8 lg:right-6 lg:-bottom-12">
+    </div>
+    <div class="absolute -right-3 -bottom-8 lg:right-6 lg:-bottom-12">
       <div class="flex size-14 rotate-6 items-center justify-center rounded-2xl bg-agua shadow-float">
         <Droplet class="size-7 text-white" />
       </div>
-    </motion.div>
-    <motion.div :style="{ y: sobe, rotate: gira }" class="absolute top-1/2 -left-8 hidden lg:block">
+    </div>
+    <div class="absolute top-1/2 -left-8 hidden rotate-12 lg:block">
       <div class="flex size-12 items-center justify-center rounded-2xl bg-menta shadow-float">
         <Leaf class="size-6 text-floresta" />
       </div>
-    </motion.div>
+    </div>
   </div>
 </template>

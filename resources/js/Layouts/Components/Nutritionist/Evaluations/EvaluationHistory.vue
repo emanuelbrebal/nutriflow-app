@@ -10,7 +10,7 @@ import {
   useVueTable,
   type SortingState,
 } from '@tanstack/vue-table';
-import { ArrowDownUp, ArrowDown, ArrowUp } from 'lucide-vue-next';
+import { ArrowDown, ArrowDownRight, ArrowDownUp, ArrowUp, ArrowUpRight } from 'lucide-vue-next';
 import { h, ref } from 'vue';
 import DeltaChip from './DeltaChip.vue';
 
@@ -74,10 +74,13 @@ const ordemLabel = (s: false | 'asc' | 'desc') => (s === 'asc' ? 'crescente' : s
         <p class="num text-4xl leading-none font-bold">{{ r.valor }}<span class="ml-1 text-base text-neblina">{{ r.un }}</span></p>
         <div class="flex items-center justify-between gap-3">
           <span
-            class="num rounded-full px-2 py-0.5 text-xs font-bold"
+            class="num inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold"
             :class="(r.melhor === 'cai') === r.delta < 0 ? 'bg-menta text-floresta' : 'bg-amarelo text-floresta'"
           >
-            {{ r.delta < 0 ? '▼ −' : '▲ +' }}{{ fmt.dec(Math.abs(r.delta)) }}{{ r.du }}
+            <ArrowDownRight v-if="r.delta < 0" class="size-3.5" aria-hidden="true" />
+            <ArrowUpRight v-else class="size-3.5" aria-hidden="true" />
+            {{ r.delta < 0 ? '−' : '+' }}{{ fmt.dec(Math.abs(r.delta)) }}{{ r.du }}
+            <span class="sr-only">desde a primeira avaliação</span>
           </span>
           <div class="w-20"><Sparkline :values="r.serie" color="var(--nf-menta)" :height="28" /></div>
         </div>
@@ -101,7 +104,7 @@ const ordemLabel = (s: false | 'asc' | 'desc') => (s === 'asc' ? 'crescente' : s
               <button
                 v-if="header.column.getCanSort()"
                 type="button"
-                class="inline-flex items-center gap-1 rounded uppercase hover:text-tinta"
+                class="alvo inline-flex items-center gap-1 rounded uppercase hover:text-tinta"
                 :aria-label="`Ordenar por ${header.column.columnDef.header} (${ordemLabel(header.column.getIsSorted())})`"
                 @click="header.column.toggleSorting()"
               >

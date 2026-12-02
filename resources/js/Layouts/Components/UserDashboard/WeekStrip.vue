@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { hoje, semana } from '@/lib/demo';
+import { Check, Circle, Minus } from 'lucide-vue-next';
 
 // marca o dia batido quando as calorias ficam até 10% da meta
 const dias = semana.map((d, i) => ({
@@ -18,7 +19,9 @@ const dias = semana.map((d, i) => ({
         :class="d.hoje ? 'bg-floresta text-white' : d.ok ? 'bg-menta text-floresta' : 'border border-linha text-tinta-2'"
         :aria-label="`${d.dia}: ${d.hoje ? 'hoje' : d.ok ? 'meta batida' : 'fora da meta'}`"
       >
-        {{ d.hoje ? '•' : d.ok ? '✓' : '–' }}
+        <Circle v-if="d.hoje" class="size-2.5 fill-current" aria-hidden="true" />
+        <Check v-else-if="d.ok" class="size-4" stroke-width="3" aria-hidden="true" />
+        <Minus v-else class="size-4" aria-hidden="true" />
       </span>
     </li>
   </ol>
