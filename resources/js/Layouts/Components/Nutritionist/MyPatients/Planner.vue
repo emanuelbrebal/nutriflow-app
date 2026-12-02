@@ -83,7 +83,7 @@ const totalCount = computed(() => tasks.value.length);
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger>
-                <Info class="w-4 h-4 text-gray-500" />
+                <Info class="w-4 h-4 text-tinta-2" />
               </TooltipTrigger>
               <TooltipContent>
                 <p>Suas tarefas pendentes da semana.</p>
@@ -114,12 +114,12 @@ const totalCount = computed(() => tasks.value.length);
 
         <TableBody>
           <TableRow v-if="tasks.length === 0">
-            <TableCell colspan="4" class="text-center text-gray-500">
+            <TableCell colspan="4" class="text-center text-tinta-2">
               Nenhuma tarefa pendente!
             </TableCell>
           </TableRow>
 
-          <TableRow v-for="task in tasks" :key="task.id" :class="task.done ? 'bg-gray-50' : ''">
+          <TableRow v-for="task in tasks" :key="task.id" :class="task.done ? 'bg-fundo' : ''">
             
             <TableCell>
               <Checkbox :checked="task.done" />
@@ -128,13 +128,13 @@ const totalCount = computed(() => tasks.value.length);
             <TableCell>
               <div 
                 class="font-medium" 
-                :class="task.done ? 'line-through text-gray-500' : 'text-gray-900'"
+                :class="task.done ? 'line-through text-tinta-2' : 'text-tinta'"
               >
                 {{ task.task }}
               </div>
               <div 
                 class="text-sm"
-                :class="task.done ? 'line-through text-gray-400' : 'text-gray-600'"
+                :class="task.done ? 'line-through text-tinta-2' : 'text-tinta-2'"
               >
                 Paciente: {{ task.patient }}
               </div>
@@ -142,7 +142,7 @@ const totalCount = computed(() => tasks.value.length);
             
             <TableCell 
               class="text-sm"
-              :class="task.done ? 'line-through text-gray-400' : 'text-gray-700'"
+              :class="task.done ? 'line-through text-tinta-2' : 'text-tinta-2'"
             >
               {{ task.due }}
             </TableCell>
@@ -161,7 +161,7 @@ const totalCount = computed(() => tasks.value.length);
     </CardContent>
 
     <CardFooter>
-      <p class="text-sm text-gray-600">
+      <p class="text-sm text-tinta-2">
         {{ completedCount }} de {{ totalCount }} tarefas concluídas.
       </p>
     </CardFooter>

@@ -60,7 +60,7 @@ function goBack() {
       <h1 class="text-3xl font-bold">
         Nossos Planos
       </h1>
-      <p class="text-lg text-gray-600 mt-2">
+      <p class="text-lg text-tinta-2 mt-2">
         Escolha o plano que melhor se adapta aos seus objetivos e 
         desbloqueie todo o potencial do Nutriflow.
       </p>
@@ -79,8 +79,8 @@ function goBack() {
           <p class="text-center text-4xl font-bold mb-6">Gratuito</p>
           <ul class="space-y-2">
             <li v-for="feature in featuresBasico" :key="feature" class="flex items-center gap-2">
-              <Check class="w-5 h-5 text-green-500" />
-              <span class="text-gray-700">{{ feature }}</span>
+              <Check class="w-5 h-5 text-menta-texto" />
+              <span class="text-tinta-2">{{ feature }}</span>
             </li>
           </ul>
         </CardContent>
@@ -91,7 +91,7 @@ function goBack() {
         </CardFooter>
       </Card>
 
-      <Card class="flex flex-col border-2 border-green-500 shadow-lg">
+      <Card class="flex flex-col border-2 border-menta shadow-lg">
         <CardHeader class="text-center">
           <CardTitle class="text-xl font-semibold">Intermediário</CardTitle>
           <CardDescription>
@@ -100,17 +100,17 @@ function goBack() {
         </CardHeader>
         <CardContent class="flex-1">
           <p class="text-center text-4xl font-bold mb-6">
-            R$49<span class="text-lg font-normal text-gray-600">/mês</span>
+            R$49<span class="text-lg font-normal text-tinta-2">/mês</span>
           </p>
           <ul class="space-y-2">
             <li v-for="feature in featuresIntermediario" :key="feature" class="flex items-center gap-2">
-              <Check class="w-5 h-5 text-green-500" />
-              <span class="text-gray-700">{{ feature }}</span>
+              <Check class="w-5 h-5 text-menta-texto" />
+              <span class="text-tinta-2">{{ feature }}</span>
             </li>
           </ul>
         </CardContent>
         <CardFooter>
-          <Button as-child class="w-full bg-green-500 hover:bg-green-600">
+          <Button as-child class="w-full bg-floresta hover:bg-floresta-2">
             <Link :href="route('payment.redirect', { plan: 'intermediario' })">Assinar Plano</Link>
           </Button>
         </CardFooter>
@@ -125,12 +125,12 @@ function goBack() {
         </CardHeader>
         <CardContent class="flex-1">
           <p class="text-center text-4xl font-bold mb-6">
-            R$79<span class="text-lg font-normal text-gray-600">/mês</span>
+            R$79<span class="text-lg font-normal text-tinta-2">/mês</span>
           </p>
           <ul class="space-y-2">
             <li v-for="feature in featuresPremium" :key="feature" class="flex items-center gap-2">
-              <Check class="w-5 h-5 text-green-500" />
-              <span class="text-gray-700">{{ feature }}</span>
+              <Check class="w-5 h-5 text-menta-texto" />
+              <span class="text-tinta-2">{{ feature }}</span>
             </li>
           </ul>
         </CardContent>

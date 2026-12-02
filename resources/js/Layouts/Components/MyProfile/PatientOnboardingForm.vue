@@ -78,10 +78,10 @@ const submit = () => {
 </script>
 
 <template>
-  <div class="w-full bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+  <div class="w-full bg-superficie rounded-xl shadow-sm border border-linha p-8">
     <div class="mb-8">
-      <h2 class="text-2xl font-bold text-gray-900">Complete seu Perfil</h2>
-      <p class="text-gray-500 mt-1">
+      <h2 class="text-2xl font-bold text-tinta">Complete seu Perfil</h2>
+      <p class="text-tinta-2 mt-1">
         Essas informações são essenciais para que seu nutricionista crie o melhor plano para você.
       </p>
     </div>
@@ -102,13 +102,13 @@ const submit = () => {
               <div class="flex items-center gap-4">
                 <input id="profile_picture" name="profile_picture" type="file" accept="image/*"
                   @change="handleFileChange"
-                  class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer file:text-green-700 file:bg-green-50 file:rounded-md file:px-2 file:py-1 file:mr-4 hover:file:bg-green-100"
-                  :class="{ 'border-red-500': form.errors.profile_picture }" />
+                  class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer file:text-menta-texto file:bg-menta-claro file:rounded-md file:px-2 file:py-1 file:mr-4 hover:file:bg-menta-claro"
+                  :class="{ 'border-destructive': form.errors.profile_picture }" />
               </div>
               <FieldDescription>
                 Recomendado: JPG ou PNG. Máximo 2MB.
               </FieldDescription>
-              <p v-if="form.errors.profile_picture" class="text-xs text-red-500 mt-1">
+              <p v-if="form.errors.profile_picture" class="text-xs text-destructive mt-1">
                 {{ form.errors.profile_picture }}
               </p>
             </Field>
@@ -116,8 +116,8 @@ const submit = () => {
             <Field>
               <FieldLabel for="mobile_number">Número de Celular</FieldLabel>
               <Input id="mobile_number" type="tel" placeholder="(00) 00000-0000" v-model="form.mobile_number"
-                @input="handlePhoneMask" :class="{ 'border-red-500': form.errors.mobile_number }" />
-              <p v-if="form.errors.mobile_number" class="text-xs text-red-500 mt-1">
+                @input="handlePhoneMask" :class="{ 'border-destructive': form.errors.mobile_number }" />
+              <p v-if="form.errors.mobile_number" class="text-xs text-destructive mt-1">
                 {{ form.errors.mobile_number }}
               </p>
             </Field>
@@ -125,8 +125,8 @@ const submit = () => {
             <Field>
               <FieldLabel for="birth_date">Data de Nascimento</FieldLabel>
               <Input id="birth_date" type="date" v-model="form.birth_date"
-                :class="{ 'border-red-500': form.errors.birth_date }" />
-              <p v-if="form.errors.birth_date" class="text-xs text-red-500 mt-1">
+                :class="{ 'border-destructive': form.errors.birth_date }" />
+              <p v-if="form.errors.birth_date" class="text-xs text-destructive mt-1">
                 {{ form.errors.birth_date }}
               </p>
             </Field>
@@ -134,7 +134,7 @@ const submit = () => {
             <Field>
               <FieldLabel for="biological_sex">Sexo Biológico</FieldLabel>
               <Select v-model="form.biological_sex">
-                <SelectTrigger id="biological_sex" :class="{ 'border-red-500': form.errors.biological_sex }">
+                <SelectTrigger id="biological_sex" :class="{ 'border-destructive': form.errors.biological_sex }">
                   <SelectValue placeholder="Selecione..." />
                 </SelectTrigger>
                 <SelectContent>
@@ -144,7 +144,7 @@ const submit = () => {
                   </SelectItem>
                 </SelectContent>
               </Select>
-              <p v-if="form.errors.biological_sex" class="text-xs text-red-500 mt-1">
+              <p v-if="form.errors.biological_sex" class="text-xs text-destructive mt-1">
                 {{ form.errors.biological_sex }}
               </p>
             </Field>
@@ -163,9 +163,9 @@ const submit = () => {
             <Field>
               <FieldLabel for="height">Altura (cm)</FieldLabel>
               <Input id="height" type="number" placeholder="Ex: 175" v-model="form.height"
-                :class="{ 'border-red-500': form.errors.height }" />
+                :class="{ 'border-destructive': form.errors.height }" />
               <FieldDescription>Use centímetros (sem vírgula).</FieldDescription>
-              <p v-if="form.errors.height" class="text-xs text-red-500 mt-1">
+              <p v-if="form.errors.height" class="text-xs text-destructive mt-1">
                 {{ form.errors.height }}
               </p>
             </Field>
@@ -173,8 +173,8 @@ const submit = () => {
             <Field>
               <FieldLabel for="weight">Peso (kg)</FieldLabel>
               <Input id="weight" type="number" placeholder="Ex: 70.5" step="0.1" v-model="form.weight"
-                :class="{ 'border-red-500': form.errors.weight }" />
-              <p v-if="form.errors.weight" class="text-xs text-red-500 mt-1">
+                :class="{ 'border-destructive': form.errors.weight }" />
+              <p v-if="form.errors.weight" class="text-xs text-destructive mt-1">
                 {{ form.errors.weight }}
               </p>
             </Field>
@@ -193,7 +193,7 @@ const submit = () => {
             <Field>
               <FieldLabel for="main_objective">Qual seu principal objetivo?</FieldLabel>
               <Select v-model="form.main_objective">
-                <SelectTrigger id="main_objective" :class="{ 'border-red-500': form.errors.main_objective }">
+                <SelectTrigger id="main_objective" :class="{ 'border-destructive': form.errors.main_objective }">
                   <SelectValue placeholder="Selecione um objetivo" />
                 </SelectTrigger>
                 <SelectContent>
@@ -203,7 +203,7 @@ const submit = () => {
                   </SelectItem>
                 </SelectContent>
               </Select>
-              <p v-if="form.errors.main_objective" class="text-xs text-red-500 mt-1">
+              <p v-if="form.errors.main_objective" class="text-xs text-destructive mt-1">
                 {{ form.errors.main_objective }}
               </p>
             </Field>
@@ -211,7 +211,7 @@ const submit = () => {
             <Field>
               <FieldLabel for="activity_level">Nível de Atividade Física</FieldLabel>
               <Select v-model="form.activity_level">
-                <SelectTrigger id="activity_level" :class="{ 'border-red-500': form.errors.activity_level }">
+                <SelectTrigger id="activity_level" :class="{ 'border-destructive': form.errors.activity_level }">
                   <SelectValue placeholder="Selecione sua frequência de exercícios" />
                 </SelectTrigger>
                 <SelectContent>
@@ -221,7 +221,7 @@ const submit = () => {
                   </SelectItem>
                 </SelectContent>
               </Select>
-              <p v-if="form.errors.activity_level" class="text-xs text-red-500 mt-1">
+              <p v-if="form.errors.activity_level" class="text-xs text-destructive mt-1">
                 {{ form.errors.activity_level }}
               </p>
             </Field>
@@ -230,7 +230,7 @@ const submit = () => {
 
         <div class="flex justify-end pt-4">
           <Button type="submit" :disabled="form.processing"
-            class="bg-green-600 hover:bg-green-700 text-white font-bold px-8">
+            class="bg-floresta hover:bg-floresta-2 text-white font-bold px-8">
             <span v-if="form.processing">Salvando...</span>
             <span v-else>Salvar Perfil</span>
           </Button>

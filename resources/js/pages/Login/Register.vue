@@ -37,7 +37,7 @@ const submit = () => {
 <template>
   <div>
     <h2 class="text-2xl font-bold mb-2">Crie sua conta</h2>
-    <p class="text-gray-500 mb-6 text-sm">
+    <p class="text-tinta-2 mb-6 text-sm">
       Preencha os dados básicos para acessar a plataforma.
     </p>
 
@@ -55,7 +55,7 @@ const submit = () => {
             </SelectItem>
           </SelectContent>
         </Select>
-        <div v-if="form.errors.account_type" class="text-red-500 text-sm mt-1">
+        <div v-if="form.errors.account_type" class="text-destructive text-sm mt-1">
           {{ form.errors.account_type }}
         </div>
       </div>
@@ -63,7 +63,7 @@ const submit = () => {
       <div>
         <Label class="mb-2 block" for="name">Nome completo</Label>
         <Input id="name" type="text" placeholder="Digite seu nome" v-model="form.name" />
-        <div v-if="form.errors.name" class="text-red-500 text-sm mt-1">
+        <div v-if="form.errors.name" class="text-destructive text-sm mt-1">
           {{ form.errors.name }}
         </div>
       </div>
@@ -71,7 +71,7 @@ const submit = () => {
       <div>
         <Label class="mb-2 block" for="email">E-mail</Label>
         <Input id="email" type="email" placeholder="seu@email.com" v-model="form.email" />
-        <div v-if="form.errors.email" class="text-red-500 text-sm mt-1">
+        <div v-if="form.errors.email" class="text-destructive text-sm mt-1">
           {{ form.errors.email }}
         </div>
       </div>
@@ -79,7 +79,7 @@ const submit = () => {
       <div>
         <Label class="mb-2 block" for="password">Senha</Label>
         <Input id="password" type="password" placeholder="••••••••" v-model="form.password" />
-        <div v-if="form.errors.password" class="text-red-500 text-sm mt-1">
+        <div v-if="form.errors.password" class="text-destructive text-sm mt-1">
           {{ form.errors.password }}
         </div>
       </div>
@@ -89,12 +89,12 @@ const submit = () => {
       </Button>
     </form>
 
-    <p class="mt-6 text-sm text-gray-500 text-center">
+    <p class="mt-6 text-sm text-tinta-2 text-center">
       Já tem conta?
-      <Link :href="route('login.redirect')" class="text-green-600 hover:underline font-semibold">Faça login</Link>
+      <Link :href="route('login.redirect')" class="text-menta-texto hover:underline font-semibold">Faça login</Link>
     </p>
 
-    <p class="mt-4 text-xs text-gray-400 text-center px-4">
+    <p class="mt-4 text-xs text-tinta-2 text-center px-4">
       Ao continuar, você concorda com nossos <a href="#" class="underline">termos de uso</a> e <a href="#"
         class="underline">política de privacidade</a>.
     </p>

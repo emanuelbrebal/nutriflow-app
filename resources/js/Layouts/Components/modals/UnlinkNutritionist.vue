@@ -38,13 +38,13 @@ const handleUnlink = () => {
 <template>
   <AlertDialog>
     <AlertDialogTrigger as-child>
-      <Button variant="outline" class="border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800">
+      <Button variant="outline" class="border-destructive/40 text-destructive hover:bg-destructive/5 hover:text-destructive">
         Cancelar vínculo
       </Button>
     </AlertDialogTrigger>
     <AlertDialogContent>
       <AlertDialogHeader>
-        <AlertDialogTitle class="text-red-600">Tem certeza que deseja cancelar o vínculo?</AlertDialogTitle>
+        <AlertDialogTitle class="text-destructive">Tem certeza que deseja cancelar o vínculo?</AlertDialogTitle>
         <AlertDialogDescription>
           Ao cancelar, seu nutricionista perderá o acesso aos seus dados e não poderá mais atualizar seu protocolo.
           <br><br>
@@ -56,7 +56,7 @@ const handleUnlink = () => {
         
         <AlertDialogAction 
             @click.prevent="handleUnlink" 
-            class="bg-red-600 hover:bg-red-700 text-white"
+            class="bg-destructive hover:bg-destructive/90 text-white"
             :disabled="isLoading"
         >
             <span v-if="isLoading">Processando...</span>

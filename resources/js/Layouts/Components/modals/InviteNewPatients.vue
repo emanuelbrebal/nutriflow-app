@@ -14,6 +14,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
+import { UserPlus } from 'lucide-vue-next';
 import LinkPatientsCard from '../MyProfile/LinkedNutritionist/LinkPatientsCard.vue';
 
 const page = usePage();
@@ -25,9 +26,8 @@ const user = computed(() => page.props.auth.user)
 <template>
   <AlertDialog>
     <AlertDialogTrigger as-child>
-      <Button variant="outline" class="text-white bg-emerald-500 hover:bg-emerald-600 w-full border-0 shadow-sm"
-        as-child>
-        <span>Convidar Novos Pacientes</span>
+      <Button>
+        <UserPlus aria-hidden="true" /> Convidar pacientes
       </Button>
     </AlertDialogTrigger>
     <AlertDialogContent class="sm:max-w-4xl w-[95vw]">

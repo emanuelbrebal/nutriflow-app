@@ -31,7 +31,7 @@ defineOptions({
       <div>
         <Label class="mb-2" for="email">E-mail</Label>
         <Input id="email" type="email" placeholder="seu@email.com" v-model="form.email" autocomplete="username" />
-        <div v-if="form.errors.email" class="text-red-500 text-sm mt-1">
+        <div v-if="form.errors.email" class="text-destructive text-sm mt-1">
           {{ form.errors.email }}
         </div>
       </div>
@@ -40,7 +40,7 @@ defineOptions({
         <Label class="mb-2" for="password">Senha</Label>
         <Input id="password" type="password" placeholder="********" v-model="form.password"
           autocomplete="current-password" />
-        <div v-if="form.errors.password" class="text-red-500 text-sm mt-1">
+        <div v-if="form.errors.password" class="text-destructive text-sm mt-1">
           {{ form.errors.password }}
         </div>
       </div>
@@ -51,9 +51,9 @@ defineOptions({
       </Button>
     </form>
 
-    <p class="mt-6 text-sm text-gray-500 text-center">
+    <p class="mt-6 text-sm text-tinta-2 text-center">
       Não tem conta?
-      <Link :href="route('register.redirect')" class="font-bold text-green-500 hover:underline">
+      <Link :href="route('register.redirect')" class="font-bold text-menta-texto hover:underline">
       Cadastre-se
       </Link>
     </p>

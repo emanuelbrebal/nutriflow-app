@@ -5,6 +5,7 @@ import { ref } from 'vue'
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { Search, Info } from "lucide-vue-next"
 import {
   Tooltip,
@@ -28,56 +29,49 @@ defineProps<{
 </script>
 
 <template>
+  <Head title="Meus pacientes" />
 
-  <Head title="Nutriflow - Meus Pacientes">
-  </Head>
-
-  <section class="flex flex-col lg:flex-row min-h-full w-full gap-6 mb-4 p-4 md:p-0">
-    
-    <article id="my-patients" class="justify-center w-[90%] p-6 md:p-8 shadow-sm bg-white rounded-xl border border-gray-100">
-      
-      <div class="mb-6">
-        <h2 class="text-xl font-bold text-gray-900 mb-2">Bem-vindo ao painel de seus pacientes!</h2>
-        <div class="flex items-center gap-2 text-sm text-gray-600">
-            <span class="font-medium">Seus pacientes vinculados</span>
-            <TooltipProvider>
+  <div class="mx-auto flex max-w-6xl flex-col gap-6">
+    <header class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="flex items-center gap-1.5 text-sm font-semibold text-tinta-2">
+          Pacientes vinculados
+          <TooltipProvider>
             <Tooltip>
-                <TooltipTrigger>
-                    <Info class="w-4 h-4 text-gray-400 hover:text-gray-600 cursor-help" />
-                </TooltipTrigger>
-                <TooltipContent>
-                <p class="text-center max-w-xs text-xs">
-                    Gerencie seus pacientes nesta aba.
-                    <br>
-                    Acompanhe protocolos, avaliações e status.
-                </p>
-                </TooltipContent>
+              <TooltipTrigger class="rounded-full">
+                <Info class="size-4" aria-hidden="true" /><span class="sr-only">Sobre esta tela</span>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p class="max-w-xs text-center text-xs">Acompanhe protocolos, avaliações e status dos seus pacientes.</p>
+              </TooltipContent>
             </Tooltip>
-            </TooltipProvider>
-        </div>
+          </TooltipProvider>
+        </p>
+        <h1 class="mt-1 text-3xl font-bold sm:text-4xl">Meus pacientes</h1>
       </div>
+      <InviteNewPatients />
+    </header>
 
-      <div class="flex flex-col gap-4 mb-6">
-        <div class="relative w-full">
-          <InviteNewPatients />
-        </div>
-
-          <div class="relative w-full">
-            <Input id="patient-search" type="text" placeholder="Buscar paciente por nome, código ou email..." class="pl-10 bg-gray-50 border-gray-200 focus:bg-white transition-colors" />
-            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
-                <Search class="w-4 h-4 text-gray-400" />
-            </span>
-          </div>
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <div class="on-dark rounded-2xl bg-floresta p-5 text-white">
+        <p class="text-sm text-neblina">Pacientes ativos</p>
+        <p class="num mt-1 text-4xl font-bold">{{ patients.filter((p) => p.user?.account_status === 2).length }}</p>
       </div>
+      <div class="rounded-2xl bg-superficie p-5 shadow-card">
+        <p class="text-sm text-tinta-2">Total vinculado</p>
+        <p class="num mt-1 text-4xl font-bold">{{ patients.length }}</p>
+      </div>
+      <div class="col-span-2 flex items-center rounded-2xl bg-menta-claro p-5 sm:col-span-1">
+        <p class="text-sm text-floresta">Convide pelo seu código de acesso e o paciente aparece aqui na hora.</p>
+      </div>
+    </div>
 
-     
-      <PatientsListTable :patients="patients" />
+    <div class="relative">
+      <Label for="patient-search" class="sr-only">Buscar paciente</Label>
+      <Input id="patient-search" type="text" placeholder="Buscar paciente por nome, código ou e-mail..." class="h-12 rounded-full pl-11" />
+      <Search class="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-tinta-2" aria-hidden="true" />
+    </div>
 
-    </article>
-
-    <!-- <aside id="planner" class="w-full lg:w-2/5 p-6 md:p-8 shadow-sm bg-white rounded-xl border border-gray-100 h-fit">
-      <Planner/>
-    </aside> -->
-
-  </section>
+    <PatientsListTable :patients="patients" />
+  </div>
 </template>

@@ -93,10 +93,10 @@ const submit = () => {
 </script>
 
 <template>
-  <div class="w-full bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+  <div class="w-full bg-superficie rounded-xl shadow-sm border border-linha p-8">
     <div class="mb-8">
-      <h2 class="text-2xl font-bold text-gray-900">Perfil Profissional</h2>
-      <p class="text-gray-500 mt-1">
+      <h2 class="text-2xl font-bold text-tinta">Perfil Profissional</h2>
+      <p class="text-tinta-2 mt-1">
         Essas informações validam sua atuação e ajudam os pacientes a encontrarem sua especialidade.
       </p>
     </div>
@@ -117,13 +117,13 @@ const submit = () => {
               <div class="flex items-center gap-4">
                 <input id="profile_picture" name="profile_picture" type="file" accept="image/*"
                   @change="handleFileChange"
-                  class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0  file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer file:text-green-700 file:bg-green-50 file:rounded-md file:px-2 file:py-1 file:mr-4 hover:file:bg-green-100"
-                  :class="{ 'border-red-500': form.errors.profile_picture }" />
+                  class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0  file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer file:text-menta-texto file:bg-menta-claro file:rounded-md file:px-2 file:py-1 file:mr-4 hover:file:bg-menta-claro"
+                  :class="{ 'border-destructive': form.errors.profile_picture }" />
               </div>
               <FieldDescription>
                 Recomendado: Foto de rosto clara e iluminada. JPG ou PNG. Máximo 2MB.
               </FieldDescription>
-              <p v-if="form.errors.profile_picture" class="text-xs text-red-500 mt-1">
+              <p v-if="form.errors.profile_picture" class="text-xs text-destructive mt-1">
                 {{ form.errors.profile_picture }}
               </p>
             </Field>
@@ -131,8 +131,8 @@ const submit = () => {
             <Field>
               <FieldLabel for="mobile_number">Celular Profissional / WhatsApp</FieldLabel>
               <Input id="mobile_number" type="tel" placeholder="(00) 00000-0000" v-model="form.mobile_number"
-                :class="{ 'border-red-500': form.errors.mobile_number }" @input="handlePhoneMask" maxlength="15"/>
-              <p v-if="form.errors.mobile_number" class="text-xs text-red-500 mt-1">
+                :class="{ 'border-destructive': form.errors.mobile_number }" @input="handlePhoneMask" maxlength="15"/>
+              <p v-if="form.errors.mobile_number" class="text-xs text-destructive mt-1">
                 {{ form.errors.mobile_number }}
               </p>
             </Field>
@@ -153,11 +153,11 @@ const submit = () => {
             <Field>
               <FieldLabel for="crn">Número do CRN</FieldLabel>
               <Input id="crn" type="text" placeholder="Ex: CRN-3 12345" v-model="form.crn"
-                :class="{ 'border-red-500': form.errors.crn }" @input="handleCrnMask"/>
+                :class="{ 'border-destructive': form.errors.crn }" @input="handleCrnMask"/>
               <FieldDescription>
                 Seu registro no Conselho Regional de Nutricionistas.
               </FieldDescription>
-              <p v-if="form.errors.crn" class="text-xs text-red-500 mt-1">
+              <p v-if="form.errors.crn" class="text-xs text-destructive mt-1">
                 {{ form.errors.crn }}
               </p>
             </Field>
@@ -165,7 +165,7 @@ const submit = () => {
             <Field>
               <FieldLabel for="specialty">Especialidade Principal</FieldLabel>
               <Select v-model="form.specialty">
-                <SelectTrigger id="specialty" :class="{ 'border-red-500': form.errors.specialty }">
+                <SelectTrigger id="specialty" :class="{ 'border-destructive': form.errors.specialty }">
                   <SelectValue placeholder="Selecione sua área..." />
                 </SelectTrigger>
                 <SelectContent>
@@ -178,7 +178,7 @@ const submit = () => {
                   </SelectItem>
                 </SelectContent>
               </Select>
-              <p v-if="form.errors.specialty" class="text-xs text-red-500 mt-1">
+              <p v-if="form.errors.specialty" class="text-xs text-destructive mt-1">
                 {{ form.errors.specialty }}
               </p>
             </Field>
@@ -188,7 +188,7 @@ const submit = () => {
 
         <div class="flex justify-end pt-4">
           <Button type="submit" :disabled="form.processing"
-            class="bg-green-600 hover:bg-green-700 text-white font-bold px-8">
+            class="bg-floresta hover:bg-floresta-2 text-white font-bold px-8">
             <span v-if="form.processing">Salvando...</span>
             <span v-else>Concluir Cadastro</span>
           </Button>

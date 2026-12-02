@@ -101,9 +101,9 @@ const submitProfileUpdate = () => {
                                 <Label for="profile_picture">Foto de Perfil</Label>
                                 <input id="profile_picture" name="profile_picture" type="file" accept="image/*"
                                     @change="handleFileChange"
-                                    class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer file:text-green-700 file:bg-green-50 file:rounded-md file:px-2 file:py-1 file:mr-4 hover:file:bg-green-100"
-                                    :class="{ 'border-red-500': form.errors.profile_picture }" />
-                                <p v-if="form.errors.profile_picture" class="text-xs text-red-500">
+                                    class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer file:text-menta-texto file:bg-menta-claro file:rounded-md file:px-2 file:py-1 file:mr-4 hover:file:bg-menta-claro"
+                                    :class="{ 'border-destructive': form.errors.profile_picture }" />
+                                <p v-if="form.errors.profile_picture" class="text-xs text-destructive">
                                     {{ form.errors.profile_picture }}
                                 </p>
                             </div>
@@ -111,7 +111,7 @@ const submitProfileUpdate = () => {
                             <div class="flex flex-col gap-2">
                                 <Label for="name">Nome Completo</Label>
                                 <Input id="name" type="text" v-model="form.name" />
-                                <div v-if="form.errors.name" class="text-red-500 text-sm">
+                                <div v-if="form.errors.name" class="text-destructive text-sm">
                                     {{ form.errors.name }}
                                 </div>
                             </div>
@@ -119,15 +119,15 @@ const submitProfileUpdate = () => {
                             <div class="flex flex-col gap-2">
                                 <Label for="email">E-mail (Login)</Label>
                                 <Input id="email" type="email" v-model="form.email" disabled
-                                    class="bg-gray-100 text-gray-500 cursor-not-allowed" />
-                                <p class="text-xs text-gray-500">O e-mail não pode ser alterado.</p>
+                                    class="bg-fundo text-tinta-2 cursor-not-allowed" />
+                                <p class="text-xs text-tinta-2">O e-mail não pode ser alterado.</p>
                             </div>
 
                             <div class="flex flex-col gap-2">
                                 <Label for="mobile_number">Celular</Label>
                                 <Input id="mobile_number" type="tel" placeholder="(00) 00000-0000"
                                     v-model="form.mobile_number" />
-                                <div v-if="form.errors.mobile_number" class="text-red-500 text-sm">
+                                <div v-if="form.errors.mobile_number" class="text-destructive text-sm">
                                     {{ form.errors.mobile_number }}
                                 </div>
                             </div>
@@ -135,7 +135,7 @@ const submitProfileUpdate = () => {
                             <div class="flex flex-col gap-2">
                                 <Label for="birth_date">Data de Nascimento</Label>
                                 <Input id="birth_date" type="date" v-model="form.birth_date" />
-                                <div v-if="form.errors.birth_date" class="text-red-500 text-sm">
+                                <div v-if="form.errors.birth_date" class="text-destructive text-sm">
                                     {{ form.errors.birth_date }}
                                 </div>
                             </div>
@@ -144,7 +144,7 @@ const submitProfileUpdate = () => {
                                 <Label for="biological_sex">Sexo Biológico</Label>
                                 <Select v-model="form.biological_sex">
                                     <SelectTrigger id="biological_sex"
-                                        :class="{ 'border-red-500': form.errors.biological_sex }">
+                                        :class="{ 'border-destructive': form.errors.biological_sex }">
                                         <SelectValue placeholder="Selecione..." />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -154,7 +154,7 @@ const submitProfileUpdate = () => {
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>
-                                <p v-if="form.errors.biological_sex" class="text-xs text-red-500 mt-1">
+                                <p v-if="form.errors.biological_sex" class="text-xs text-destructive mt-1">
                                     {{ form.errors.biological_sex }}
                                 </p>
                             </div>
@@ -189,7 +189,7 @@ const submitProfileUpdate = () => {
                                 <Label for="activity_level">Nível de Atividade Física</Label>
                                 <Select v-model="form.activity_level">
                                     <SelectTrigger id="activity_level"
-                                        :class="{ 'border-red-500': form.errors.activity_level }">
+                                        :class="{ 'border-destructive': form.errors.activity_level }">
                                         <SelectValue placeholder="Selecione seu nível" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -202,9 +202,9 @@ const submitProfileUpdate = () => {
                             </div>
 
                         </CardContent>
-                        <CardFooter class="flex justify-end border-t bg-gray-50/50 px-6 py-4">
+                        <CardFooter class="flex justify-end border-t bg-fundo px-6 py-4">
                             <Button type="submit" :disabled="form.processing"
-                                class="bg-green-600 hover:bg-green-700 text-white">
+                                class="bg-floresta hover:bg-floresta-2 text-white">
                                 <span v-if="form.processing">Salvando...</span>
                                 <span v-else>Salvar Alterações</span>
                             </Button>

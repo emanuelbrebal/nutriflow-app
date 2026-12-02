@@ -132,22 +132,22 @@ function goBack() {
               <span class="text-lg">Plano Intermediário</span>
               <span class="text-xl font-bold">R$ 49</span>
             </div>
-            <p class="text-sm text-gray-600 mb-4">Cobrança mensal</p>
+            <p class="text-sm text-tinta-2 mb-4">Cobrança mensal</p>
             
             <hr class="mb-4" />
 
             <ul class="space-y-2 mb-6">
               <li class="flex items-center gap-2">
-                <Check class="w-5 h-5 text-green-500" />
-                <span class="text-gray-700 text-sm">Todos recursos do Básico</span>
+                <Check class="w-5 h-5 text-menta-texto" />
+                <span class="text-tinta-2 text-sm">Todos recursos do Básico</span>
               </li>
               <li class="flex items-center gap-2">
-                <Check class="w-5 h-5 text-green-500" />
-                <span class="text-gray-700 text-sm">Análise avançada de refeições</span>
+                <Check class="w-5 h-5 text-menta-texto" />
+                <span class="text-tinta-2 text-sm">Análise avançada de refeições</span>
               </li>
               <li class="flex items-center gap-2">
-                <Check class="w-5 h-5 text-green-500" />
-                <span class="text-gray-700 text-sm">Relatórios semanais</span>
+                <Check class="w-5 h-5 text-menta-texto" />
+                <span class="text-tinta-2 text-sm">Relatórios semanais</span>
               </li>
             </ul>
 
