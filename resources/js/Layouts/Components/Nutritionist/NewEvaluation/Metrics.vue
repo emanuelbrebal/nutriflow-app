@@ -33,11 +33,11 @@ import { Input } from '@/components/ui/input';
 
     <Card>
         <CardHeader>
-            <CardTitle>Dobras Cutâneas (mm)</CardTitle>
+            <CardTitle>Dobras cutâneas (mm)</CardTitle>
         </CardHeader>
         <CardContent class="space-y-4">
             <div class="w-full md:w-1/2 space-y-2">
-                <Label for="skinfold_protocol">Protocolo de Cálculo</Label>
+                <Label for="skinfold_protocol">Protocolo de cálculo</Label>
                 <Select default-placeholder="pollock7">
                     <SelectTrigger id="skinfold_protocol">
                         <SelectValue placeholder="Selecione o protocolo" />
@@ -56,7 +56,7 @@ import { Input } from '@/components/ui/input';
                         type="number" step="0.1" placeholder="22" /></div>
                 <div class="space-y-2"><Label for="chest_pectoral">Peitoral</Label><Input id="chest_pectoral"
                         type="number" step="0.1" placeholder="18" /></div>
-                <div class="space-y-2"><Label for="midaxillary">Axilar Média</Label><Input id="midaxillary"
+                <div class="space-y-2"><Label for="midaxillary">Axilar média</Label><Input id="midaxillary"
                         type="number" step="0.1" placeholder="20" /></div>
                 <div class="space-y-2"><Label for="suprailiac">Supra-ilíaca</Label><Input id="suprailiac" type="number"
                         step="0.1" placeholder="25" /></div>

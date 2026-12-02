@@ -1,97 +1,113 @@
 <script setup lang="ts">
-// Importações de componentes de UI
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import Textarea from "@/components/ui/textarea/Textarea.vue";
-
-import ProfessionalLayout from '@/Layouts/ProfessionalLayout.vue';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import Textarea from '@/components/ui/textarea/Textarea.vue';
+import EvaluationHistory from '@/Layouts/Components/Nutritionist/Evaluations/EvaluationHistory.vue';
 import Metrics from '@/Layouts/Components/Nutritionist/NewEvaluation/Metrics.vue';
-defineOptions({
-  layout: ProfessionalLayout
-});
+import ProfessionalLayout from '@/Layouts/ProfessionalLayout.vue';
+import { paciente } from '@/lib/demo';
+import { Head } from '@inertiajs/vue3';
+import { Save } from 'lucide-vue-next';
 
-const data_atual = new Date();
+defineOptions({ layout: ProfessionalLayout });
 
-const dia = data_atual.getDay();
-const mes = data_atual.getMonth() + 1;
-const ano = data_atual.getFullYear();
+const dataDeHoje = new Date().toISOString().slice(0, 10);
+const abaInicial =
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('aba') === 'historico' ? 'historico' : 'nova';
 
-const data_de_hoje = `${dia}/${mes}/${ano}`
-
+const resultados = [
+  { label: '% de gordura', valor: '21,5', un: '%' },
+  { label: 'IMC', valor: '22,9', un: '' },
+  { label: 'Massa gorda', valor: '15,1', un: 'kg' },
+  { label: 'Massa magra', valor: '55,4', un: 'kg' },
+  { label: 'TMB', valor: '1.650', un: 'kcal' },
+];
 </script>
 
 <template>
-  <div class="p-4 md:p-6 h-full">
-    <div class="flex justify-between items-center mb-6">
-      <h1 class="text-3xl font-bold">Registrar Nova Avaliação</h1>
-      <Button>Salvar Avaliação</Button>
-    </div>
+  <Head title="Avaliações" />
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <main class="lg:col-span-2 space-y-4 ">
-        <Card>
-          <CardHeader>
-            <CardTitle>Informações Básicas</CardTitle>
-          </CardHeader>
-          <CardContent class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="space-y-2">
-              <Label for="assessment_date">Data da Avaliação</Label>
-              <Input id="assessment_date" type="date" :value="data_de_hoje" />
-            </div>
-            <div class="space-y-2">
-              <Label for="weight">Peso (kg)</Label>
-              <Input id="weight" type="number" step="0.1" value="70.5" />
-            </div>
-            <div class="space-y-2">
-              <Label for="height">Altura (cm)</Label>
-              <Input id="height" type="number" value="175" />
-            </div>
-          </CardContent>
-        </Card>
-        <Metrics />
-      </main>
+  <div class="mx-auto flex max-w-6xl flex-col gap-6">
+    <Tabs :default-value="abaInicial" class="gap-6">
+      <header class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold text-tinta-2">Avaliação física · {{ paciente.nome }}</p>
+          <h1 class="mt-1 text-3xl font-bold sm:text-4xl">Avaliações</h1>
+        </div>
+        <TabsList aria-label="Seção">
+          <TabsTrigger value="nova">Nova avaliação</TabsTrigger>
+          <TabsTrigger value="historico">Histórico</TabsTrigger>
+        </TabsList>
+      </header>
 
-      <aside class="lg:col-span-1 grid gap-4">
-        <Card class="sticky top-6">
-          <CardHeader>
-            <CardTitle>Resultados (Calculado)</CardTitle>
-          </CardHeader>
-          <CardContent class="space-y-4">
-            <div class="flex justify-between items-baseline">
-              <span class="text-gray-600">IMC:</span>
-              <span class="text-2xl font-bold">22.9</span>
-            </div>
-            <div class="flex justify-between items-baseline">
-              <span class="text-gray-600">% de Gordura:</span>
-              <span class="text-2xl font-bold text-blue-600">21.5%</span>
-            </div>
-            <div class="flex justify-between items-baseline">
-              <span class="text-gray-600">Massa Gorda (kg):</span>
-              <span class="text-2xl font-bold">15.1 kg</span>
-            </div>
-            <div class="flex justify-between items-baseline">
-              <span class="text-gray-600">Massa Magra (kg):</span>
-              <span class="text-2xl font-bold text-green-600">55.4 kg</span>
-            </div>
-            <div class="flex justify-between items-baseline">
-              <span class="text-gray-600">TMB (kcal):</span>
-              <span class="text-2xl font-bold">1650 kcal</span>
-            </div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Observações</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Textarea placeholder="Digite as observações da consulta..."
-              value="Paciente relata boa adesão à dieta. Sentiu melhora na disposição. Aumentar foco em hidratação." />
-          </CardContent>
-        </Card>
-      </aside>
+      <TabsContent value="historico">
+        <EvaluationHistory />
+      </TabsContent>
 
-    </div>
+      <TabsContent value="nova">
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <main class="space-y-5 lg:col-span-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>Informações básicas</CardTitle>
+              </CardHeader>
+              <CardContent class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div class="space-y-2">
+                  <Label for="assessment_date">Data da avaliação</Label>
+                  <Input id="assessment_date" type="date" :model-value="dataDeHoje" />
+                </div>
+                <div class="space-y-2">
+                  <Label for="weight">Peso (kg)</Label>
+                  <Input id="weight" type="number" step="0.1" model-value="70.5" />
+                </div>
+                <div class="space-y-2">
+                  <Label for="height">Altura (cm)</Label>
+                  <Input id="height" type="number" model-value="175" />
+                </div>
+              </CardContent>
+            </Card>
+            <Metrics />
+          </main>
+
+          <aside class="flex flex-col gap-5">
+            <section aria-labelledby="res-titulo" class="on-dark rounded-2xl bg-floresta p-5 text-white lg:sticky lg:top-6">
+              <h2 id="res-titulo" class="text-lg font-semibold">Resultados</h2>
+              <p class="text-xs text-neblina">Calculados a partir das medidas</p>
+              <dl class="mt-4 grid grid-cols-2 gap-3">
+                <div
+                  v-for="(r, i) in resultados"
+                  :key="r.label"
+                  class="rounded-xl p-3"
+                  :class="i === 0 ? 'col-span-2 bg-menta text-floresta' : 'bg-floresta-2'"
+                >
+                  <dt class="text-xs font-semibold" :class="i === 0 ? '' : 'text-neblina'">{{ r.label }}</dt>
+                  <dd class="num font-bold" :class="i === 0 ? 'text-4xl' : 'text-2xl'">
+                    {{ r.valor }}<span class="ml-1 text-sm font-semibold">{{ r.un }}</span>
+                  </dd>
+                </div>
+              </dl>
+              <Button variant="accent" class="mt-5 w-full"><Save aria-hidden="true" /> Salvar avaliação</Button>
+            </section>
+            <Card>
+              <CardHeader>
+                <CardTitle>Observações</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Label for="obs" class="sr-only">Observações da consulta</Label>
+                <Textarea
+                  id="obs"
+                  class="min-h-28"
+                  placeholder="Digite as observações da consulta..."
+                  model-value="Paciente relata boa adesão à dieta. Sentiu melhora na disposição. Aumentar foco em hidratação."
+                />
+              </CardContent>
+            </Card>
+          </aside>
+        </div>
+      </TabsContent>
+    </Tabs>
   </div>
 </template>
