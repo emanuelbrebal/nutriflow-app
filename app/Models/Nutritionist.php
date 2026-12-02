@@ -39,6 +39,11 @@ class Nutritionist extends Model
         return $this->hasMany(Patient::class, 'linked_nutritionist');
     }
 
+    public function physicalEvaluations()
+    {
+        return $this->hasMany(PhysicalEvaluations::class);
+    }
+
     public function protocols()
     {
         return $this->hasMany(Protocols::class);

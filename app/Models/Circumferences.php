@@ -2,25 +2,29 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Circumferences extends Model
 {
+    use HasFactory;
+
     protected $table = 'circumferences';
 
     protected $fillable = [
-        'circ_neck_mm',
-        'circ_chest_mm',
-        'circ_waist_mm',
-        'circ_abdomen_mm',
-        'circ_hip_mm',
-        'circ_arm_mm',
-        'circ_thigh_mm',
-        'circ_calf_mm',
+        'physical_evaluation_id',
+        'circ_neck_cm',
+        'circ_chest_cm',
+        'circ_waist_cm',
+        'circ_abdomen_cm',
+        'circ_hip_cm',
+        'circ_arm_cm',
+        'circ_thigh_cm',
+        'circ_calf_cm',
     ];
 
     public function physicalEvaluation()
     {
-        return $this->belongsTo(PhysicalEvaluations::class);
+        return $this->belongsTo(PhysicalEvaluations::class, 'physical_evaluation_id');
     }
 }
