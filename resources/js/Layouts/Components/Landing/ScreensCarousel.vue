@@ -4,10 +4,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-vue-next';
 import { onMounted, ref, watch } from 'vue';
 
 const telas = [
-  { img: '/images/landing/painel-paciente.webp', titulo: 'Painel do paciente', texto: 'Calorias, macros, água e semana em um bento só.' },
-  { img: '/images/landing/historico-avaliacoes.webp', titulo: 'Histórico de avaliações', texto: 'Peso, % de gordura e massa magra com a variação de cada consulta.' },
-  { img: '/images/landing/montador-dieta.webp', titulo: 'Montador de dieta', texto: 'Refeições com substituições e totais fixos contra a meta.' },
-  { img: '/images/landing/meus-pacientes.webp', titulo: 'Meus pacientes', texto: 'Todos os vínculos, protocolos e avaliações a um clique.' },
+  { img: '/images/landing/painel-paciente.webp', titulo: 'Painel do paciente', texto: 'Calorias, macros e água do dia, e a semana em gráfico.' },
+  { img: '/images/landing/historico-avaliacoes.webp', titulo: 'Histórico de avaliações', texto: 'Cada consulta com a variação em relação à anterior.' },
+  { img: '/images/landing/montador-dieta.webp', titulo: 'Montador de dieta', texto: 'Refeições com substituições e os totais contra a meta.' },
+  { img: '/images/landing/meus-pacientes.webp', titulo: 'Meus pacientes', texto: 'Pacientes vinculados, com atalho para dieta e avaliação.' },
 ];
 
 const [emblaRef, emblaApi] = emblaCarouselVue({ align: 'start', loop: false, containScroll: 'trimSnaps' });

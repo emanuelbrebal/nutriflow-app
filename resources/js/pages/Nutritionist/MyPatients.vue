@@ -62,7 +62,7 @@ defineProps<{
         <p class="num mt-1 text-4xl font-bold">{{ patients.length }}</p>
       </div>
       <div class="col-span-2 flex items-center rounded-2xl bg-menta-claro p-5 sm:col-span-1">
-        <p class="text-sm text-floresta">Convide pelo seu código de acesso e o paciente aparece aqui na hora.</p>
+        <p class="text-sm text-floresta">Os pacientes que se vincularem pelo seu código aparecem nesta lista.</p>
       </div>
     </div>
 

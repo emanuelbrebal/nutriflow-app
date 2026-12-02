@@ -15,28 +15,9 @@ import { Link } from '@inertiajs/vue3';
         <Link href="/" class="w-fit rounded-full"><Wordmark tone="light" /></Link>
 
         <div class="relative z-10">
-          <h1 class="font-display text-4xl leading-[1.05] font-bold">
-            Dieta, avaliação e evolução no mesmo fluxo.
-          </h1>
-          <p class="mt-4 max-w-sm text-neblina">
-            Nutricionista monta o protocolo, paciente registra o dia, e os dois acompanham os números.
-          </p>
+          <h1 class="font-display text-4xl leading-[1.05] font-bold text-balance">A dieta da consulta, acompanhada no dia a dia.</h1>
+          <p class="mt-4 max-w-sm text-neblina">Entre como nutricionista ou como paciente. Os dados das telas são fictícios.</p>
         </div>
-
-        <dl class="relative z-10 grid grid-cols-3 gap-3">
-          <div class="rounded-xl bg-floresta-2 p-3">
-            <dt class="text-xs text-neblina">Calorias</dt>
-            <dd class="num text-2xl font-bold">1.240</dd>
-          </div>
-          <div class="rounded-xl bg-floresta-2 p-3">
-            <dt class="text-xs text-neblina">Água</dt>
-            <dd class="num text-2xl font-bold">1,8 L</dd>
-          </div>
-          <div class="rounded-xl bg-menta p-3 text-floresta">
-            <dt class="text-xs font-semibold">Meta</dt>
-            <dd class="num text-2xl font-bold">62%</dd>
-          </div>
-        </dl>
 
         <svg class="pointer-events-none absolute -right-24 -bottom-24 size-96 text-floresta-2" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="98" fill="none" stroke="currentColor" stroke-width="1" />

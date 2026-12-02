@@ -6,25 +6,25 @@ import { computed, ref } from 'vue';
 const perfis = {
   nutri: {
     rotulo: 'Nutricionista',
-    titulo: 'Avalie, monte o protocolo e acompanhe sem planilha paralela.',
+    titulo: 'Avaliação, dieta e histórico de cada paciente',
     itens: [
-      { icon: ClipboardList, t: 'Avaliação física com circunferências, dobras e composição corporal calculada' },
-      { icon: Salad, t: 'Montador de dieta com totais de calorias e macros contra a meta' },
-      { icon: UsersRound, t: 'Pacientes vinculados por código, com histórico e variação entre avaliações' },
+      { icon: ClipboardList, t: 'Registra peso, circunferências e dobras cutâneas (Pollock 7) e vê IMC, % de gordura, massa magra e TMB ao lado.' },
+      { icon: Salad, t: 'Monta a dieta por refeição, com substituições, e acompanha o total de calorias e macros contra a meta enquanto edita.' },
+      { icon: UsersRound, t: 'Compara cada avaliação com a anterior: peso, % de gordura e massa magra.' },
     ],
     img: '/images/landing/historico-avaliacoes.webp',
-    alt: 'Tela de histórico de avaliações com peso, percentual de gordura e variações',
+    alt: 'Histórico de avaliações de uma paciente, com peso, percentual de gordura e a variação entre consultas',
   },
   paciente: {
     rotulo: 'Paciente',
-    titulo: 'Veja o dia num olhar e saiba o que falta para bater a meta.',
+    titulo: 'O dia de hoje e quanto falta para a meta',
     itens: [
-      { icon: Target, t: 'Calorias, proteínas, carboidratos e gorduras contra a meta do protocolo' },
-      { icon: Droplet, t: 'Água em copos, sem conta de cabeça' },
-      { icon: ChartNoAxesCombined, t: 'Semana em gráfico e recado da sua nutricionista' },
+      { icon: Target, t: 'Calorias, proteínas, carboidratos e gorduras do dia contra a meta do protocolo.' },
+      { icon: Droplet, t: 'Água contada em copos de 250 ml.' },
+      { icon: ChartNoAxesCombined, t: 'Os últimos 7 dias em gráfico e o recado da nutricionista.' },
     ],
     img: '/images/landing/painel-celular.webp',
-    alt: 'Painel do paciente no celular com anel de calorias e água',
+    alt: 'Painel do paciente no celular: 1.240 de 2.000 kcal e 1,8 de 2,6 litros de água',
   },
 } as const;
 type Chave = keyof typeof perfis;
@@ -74,7 +74,7 @@ function teclado(e: KeyboardEvent) {
           :exit="{ opacity: 0, x: 24 }"
           :transition="{ duration: 0.35 }"
         >
-          <h3 class="text-3xl font-bold sm:text-4xl">{{ p.titulo }}</h3>
+          <h3 class="text-2xl font-bold text-balance sm:text-3xl">{{ p.titulo }}</h3>
           <ul class="mt-8 flex flex-col gap-5">
             <li v-for="it in p.itens" :key="it.t" class="flex gap-4">
               <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-menta-claro text-menta-texto">
