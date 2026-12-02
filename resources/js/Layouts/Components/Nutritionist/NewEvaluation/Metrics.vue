@@ -2,7 +2,22 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+defineProps<{
+    form: any;
+    sites: { key: string; label: string }[];
+}>();
+
+const circumferences = [
+    { key: 'circ_neck_cm', label: 'Pescoço' },
+    { key: 'circ_chest_cm', label: 'Tórax' },
+    { key: 'circ_waist_cm', label: 'Cintura' },
+    { key: 'circ_abdomen_cm', label: 'Abdômen' },
+    { key: 'circ_hip_cm', label: 'Quadril' },
+    { key: 'circ_arm_cm', label: 'Braço' },
+    { key: 'circ_thigh_cm', label: 'Coxa' },
+    { key: 'circ_calf_cm', label: 'Panturrilha' },
+];
 </script>
 
 <template>
@@ -11,14 +26,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
             <CardTitle>Circunferências (cm)</CardTitle>
         </CardHeader>
         <CardContent class="grid grid-cols-2 gap-4 md:grid-cols-4">
-            <div class="space-y-2"><Label for="neck">Pescoço</Label><Input id="neck" type="number" step="0.1" placeholder="38.5" /></div>
-            <div class="space-y-2"><Label for="chest">Tórax</Label><Input id="chest" type="number" step="0.1" placeholder="95.0" /></div>
-            <div class="space-y-2"><Label for="waist">Cintura</Label><Input id="waist" type="number" step="0.1" placeholder="82.0" /></div>
-            <div class="space-y-2"><Label for="abdomen">Abdômen</Label><Input id="abdomen" type="number" step="0.1" placeholder="85.0" /></div>
-            <div class="space-y-2"><Label for="hip">Quadril</Label><Input id="hip" type="number" step="0.1" placeholder="102.0" /></div>
-            <div class="space-y-2"><Label for="arm_relaxed">Braço</Label><Input id="arm_relaxed" type="number" step="0.1" placeholder="33.0" /></div>
-            <div class="space-y-2"><Label for="thigh">Coxa</Label><Input id="thigh" type="number" step="0.1" placeholder="58.0" /></div>
-            <div class="space-y-2"><Label for="calf">Panturrilha</Label><Input id="calf" type="number" step="0.1" placeholder="39.0" /></div>
+            <div v-for="field in circumferences" :key="field.key" class="space-y-2">
+                <Label :for="field.key">{{ field.label }}</Label>
+                <Input :id="field.key" :name="field.key" type="number" step="0.1" v-model="form[field.key]" />
+                <p v-if="form.errors[field.key]" class="text-xs text-red-500">{{ form.errors[field.key] }}</p>
+            </div>
         </CardContent>
     </Card>
 
@@ -27,38 +39,19 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
             <CardTitle>Dobras Cutâneas (mm)</CardTitle>
         </CardHeader>
         <CardContent class="space-y-4">
-            <div class="w-full space-y-2 md:w-1/2">
-                <Label for="skinfold_protocol">Protocolo de Cálculo</Label>
-                <Select default-placeholder="pollock7">
-                    <SelectTrigger id="skinfold_protocol">
-                        <SelectValue placeholder="Selecione o protocolo" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="pollock7">Pollock 7 Dobras</SelectItem>
-                        <SelectItem value="pollock3">Pollock 3 Dobras</SelectItem>
-                        <SelectItem value="guedes3">Guedes 3 Dobras</SelectItem>
-                    </SelectContent>
-                </Select>
+            <div class="space-y-2">
+                <Label>Protocolo de Cálculo</Label>
+                <p class="text-sm text-gray-700">Pollock 3 dobras</p>
+                <p v-if="form.errors.calculus_protocol" class="text-xs text-red-500">{{ form.errors.calculus_protocol }}</p>
             </div>
+            <p v-if="!sites.length" class="text-sm text-amber-700">
+                O paciente ainda não informou o sexo biológico no perfil; as dobras do protocolo dependem dessa informação.
+            </p>
             <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
-                <div class="space-y-2"><Label for="triceps">Tríceps</Label><Input id="triceps" type="number" step="0.1" placeholder="15" /></div>
-                <div class="space-y-2">
-                    <Label for="subscapular">Subescapular</Label><Input id="subscapular" type="number" step="0.1" placeholder="22" />
-                </div>
-                <div class="space-y-2">
-                    <Label for="chest_pectoral">Peitoral</Label><Input id="chest_pectoral" type="number" step="0.1" placeholder="18" />
-                </div>
-                <div class="space-y-2">
-                    <Label for="midaxillary">Axilar Média</Label><Input id="midaxillary" type="number" step="0.1" placeholder="20" />
-                </div>
-                <div class="space-y-2">
-                    <Label for="suprailiac">Supra-ilíaca</Label><Input id="suprailiac" type="number" step="0.1" placeholder="25" />
-                </div>
-                <div class="space-y-2">
-                    <Label for="abdominal_skinfold">Abdominal</Label><Input id="abdominal_skinfold" type="number" step="0.1" placeholder="30" />
-                </div>
-                <div class="space-y-2">
-                    <Label for="thigh_skinfold">Coxa</Label><Input id="thigh_skinfold" type="number" step="0.1" placeholder="28" />
+                <div v-for="site in sites" :key="site.key" class="space-y-2">
+                    <Label :for="site.key">{{ site.label }}</Label>
+                    <Input :id="site.key" :name="site.key" type="number" step="0.1" v-model="form[site.key]" />
+                    <p v-if="form.errors[site.key]" class="text-xs text-red-500">{{ form.errors[site.key] }}</p>
                 </div>
             </div>
         </CardContent>

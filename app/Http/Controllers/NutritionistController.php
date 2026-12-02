@@ -111,13 +111,6 @@ class NutritionistController extends Controller
         }
     }
 
-    public function redirectSetNewEvaluation(Patient $patient): InertiaResponse
-    {
-        return Inertia::render('Nutritionist/EvaluationsForm', [
-            'patient' => ['id' => $patient->id, 'name' => $patient->user->name],
-        ]);
-    }
-
     public function redirectSetNewDietaryProtocol(Patient $patient): InertiaResponse
     {
         return Inertia::render('Nutritionist/DietBuilder', [

@@ -77,7 +77,7 @@ class AccessMatrixTest extends TestCase
         $x = $m['patientX']->patient;
 
         $urls = [
-            route('nutritionist.redirect.set_new_evaluation', $x),
+            route('nutritionist.evaluations.create', $x),
             route('nutritionist.redirect.diet_builder', $x),
         ];
 
@@ -98,7 +98,7 @@ class AccessMatrixTest extends TestCase
     {
         $m = $this->accessMatrix();
         $x = $m['patientX']->patient;
-        $url = route('nutritionist.redirect.set_new_evaluation', $x);
+        $url = route('nutritionist.evaluations.create', $x);
 
         $this->actingAs($m['nutriA'])->get($url)->assertOk();
 

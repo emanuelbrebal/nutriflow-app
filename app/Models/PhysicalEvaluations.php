@@ -24,6 +24,8 @@ class PhysicalEvaluations extends Model
     protected $casts = [
         'is_previous' => 'boolean',
         'evaluation_date' => 'date',
+        'weight_kg' => 'float',
+        'height_cm' => 'float',
     ];
 
     public function patient()
