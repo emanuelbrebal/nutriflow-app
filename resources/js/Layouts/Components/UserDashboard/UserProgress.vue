@@ -1,14 +1,11 @@
 <script setup lang="ts">
-import { Progress } from '@/components/ui/progress'
-import { Label } from '@/components/ui/label'
+import { Label } from '@/components/ui/label';
+import { Progress } from '@/components/ui/progress';
 </script>
 
 <template>
-    <p class="font-medium">
-        Progresso de hoje:
-    </p>
-    <div class="flex flex-col gap-4 w-[90%] justify-evenly rounded border-2 shadow-xl p-8 h-fit">
-
+    <p class="font-medium">Progresso de hoje:</p>
+    <div class="flex h-fit w-[90%] flex-col justify-evenly gap-4 rounded border-2 p-8 shadow-xl">
         <div class="flex justify-between">
             <Label for="calories">Calorias</Label>
             <Label>900 kcal / 2700kcal </Label>
@@ -38,6 +35,5 @@ import { Label } from '@/components/ui/label'
             <Label>1.8L / 2.6L</Label>
         </div>
         <Progress :model-value="77" id="water" :style="{ '--primary': '#3B82F6' }" />
-
     </div>
 </template>

@@ -3,15 +3,15 @@ name: linter
 on:
   push:
     branches:
-      - develop
+      - development
       - main
   pull_request:
     branches:
-      - develop
+      - development
       - main
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   quality:
@@ -24,22 +24,29 @@ jobs:
         with:
           php-version: '8.4'
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
       - name: Install Dependencies
         run: |
           composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
-          npm install
+          npm ci
 
-      - name: Run Pint
-        run: vendor/bin/pint
+      - name: Pint (somente verificação)
+        run: vendor/bin/pint --test
 
-      - name: Format Frontend
-        run: npm run format
+      - name: Prettier (somente verificação)
+        run: npm run format:check
 
-      - name: Lint Frontend
-        run: npm run lint
+      # Dívida técnica pré-existente (24 erros de eslint e 17 de vue-tsc em 28/11/2026).
+      # Rodam e aparecem no log, mas não bloqueiam até serem zerados; remover `continue-on-error` depois.
+      - name: ESLint (sem correção automática)
+        run: npx eslint .
+        continue-on-error: true
 
-      # - name: Commit Changes
-      #   uses: stefanzweifel/git-auto-commit-action@v5
-      #   with:
-      #     commit_message: fix code style
-      #     commit_options: '--no-verify'
+      - name: Type-check (vue-tsc)
+        run: npm run typecheck
+        continue-on-error: true

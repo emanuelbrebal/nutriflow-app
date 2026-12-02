@@ -17,9 +17,10 @@ class UnlinkedPatientMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         $user = Auth::guard('web')->user();
-        if(!isset($user->patient->linked_nutritionist)){
+        if (! isset($user->patient->linked_nutritionist)) {
             return redirect()->route('user.link_nutritionist')->with(['error', 'Você precisa se vincular a um nutricionista primeiro!']);
         }
+
         return $next($request);
     }
 }

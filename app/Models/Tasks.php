@@ -17,8 +17,8 @@ class Tasks extends Model
     ];
 
     protected $casts = [
-        'finished' => 'boolean', 
-        'due_date' => 'date',    
+        'finished' => 'boolean',
+        'due_date' => 'date',
     ];
 
     public function planner()

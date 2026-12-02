@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::create('meal_logs', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained(); 
+            $table->foreignId('user_id')->constrained();
 
             $table->foreignId('meal_id')->nullable()->constrained('meals');
 
-            $table->dateTime('eaten_at'); 
+            $table->dateTime('eaten_at');
 
-            $table->string('photo_path')->nullable(); 
+            $table->string('photo_path')->nullable();
             $table->text('notes')->nullable();
 
             $table->timestamps();

@@ -29,7 +29,7 @@ class PhysicalEvaluations extends Model
     {
         return $this->hasOne(Results::class);
     }
-    
+
     public function circumferences()
     {
         return $this->hasOne(Circumferences::class);
@@ -39,5 +39,4 @@ class PhysicalEvaluations extends Model
     {
         return $this->hasOne(SkinFolds::class);
     }
-
 }

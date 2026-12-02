@@ -11,22 +11,23 @@ use App\Http\Requests\ChangePasswordRequest;
 use App\Services\UserService;
 use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class UserController extends Controller
 {
     public function __construct(private UserService $userService, private LoginController $loginController) {}
+
     public function redirectMyProfile()
     {
         $user = $this->userService->getAuthUser();
 
         if ($user->account_type == AccountTypeEnum::Nutritionist) {
             $user->load(['nutritionist']);
+
             return Inertia::render('Nutritionist/MyProfile', [
                 'user' => $user,
-                'enums' => NutritionistSpecialtyEnum::options()
+                'enums' => NutritionistSpecialtyEnum::options(),
             ]);
         }
 
@@ -34,7 +35,7 @@ class UserController extends Controller
 
         return Inertia::render('User/MyProfile', [
             'user' => $user,
-            'enums' => $this->getEnums()
+            'enums' => $this->getEnums(),
         ]);
     }
 
@@ -56,9 +57,11 @@ class UserController extends Controller
             if ($changed) {
                 return redirect()->back()->with(['success' => 'Senha alterada com suceso!']);
             }
+
             return redirect()->back()->with(['error' => 'Digite uma senha diferente para alterar']);
         } catch (Exception $e) {
             DB::rollBack();
+
             return redirect()->back()->with('error', 'Erro ao tentar alterar a senha');
         }
     }
@@ -72,9 +75,11 @@ class UserController extends Controller
             if ($deleted) {
                 $this->loginController->logout($request);
             }
+
             return redirect()->back()->with('error', 'Algo deu errado ao desativar a conta');
         } catch (Exception $e) {
             DB::rollBack();
+
             return redirect()->back()->with('error', 'Algo deu errado ao tentar desativar a conta');
         }
     }

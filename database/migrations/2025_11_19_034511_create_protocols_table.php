@@ -1,9 +1,9 @@
 <?php
 
+use App\Enums\ObjectivesEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use App\Enums\ObjectivesEnum;
 
 return new class extends Migration
 {
@@ -22,9 +22,9 @@ return new class extends Migration
             $table->date('end_date');
 
             $table->integer('objective')->default(ObjectivesEnum::WeightLoss);
-            
-            $table->text('message')->nullable(); 
-            
+
+            $table->text('message')->nullable();
+
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

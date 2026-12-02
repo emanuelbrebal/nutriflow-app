@@ -8,8 +8,8 @@ class DietMeals extends Model
 {
     protected $fillable = [
         'diet_id',
-        'title', 
-        'order', 
+        'title',
+        'order',
     ];
 
     public function diet()

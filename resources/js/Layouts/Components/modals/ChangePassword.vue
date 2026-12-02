@@ -1,26 +1,21 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3';
-import { route } from 'ziggy-js';
 import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-} from '@/components/ui/card';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
-import Label from '@/components/ui/label/Label.vue';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Input from '@/components/ui/input/Input.vue';
+import Label from '@/components/ui/label/Label.vue';
+import { useForm } from '@inertiajs/vue3';
+import { route } from 'ziggy-js';
 
 const form = useForm({
     password: '',
@@ -34,7 +29,7 @@ const handlePasswordChange = () => {
         },
         onError: () => {
             form.reset('password');
-        }
+        },
     });
 };
 </script>
@@ -45,9 +40,7 @@ const handlePasswordChange = () => {
             <CardTitle>Segurança da Conta</CardTitle>
         </CardHeader>
         <CardContent>
-            <p class="text-sm text-gray-600 mb-4">
-                Deseja alterar sua senha de acesso?
-            </p>
+            <p class="mb-4 text-sm text-gray-600">Deseja alterar sua senha de acesso?</p>
 
             <AlertDialog>
                 <AlertDialogTrigger as-child>
@@ -55,43 +48,39 @@ const handlePasswordChange = () => {
                         Alterar senha de acesso
                     </Button>
                 </AlertDialogTrigger>
-                
+
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle class="text-red-600">
-                            Tem certeza que deseja alterar a sua senha?
-                        </AlertDialogTitle>
-                        
+                        <AlertDialogTitle class="text-red-600"> Tem certeza que deseja alterar a sua senha? </AlertDialogTitle>
+
                         <AlertDialogDescription class="text-gray-600">
                             Nossa equipe nunca entrará em contato solicitando dados sensíveis.
-                            <br>
+                            <br />
                             Ao suspeitar de algo, envie um e-mail para: suporte.nutriflow@email.com
                         </AlertDialogDescription>
                     </AlertDialogHeader>
 
-                    <div class="py-4 space-y-2">
+                    <div class="space-y-2 py-4">
                         <Label for="password">Nova Senha</Label>
-                        <Input 
-                            id="password" 
-                            type="password" 
-                            placeholder="••••••••" 
+                        <Input
+                            id="password"
+                            type="password"
+                            placeholder="••••••••"
                             v-model="form.password"
                             @keydown.enter.prevent="handlePasswordChange"
                             :class="{ 'border-red-500': form.errors.password }"
                         />
-                        <div v-if="form.errors.password" class="text-red-500 text-xs font-medium">
+                        <div v-if="form.errors.password" class="text-xs font-medium text-red-500">
                             {{ form.errors.password }}
                         </div>
                     </div>
 
                     <AlertDialogFooter>
-                        <AlertDialogCancel :disabled="form.processing">
-                            Cancelar
-                        </AlertDialogCancel>
+                        <AlertDialogCancel :disabled="form.processing"> Cancelar </AlertDialogCancel>
 
-                        <AlertDialogAction 
-                            @click.prevent="handlePasswordChange" 
-                            class="bg-red-600 hover:bg-red-700 text-white"
+                        <AlertDialogAction
+                            @click.prevent="handlePasswordChange"
+                            class="bg-red-600 text-white hover:bg-red-700"
                             :disabled="form.processing"
                         >
                             <span v-if="form.processing">Alterando...</span>

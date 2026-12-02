@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Results extends Model
 {
-
     protected $fillable = [
         'physical_evaluation_id',
         'imc',
@@ -21,7 +20,7 @@ class Results extends Model
         return $this->belongsTo(User::class);
     }
 
-   public function physicalEvaluation()
+    public function physicalEvaluation()
     {
         return $this->belongsTo(PhysicalEvaluations::class);
     }

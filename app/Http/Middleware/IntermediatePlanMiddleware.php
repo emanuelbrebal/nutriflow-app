@@ -17,9 +17,10 @@ class IntermediatePlanMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!Auth::guard('web')->user()->plan_level == PlanLevelEnum::Free) {
+        if (! Auth::guard('web')->user()->plan_level == PlanLevelEnum::Free) {
             return $next($request);
         }
+
         return redirect()->route('plans.upgrade')->withMessages(['error' => 'Você precisa fazer o upgrade de seu plano para continuar!']);
     }
 }

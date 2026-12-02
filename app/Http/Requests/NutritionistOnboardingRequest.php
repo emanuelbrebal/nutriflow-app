@@ -25,7 +25,7 @@ class NutritionistOnboardingRequest extends FormRequest
             'mobile_number' => ['required', 'string', 'max:20', 'unique:users'],
             'crn' => ['required', 'string', 'regex:/^CRN-\d{1,2}\s\d+$/'],
             'specialty' => ['required', Rule::enum(NutritionistSpecialtyEnum::class)],
-            'profile_picture' => ['nullable', 'image', 'max:2048'], 
+            'profile_picture' => ['nullable', 'image', 'max:2048'],
         ];
     }
 
@@ -44,7 +44,7 @@ class NutritionistOnboardingRequest extends FormRequest
         return [
             'required' => 'Este campo é obrigatório.',
             'mobile_number.unique' => 'Este número de telefone já está em uso.',
-            'crn.regex' => 'Este campo deve ser preenchido conforme o exemplo: CRN-X 12345.'
+            'crn.regex' => 'Este campo deve ser preenchido conforme o exemplo: CRN-X 12345.',
         ];
     }
 }

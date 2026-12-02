@@ -14,7 +14,7 @@ class Foods extends Model
         'calories',
         'carbos',
         'fats',
-        'proteins'
+        'proteins',
     ];
 
     public function meals()

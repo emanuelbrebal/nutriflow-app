@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class MealLogs extends Model
 {
     protected $fillable = [
-        'user_id', 'meal_id', 'eaten_at', 'photo_path', 'notes'
+        'user_id', 'meal_id', 'eaten_at', 'photo_path', 'notes',
     ];
 
     protected $casts = [

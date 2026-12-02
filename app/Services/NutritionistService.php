@@ -4,15 +4,13 @@ namespace App\Services;
 
 use App\Enums\AccountTypeEnum;
 use App\Enums\StatusEnum;
-use App\Models\User;
 use App\Models\Patient;
+use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\ValidationException;
 
 class NutritionistService
 {
-    
     public function updateProfile(User $user, array $userData, array $nutritionistData, ?UploadedFile $photo = null, bool $activateAccount = false): void
     {
         if ($photo) {
@@ -37,55 +35,54 @@ class NutritionistService
             ->where('account_type', AccountTypeEnum::Patient)
             ->first();
 
-        if (!$patientUser) {
+        if (! $patientUser) {
             return [
                 'success' => false,
-                'message' => 'Paciente não encontrado com este código.'
+                'message' => 'Paciente não encontrado com este código.',
             ];
         }
 
-        if (!$patientUser->patient) {
+        if (! $patientUser->patient) {
             return [
                 'success' => false,
-                'message' => 'Este usuário ainda não completou o perfil de paciente.'
+                'message' => 'Este usuário ainda não completou o perfil de paciente.',
             ];
         }
 
         if ($patientUser->patient->linked_nutritionist && $patientUser->patient->linked_nutritionist !== $nutritionistUser->nutritionist->id) {
-             return [
+            return [
                 'success' => false,
-                'message' => 'Este paciente já está vinculado a outro profissional.'
+                'message' => 'Este paciente já está vinculado a outro profissional.',
             ];
         }
 
         if ($patientUser->patient->linked_nutritionist === $nutritionistUser->nutritionist->id) {
             return [
-               'success' => false,
-               'message' => 'Este paciente já faz parte da sua lista.'
-           ];
-       }
+                'success' => false,
+                'message' => 'Este paciente já faz parte da sua lista.',
+            ];
+        }
 
         $patientUser->patient->update([
-            'linked_nutritionist' => $nutritionistUser->nutritionist->id
+            'linked_nutritionist' => $nutritionistUser->nutritionist->id,
         ]);
 
         return [
             'success' => true,
-            'patient_name' => $patientUser->name
+            'patient_name' => $patientUser->name,
         ];
     }
 
-    
     public function unlinkPatient(User $nutritionistUser, int $patientId): array
     {
         $patient = Patient::where('user_id', $patientId)
             ->where('linked_nutritionist', $nutritionistUser->nutritionist->id)
             ->first();
 
-        if (!$patient) {
-             return [
+        if (! $patient) {
+            return [
                 'success' => false,
-                'message' => 'Paciente não encontrado ou não pertence à sua lista.'
+                'message' => 'Paciente não encontrado ou não pertence à sua lista.',
             ];
         }
 
@@ -93,7 +90,7 @@ class NutritionistService
 
         return [
             'success' => true,
-            'message' => 'Vínculo removido com sucesso.'
+            'message' => 'Vínculo removido com sucesso.',
         ];
     }
 
@@ -106,7 +103,7 @@ class NutritionistService
         Patient::where('linked_nutritionist', $user->nutritionist->id)->update(['linked_nutritionist' => null]);
 
         $user->update(['account_status' => StatusEnum::Inactive]);
-        
+
         return true;
     }
 

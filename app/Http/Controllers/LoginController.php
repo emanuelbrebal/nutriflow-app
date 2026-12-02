@@ -11,7 +11,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
-use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
@@ -23,6 +22,7 @@ class LoginController extends Controller
     {
         return Inertia::render('Login/Login');
     }
+
     public function redirectRegister()
     {
         return Inertia::render('Login/Register')
@@ -52,9 +52,11 @@ class LoginController extends Controller
             Auth::login($user);
             $request->session()->regenerate();
             DB::commit();
+
             return $this->redirectBasedOnRole($user);
         } catch (Exception $e) {
             DB::rollBack();
+
             return redirect()->back()->with(['error', 'Algo deu errado ao cadastrar conta. Por favor, tente novamente.']);
         }
     }
@@ -73,10 +75,10 @@ class LoginController extends Controller
     {
         if ($user->account_type == AccountTypeEnum::Patient) {
             return redirect()->route('user.my-dashboard')
-                ->with('success', "Bem-vindo de volta, usuário!");
+                ->with('success', 'Bem-vindo de volta, usuário!');
         }
 
         return redirect()->route('nutritionist.my-patients')
-            ->with('success', "Bem-vindo de volta, nutricionista!");
+            ->with('success', 'Bem-vindo de volta, nutricionista!');
     }
 }

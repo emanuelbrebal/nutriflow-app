@@ -30,7 +30,7 @@ class CodeLinkRequest extends FormRequest
     {
         return [
             'code.exists' => 'Não encontramos nenhum nutricionista com este código.',
-            'code.size' => 'O código deve ter exatamente 6 caracteres.'
+            'code.size' => 'O código deve ter exatamente 6 caracteres.',
         ];
     }
 }
