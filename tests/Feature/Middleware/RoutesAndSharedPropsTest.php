@@ -50,12 +50,13 @@ class RoutesAndSharedPropsTest extends TestCase
     {
         $user = $this->actingAsPatient();
 
-        $this->post(route('user.delete'))
+        $this->post(route('user.delete'), ['current_password' => 'password'])
             ->assertRedirect(route('login.redirect'))
             ->assertSessionHas('success');
 
         $this->assertGuest();
         $this->assertSame(StatusEnum::Inactive, $user->fresh()->account_status);
+        $this->assertNotNull($user->fresh()->anonymized_at);
     }
 
     public function test_rotas_fantasma_foram_removidas(): void

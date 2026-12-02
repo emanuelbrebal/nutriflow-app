@@ -31,6 +31,7 @@ class User extends Authenticatable
         'account_status',
         'mobile_number',
         'profile_picture_path',
+        'anonymized_at',
     ];
 
     /**
@@ -56,6 +57,7 @@ class User extends Authenticatable
             'account_type' => AccountTypeEnum::class,
             'plan_level' => PlanLevelEnum::class,
             'account_status' => StatusEnum::class,
+            'anonymized_at' => 'datetime',
         ];
     }
 

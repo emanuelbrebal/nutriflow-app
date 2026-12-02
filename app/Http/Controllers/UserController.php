@@ -9,18 +9,19 @@ use App\Enums\ConsentTypeEnum;
 use App\Enums\NutritionistSpecialtyEnum;
 use App\Enums\ObjectivesEnum;
 use App\Http\Requests\ChangePasswordRequest;
+use App\Http\Requests\DeleteAccountRequest;
+use App\Services\AccountEraser;
 use App\Services\AuthService;
 use App\Services\ConsentService;
 use App\Services\PatientService;
 use App\Services\UserService;
 use Exception;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
 class UserController extends Controller
 {
-    public function __construct(private UserService $userService, private AuthService $authService, private PatientService $patientService) {}
+    public function __construct(private UserService $userService, private AuthService $authService, private PatientService $patientService, private AccountEraser $accountEraser) {}
 
     public function redirectMyProfile()
     {
@@ -83,25 +84,17 @@ class UserController extends Controller
         }
     }
 
-    public function deleteAccount(Request $request)
+    public function deleteAccount(DeleteAccountRequest $request)
     {
         try {
-            DB::beginTransaction();
-            $deleted = $this->userService->deleteAccount();
-            DB::commit();
+            $this->accountEraser->erase($request->user());
+            $this->authService->logoutAndInvalidate($request);
 
-            if ($deleted) {
-                $this->authService->logoutAndInvalidate($request);
-
-                return redirect()->route('login.redirect')->with('success', 'Sua conta foi desativada com sucesso.');
-            }
-
-            return redirect()->back()->with('error', 'Essa conta já está desativada.');
+            return redirect()->route('login.redirect')->with('success', 'Sua conta foi excluída e seus dados foram removidos.');
         } catch (Exception $e) {
-            DB::rollBack();
             report($e);
 
-            return redirect()->back()->with('error', 'Algo deu errado ao tentar desativar a conta');
+            return redirect()->back()->with('error', 'Algo deu errado ao tentar excluir a conta. Nada foi removido.');
         }
     }
 }

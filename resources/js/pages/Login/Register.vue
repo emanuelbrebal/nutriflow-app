@@ -92,8 +92,7 @@ const submit = () => {
         </p>
 
         <p class="mt-4 px-4 text-center text-xs text-gray-400">
-            Ao continuar, você concorda com nossos <a href="#" class="underline">termos de uso</a> e
-            <a href="#" class="underline">política de privacidade</a>.
+            Ao continuar, você declara ter lido a <a href="/privacidade" class="underline" target="_blank">política de privacidade</a>.
         </p>
     </div>
 </template>

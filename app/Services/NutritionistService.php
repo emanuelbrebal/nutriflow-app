@@ -77,23 +77,6 @@ class NutritionistService
         app(ConsentService::class)->revoke($patient->user, ConsentTypeEnum::NutritionistAccess);
     }
 
-    public function deactivateAccount(User $user): bool
-    {
-        if ($user->account_status == StatusEnum::Inactive) {
-            return false;
-        }
-
-        $consents = app(ConsentService::class);
-        Patient::with('user')->where('linked_nutritionist', $user->nutritionist->id)->get()->each(function (Patient $patient) use ($consents) {
-            $patient->update(['linked_nutritionist' => null]);
-            $consents->revoke($patient->user, ConsentTypeEnum::NutritionistAccess);
-        });
-
-        $user->update(['account_status' => StatusEnum::Inactive]);
-
-        return true;
-    }
-
     private function handleProfilePictureUpload(User $user, UploadedFile $photo, array &$userData): void
     {
         if ($user->profile_picture_path && Storage::disk('public')->exists($user->profile_picture_path)) {
