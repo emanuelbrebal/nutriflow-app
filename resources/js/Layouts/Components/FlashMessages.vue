@@ -30,27 +30,27 @@ watch(
 
     if (flash.success) {
       toast.success(flash.success, {
-        icon: renderIcon(CheckCircle2, 'text-white', 'bg-green-600'),
+        icon: renderIcon(CheckCircle2, 'text-white', 'bg-floresta'),
         class:
-          'border border-green-300/50 bg-green-50 text-green-800 font-medium shadow-md rounded-xl px-4 py-3 flex gap-3',
+          'border border-menta bg-menta-claro text-floresta font-medium shadow-card rounded-xl px-4 py-3 flex gap-3',
         duration: 3800,
       })
     }
 
     if (flash.error) {
       toast.error(flash.error, {
-        icon: renderIcon(XCircle, 'text-red-700', 'bg-red-100'),
+        icon: renderIcon(XCircle, 'text-white', 'bg-destructive'),
         class:
-          'border border-red-300/60 bg-red-50 text-red-800 font-medium shadow-md rounded-xl px-4 py-3 flex gap-3',
+          'border border-destructive bg-superficie text-destructive font-medium shadow-card rounded-xl px-4 py-3 flex gap-3',
         duration: 5000,
       })
     }
 
     if (flash.message) {
       toast.message(flash.message, {
-        icon: renderIcon(Info, 'text-blue-700', 'bg-blue-100'),
+        icon: renderIcon(Info, 'text-floresta', 'bg-menta-claro'),
         class:
-          'border border-blue-300/60 bg-blue-50 text-blue-800 font-medium shadow-md rounded-xl px-4 py-3 flex gap-3',
+          'border border-linha bg-superficie text-tinta font-medium shadow-card rounded-xl px-4 py-3 flex gap-3',
         duration: 4000,
       })
     }
