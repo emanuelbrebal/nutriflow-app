@@ -21,6 +21,6 @@ class MealLogs extends Model
 
     public function items()
     {
-        return $this->hasMany(MealLogItems::class);
+        return $this->hasMany(MealLogItems::class, 'meal_log_id');
     }
 }

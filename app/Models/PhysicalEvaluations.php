@@ -27,16 +27,16 @@ class PhysicalEvaluations extends Model
 
     public function result()
     {
-        return $this->hasOne(Results::class);
+        return $this->hasOne(Results::class, 'physical_evaluation_id');
     }
 
     public function circumferences()
     {
-        return $this->hasOne(Circumferences::class);
+        return $this->hasOne(Circumferences::class, 'physical_evaluation_id');
     }
 
     public function skinFolds()
     {
-        return $this->hasOne(SkinFolds::class);
+        return $this->hasOne(SkinFolds::class, 'physical_evaluation_id');
     }
 }

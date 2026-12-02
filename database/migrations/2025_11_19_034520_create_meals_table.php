@@ -14,6 +14,9 @@ return new class extends Migration
         Schema::create('meals', function (Blueprint $table) {
             $table->id();
 
+            $table->foreignId('protocol_id')->constrained('protocols')->cascadeOnDelete();
+            $table->unsignedSmallInteger('order')->default(0);
+
             $table->boolean('is_substitute')->default(false);
 
             $table->string('title', 50);
