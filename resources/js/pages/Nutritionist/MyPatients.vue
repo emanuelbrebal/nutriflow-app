@@ -30,8 +30,6 @@ defineProps<{
 <template>
 
   <Head title="Nutriflow - Meus Pacientes">
-    <link rel="preconnect" href="https://rsms.me/" />
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
   </Head>
 
   <section class="flex flex-col lg:flex-row min-h-full w-full gap-6 mb-4 p-4 md:p-0">

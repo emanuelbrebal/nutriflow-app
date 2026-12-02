@@ -18,8 +18,6 @@ const props = defineProps({
 <template>
 
     <Head title="Nutriflow - Seu Dashboard">
-        <link rel="preconnect" href="https://rsms.me/" />
-        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
     </Head>
 
     <section id="main" class="w-full flex justify-center py-12">
