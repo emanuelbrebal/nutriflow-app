@@ -10,6 +10,7 @@ use App\Http\Requests\CodeLinkRequest;
 use App\Http\Requests\PatientOnboardingUpdateRequest;
 use App\Models\LinkRequest;
 use App\Services\ConsentService;
+use App\Services\Diet\ProtocolService;
 use App\Services\PatientService;
 use App\Services\UserService;
 use Exception;
@@ -32,6 +33,43 @@ class PatientController extends Controller
         return Inertia::render('User/MyDashboard', [
             'user' => $user,
         ]);
+    }
+
+    /** Protocolo ativo do paciente (rota exige vínculo com nutricionista). */
+    public function redirectMyDiet(ProtocolService $protocols)
+    {
+        $patient = $this->userService->getAuthUser()->patient;
+        $protocol = $patient->activeProtocol()->with('meals.foods')->first();
+
+        $payload = null;
+
+        if ($protocol) {
+            $totals = $protocols->totals($protocol);
+            $round = fn (array $macros) => array_map(fn ($value) => round($value, 2), $macros);
+
+            $payload = [
+                'title' => $protocol->title,
+                'start_date' => $protocol->start_date?->toDateString(),
+                'end_date' => $protocol->end_date?->toDateString(),
+                'message' => $protocol->message,
+                'totals' => $round($totals['total']),
+                'meals' => $protocol->meals->map(fn ($meal) => [
+                    'id' => $meal->id,
+                    'title' => $meal->title,
+                    'time' => substr((string) $meal->time, 0, 5),
+                    'totals' => $round($totals['meals'][$meal->id]),
+                    'foods' => $meal->foods->map(fn ($food) => [
+                        'id' => $food->id,
+                        'name' => $food->name,
+                        'quantity' => (float) $food->pivot->quantity,
+                        'unit' => $food->pivot->unit,
+                        'calories' => round((float) $food->calories * (float) $food->pivot->quantity / 100, 2),
+                    ])->values(),
+                ])->values(),
+            ];
+        }
+
+        return Inertia::render('User/MyDiet', ['protocol' => $payload]);
     }
 
     public function redirectOnboardingForm()

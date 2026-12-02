@@ -56,6 +56,7 @@ Route::middleware(AuthUserMiddleware::class)->group(function () {
             Route::middleware(OnboardingMiddleware::class)->group(function () {
                 Route::post('/user/update', 'updateMyProfile')->name('user.update.post');
                 Route::get('/dashboard', 'redirectMyDashboard')->name('user.my-dashboard');
+                Route::get('/diet', 'redirectMyDiet')->middleware('linked')->name('user.my-diet');
             });
         });
     });
