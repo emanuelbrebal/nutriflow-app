@@ -1,88 +1,85 @@
-# 🥗 Nutriflow
+# NutriFlow
 
-> SAAS que tem como foco acompanhamento de protocolos de dieta de forma inteligente, utilizando uma abordagem Data-driven (orientado a dados). O sistema conta com módulos para nutricionistas (anamnese, planner, mini ERP) e uma interface para pacientes com geração de insights via IA para maior adesão.
+Avaliação física e dieta para nutricionistas e pacientes. O nutricionista registra as medidas e monta o plano alimentar; o paciente vincula a conta por código e vê a dieta.
 
-### 💻 Sobre o Projeto
+**Projeto de portfólio, em desenvolvimento.** Todos os dados das telas são fictícios. Ainda não há demonstração no ar.
 
-Este projeto nasceu da observação de uma lacuna no mercado de nutrição: a desconexão entre o planejamento dietético e a execução real pelo paciente. Planilhas de Excel e PDFs estáticos dificultam a adesão e o feedback.
+![Montador de dieta, com refeição preenchida e totais calculados](docs/screenshots/montador.png)
 
-O **Nutriflow** resolve isso centralizando a gestão. Para o **Nutricionista**, é uma ferramenta de produtividade e gestão (Mini ERP). Para o **Paciente**, é um companheiro digital que transforma dados de refeições em insights de progresso, utilizando Inteligência Artificial para motivar e ajustar rotas.
+## O que já funciona
 
----
+**Nutricionista**
+- Vínculo com o paciente por código. O acesso só começa depois do aceite.
+- Avaliação física com circunferências e dobras cutâneas. O app calcula IMC, % de gordura, massa magra e taxa metabólica basal.
+- Histórico de avaliações por paciente.
+- Montador de dieta com busca em uma seleção de alimentos da tabela TACO e totais de calorias e macronutrientes na hora.
 
-### 🛠 Tecnologias Utilizadas
+**Paciente**
+- Cadastro com consentimento para uso dos dados de saúde.
+- Plano alimentar ativo, por refeição.
+- Fim do vínculo e exclusão da conta quando quiser.
 
-O projeto foi desenvolvido utilizando a stack **TALL/VALL** (focada em Monólito Modular):
+## O que ainda não existe
 
-- **Back-end:** PHP 8.2, Laravel 10.
-- **Front-end:** Vue.js 3, Shadcn, Inertia.js (para SPA monolítica), Tailwind CSS.
-- **Banco de Dados:** PostgreSQL.
-- **Infra/Outros:** Docker, OpenAI API (para insights), Chart.js (gráficos).
+- Registro diário de refeições, água e peso. O painel do paciente aparece vazio, e a página inicial já descreve essa parte.
+- Planos pagos: a tela é só demonstração, sem cobrança.
+- Protocolos de dobras além do Pollock 3.
 
----
+## Decisões técnicas
 
-### ✨ Funcionalidades (Use Cases)
+| Problema | Solução |
+| --- | --- |
+| Um nutricionista não pode ver o paciente de outro | Policies no servidor exigem vínculo e consentimento ativo. Os testes cobrem cada papel. |
+| Dado de saúde é sensível pela LGPD (art. 11) | O consentimento tem versão e pode ser revogado. Excluir a conta apaga os dados de saúde e anonimiza o usuário. |
+| Erro de cálculo muda a avaliação | O cálculo (Pollock 3 dobras, Siri e Mifflin-St Jeor) fica numa classe sem banco nem framework, com testes próprios. |
+| Medida impossível | O servidor recusa valores fora da faixa e dobras que gerem um resultado inviável. |
 
-#### 🍎 Módulo Nutricionista
-- [x] **Gestão de Pacientes (Mini ERP):** Cadastro completo, histórico de consultas e controle financeiro básico.
-- [x] **Anamnese Personalizável:** Criação de formulários de anamnese dinâmicos para coleta de dados de saúde.
-- [x] **Planner de Dietas Inteligente:** Interface "drag-and-drop" para montagem de cardápios com cálculo automático de macro/micronutrientes.
-- [ ] **Biblioteca de Alimentos:** Consumo da API Webdiet para seleção de alimentos e cálculos de calorias e quantidades.
+São 115 testes automatizados. O CI roda a suíte em PostgreSQL 16.
 
-#### 👤 Módulo Paciente
-- [x] **Diário Alimentar:** Registro fácil das refeições realizadas vs. planejadas.
-- [x] **Dashboard de Progresso:** Visualização gráfica de evolução de peso, medidas e adesão à dieta.
-- [x] **Insights via IA:** O sistema analisa o diário e gera feedbacks automáticos (ex: "Você bateu sua meta de proteínas 5 dias seguidos, parabéns!").
-- [ ] **Gerar relatórios PDF:** O paciente e o nutricionista podem gerar relatórios periódicos do acompanhamento do seu protocolo de dietas.
+## Telas
 
+| Histórico de avaliações | Meus pacientes |
+| --- | --- |
+| ![Histórico de avaliações](docs/screenshots/historico.png) | ![Lista de pacientes](docs/screenshots/pacientes.png) |
 
----
+| Minha dieta, no computador | No celular |
+| --- | --- |
+| ![Dieta do paciente no computador](docs/screenshots/minha-dieta.png) | <img src="docs/screenshots/minha-dieta-celular.png" alt="Dieta do paciente no celular" width="240"> |
 
-### 🧠 O que eu aprendi
+## Tecnologias
 
-Durante o desenvolvimento deste SaaS, aprimorei conhecimentos cruciais:
+Laravel 12, Inertia 2, Vue 3, TypeScript e Tailwind CSS 4. SQLite no desenvolvimento local e PostgreSQL no CI.
 
-1. **[Arquitetura Multi-tenant]:** O desafio de isolar dados de diferentes nutricionistas e seus respectivos pacientes dentro do mesmo banco de dados.
-2. **[Complexidade de Domínio]:** Modelar dados nutricionais (alimentos, porções, substituições) exigiu um banco de dados relacional robusto e bem planejado.
-3. **[Inertia.js]:** Aprendi a construir uma Single Page Application (SPA) mantendo a produtividade do Laravel, sem a necessidade de criar uma API REST separada para o front-end web.
-4. **[Integração com LLMs]:** Como estruturar prompts para a IA analisar dados json de refeições e devolver feedbacks humanizados e motivadores.
+## Como rodar
 
----
-
-### 🚀 O que pode ser melhorado
-
-- [ ] Implementar integração com Gateway de Pagamentos (Stripe/Asaas) para assinaturas dos nutricionistas.
-- [ ] Desenvolver um App Mobile nativo (React Native) para facilitar o input de dados pelo paciente.
-- [ ] Desenvolver análise de calorias por foto da refeição.
-- [ ] Melhorar a acessibilidade (WCAG) nos relatórios gerados.
-
----
-
-### 📦 Como rodar o projeto
-
-Este projeto utiliza **Laravel** com **Docker** (Laravel Sail) para facilitar o ambiente de desenvolvimento.
+Requisitos: PHP 8.2+, Composer e Node 22+.
 
 ```bash
-# 1. Clone o repositório
-$git clone [https://github.com/emanuelbrebal/nutriflow.git$](https://github.com/emanuelbrebal/nutriflow.git$) cd nutriflow
-
-# 2. Instale as dependências de Backend e Frontend
-$ composer install
-$ npm install
-
-# 3. Configure o ambiente
-$ cp .env.example .env
-# Ajuste as credenciais de banco no .env se não for usar o Docker padrão
-
-# 4. Gere a chave da aplicação
-$ php artisan key:generate
-
-# 5. Rode as migrações e Seeds (Popula o banco com dados iniciais)
-$ ./vendor/bin/sail artisan migrate --seed
-
-# 6. Compile os assets do Front-end (em outro terminal)
-$ npm run dev
-
-O projeto estará acessível em: http://localhost
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed   # cria as tabelas e carrega os alimentos
+npm ci
+npm run dev                  # em um terminal
+php artisan serve            # em outro terminal
 ```
-Feito por Emanuel Victor 
+
+Testes e verificações:
+
+```bash
+php artisan test
+vendor/bin/pint --test
+npm run format:check
+npm run typecheck
+npm run build
+```
+
+## Documentação
+
+- [Diagrama do banco de dados](docs/diagramas/banco-de-dados.md)
+- [Fluxos de vínculo, avaliação e dieta](docs/diagramas/fluxo-de-atividades.md)
+
+## Privacidade
+
+Use só dados fictícios. Não coloque informação de saúde real no repositório nem em ambiente de demonstração. A política em `/privacidade` é um texto-base, sem revisão jurídica.
