@@ -15,8 +15,7 @@ const props = defineProps({
 </script>
 
 <template>
-    <Head title="Nutriflow - Seu Dashboard">
-    </Head>
+    <Head title="Nutriflow - Seu Dashboard"> </Head>
 
     <section id="main" class="flex w-full justify-center py-12">
         <article id="left-page" class="flex w-full max-w-2xl flex-col gap-8">

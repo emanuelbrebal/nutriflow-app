@@ -6,7 +6,7 @@ defineProps<{ busy: boolean; label: string }>();
 </script>
 
 <template>
-  <LoaderCircle v-if="busy" class="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
-  <span>{{ label }}</span>
-  <span v-if="busy" class="sr-only" role="status">Aguarde…</span>
+    <LoaderCircle v-if="busy" class="size-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+    <span>{{ label }}</span>
+    <span v-if="busy" class="sr-only" role="status">Aguarde…</span>
 </template>
