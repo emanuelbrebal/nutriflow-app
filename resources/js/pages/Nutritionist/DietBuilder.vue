@@ -2,6 +2,7 @@
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import MacroBars from '@/Layouts/Components/Diet/MacroBars.vue';
 import ProfessionalLayout from '@/Layouts/ProfessionalLayout.vue';
 import { fmtMacro, portionMacros, sumMacros, type FoodPer100g } from '@/utils/nutrition';
 import { Head, useForm } from '@inertiajs/vue3';
@@ -49,7 +50,7 @@ const addMeal = () => meals.push(newMeal());
 const removeMeal = (index: number) => meals.splice(index, 1);
 const removeItem = (meal: MealDraft, index: number) => meal.items.splice(index, 1);
 
-let timers = new Map<number, ReturnType<typeof setTimeout>>();
+const timers = new Map<number, ReturnType<typeof setTimeout>>();
 
 const onSearch = (meal: MealDraft) => {
     clearTimeout(timers.get(meal.key));
@@ -97,13 +98,13 @@ const errorFor = (path: string) => (form.errors as Record<string, string>)[path]
 <template>
   <Head title="Montador de dieta" />
 
-  <form class="mx-auto flex max-w-6xl flex-col gap-6 pb-28 lg:pb-0" @submit.prevent="submit">
+  <form class="mx-auto flex max-w-6xl flex-col gap-6 pb-24 lg:pb-0" @submit.prevent="submit">
     <header class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="text-sm font-semibold text-tinta-2">Protocolo para {{ patient.name }}</p>
         <h1 class="mt-1 text-3xl font-bold sm:text-4xl">Montador de dieta</h1>
       </div>
-      <Button type="submit" :disabled="form.processing"><Send aria-hidden="true" /> Salvar e publicar</Button>
+      <Button type="submit" class="hidden lg:inline-flex" :disabled="form.processing"><Send aria-hidden="true" /> Salvar e publicar</Button>
     </header>
 
     <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -150,12 +151,12 @@ const errorFor = (path: string) => (form.errors as Record<string, string>)[path]
 
           <ul v-if="meal.items.length" class="divide-y divide-linha rounded-xl border border-linha">
             <li v-for="(item, itemIndex) in meal.items" :key="item.food.id + '-' + itemIndex" class="flex flex-wrap items-center gap-3 px-4 py-2.5">
-              <span class="min-w-0 flex-1 truncate font-medium">{{ item.food.name }}</span>
+              <span class="w-full min-w-0 font-medium sm:w-auto sm:flex-1">{{ item.food.name }}</span>
               <div class="flex items-center gap-1">
                 <Input type="number" min="1" step="1" v-model="item.quantity" class="w-24" :aria-label="`Quantidade em gramas de ${item.food.name}`" />
                 <span class="text-sm text-tinta-2">g</span>
               </div>
-              <span class="w-24 text-right text-sm font-semibold tabular-nums">
+              <span class="ml-auto text-right text-sm sm:w-24 font-semibold tabular-nums">
                 {{ fmtMacro(portionMacros(item.food, Number(item.quantity)).calories, 0) }} kcal
               </span>
               <Button type="button" variant="ghost" size="icon" class="text-destructive hover:bg-destructive/10 hover:text-destructive" @click="removeItem(meal, itemIndex)">
@@ -206,11 +207,7 @@ const errorFor = (path: string) => (form.errors as Record<string, string>)[path]
         <section aria-labelledby="totais-titulo" class="on-dark sticky top-6 flex flex-col gap-5 rounded-2xl bg-floresta p-6 text-white">
           <h2 id="totais-titulo" class="text-lg font-semibold">Totais do protocolo</h2>
           <p class="num text-6xl leading-none font-bold">{{ fmtMacro(grandTotal.calories, 0) }} <span class="text-base text-neblina">kcal</span></p>
-          <dl class="flex flex-col gap-2 border-t border-floresta-2 pt-5 tabular-nums">
-            <div class="flex justify-between"><dt class="text-neblina">Proteínas</dt><dd>{{ fmtMacro(grandTotal.proteins) }} g</dd></div>
-            <div class="flex justify-between"><dt class="text-neblina">Carboidratos</dt><dd>{{ fmtMacro(grandTotal.carbos) }} g</dd></div>
-            <div class="flex justify-between"><dt class="text-neblina">Gorduras</dt><dd>{{ fmtMacro(grandTotal.fats) }} g</dd></div>
-          </dl>
+          <MacroBars :totals="grandTotal" class="border-t border-floresta-2 pt-5" />
         </section>
       </aside>
     </div>
@@ -218,12 +215,15 @@ const errorFor = (path: string) => (form.errors as Record<string, string>)[path]
     <!-- totais: barra fixa no celular/tablet -->
     <section
       aria-label="Totais do protocolo"
-      class="on-dark fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 rounded-2xl bg-floresta p-4 text-white shadow-float lg:hidden"
+      class="on-dark fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-xl flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl bg-floresta p-3 pl-4 text-white shadow-float lg:hidden"
     >
-      <p class="num text-2xl font-bold">{{ fmtMacro(grandTotal.calories, 0) }} <span class="text-sm font-semibold text-neblina">kcal</span></p>
-      <p class="text-sm text-neblina tabular-nums">
-        P {{ fmtMacro(grandTotal.proteins) }} g · C {{ fmtMacro(grandTotal.carbos) }} g · G {{ fmtMacro(grandTotal.fats) }} g
-      </p>
+      <div>
+        <p class="num text-xl font-bold">{{ fmtMacro(grandTotal.calories, 0) }} <span class="text-sm font-semibold text-neblina">kcal</span></p>
+        <p class="text-xs text-neblina tabular-nums">
+          P {{ fmtMacro(grandTotal.proteins, 0) }} · C {{ fmtMacro(grandTotal.carbos, 0) }} · G {{ fmtMacro(grandTotal.fats, 0) }} g
+        </p>
+      </div>
+      <Button type="submit" variant="accent" :disabled="form.processing"><Send aria-hidden="true" /> Publicar</Button>
     </section>
   </form>
 </template>

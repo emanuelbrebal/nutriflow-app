@@ -139,7 +139,7 @@ const submit = () => {
             <Field>
               <FieldLabel for="biological_sex">Sexo Biológico</FieldLabel>
               <Select v-model="form.biological_sex">
-                <SelectTrigger id="biological_sex" :class="{ 'border-destructive': form.errors.biological_sex }">
+                <SelectTrigger class="w-full" id="biological_sex" :class="{ 'border-destructive': form.errors.biological_sex }">
                   <SelectValue placeholder="Selecione…" />
                 </SelectTrigger>
                 <SelectContent>
@@ -198,7 +198,7 @@ const submit = () => {
             <Field>
               <FieldLabel for="main_objective">Qual seu principal objetivo?</FieldLabel>
               <Select v-model="form.main_objective">
-                <SelectTrigger id="main_objective" :class="{ 'border-destructive': form.errors.main_objective }">
+                <SelectTrigger class="w-full" id="main_objective" :class="{ 'border-destructive': form.errors.main_objective }">
                   <SelectValue placeholder="Selecione um objetivo" />
                 </SelectTrigger>
                 <SelectContent>
@@ -216,7 +216,7 @@ const submit = () => {
             <Field>
               <FieldLabel for="activity_level">Nível de Atividade Física</FieldLabel>
               <Select v-model="form.activity_level">
-                <SelectTrigger id="activity_level" :class="{ 'border-destructive': form.errors.activity_level }">
+                <SelectTrigger class="w-full" id="activity_level" :class="{ 'border-destructive': form.errors.activity_level }">
                   <SelectValue placeholder="Selecione sua frequência de exercícios" />
                 </SelectTrigger>
                 <SelectContent>

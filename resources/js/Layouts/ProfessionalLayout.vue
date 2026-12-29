@@ -1,20 +1,19 @@
 <script setup lang="ts">
-import NavItem from '@/Layouts/Components/Shell/NavItem.vue';
-import UserGreeting from '@/Layouts/Components/Shell/UserGreeting.vue';
+import type { NavLink } from '@/Layouts/Components/Shell/nav';
 import { UsersRound } from 'lucide-vue-next';
 import AppLayout from './AppLayout.vue';
+
+const itens: NavLink[] = [
+    {
+        to: 'nutritionist.my-patients',
+        label: 'Meus pacientes',
+        curto: 'Pacientes',
+        icon: UsersRound,
+        inclui: ['nutritionist.evaluations.*', 'nutritionist.redirect.diet_builder'],
+    },
+];
 </script>
 
 <template>
-  <AppLayout>
-    <template #user-greeting>
-      <UserGreeting />
-    </template>
-
-    <template #navigation-links>
-      <NavItem to="nutritionist.my-patients" label="Meus pacientes" :icon="UsersRound" />
-    </template>
-
-    <slot />
-  </AppLayout>
+    <AppLayout :itens="itens"><slot /></AppLayout>
 </template>

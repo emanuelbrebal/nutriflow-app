@@ -1,3 +1,4 @@
+import type { Macros } from '@/utils/nutrition';
 import type { Config } from 'ziggy-js';
 
 export interface Auth {
@@ -42,4 +43,21 @@ export interface User {
 
     patient: Patient;
     nutritionist: Nutritionist;
+}
+
+export interface DietMeal {
+    id: number;
+    title: string;
+    time: string;
+    foods: { id: number; name: string; quantity: number; unit: string; calories: number }[];
+    totals: Macros;
+}
+
+export interface DietProtocol {
+    title: string;
+    start_date: string | null;
+    end_date: string | null;
+    message: string | null;
+    meals: DietMeal[];
+    totals: Macros;
 }

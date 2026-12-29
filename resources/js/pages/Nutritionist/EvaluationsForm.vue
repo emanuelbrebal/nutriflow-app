@@ -61,7 +61,7 @@ const submit = () => {
         <h1 class="mt-1 text-3xl font-bold sm:text-4xl">Nova avaliação</h1>
       </div>
       <Button as-child variant="outline">
-        <Link :href="route('nutritionist.evaluations.index', { patient: patient.id })">Ver histórico</Link>
+        <Link :href="route('nutritionist.evaluations.index', { patient: patient.id })">Ver evolução</Link>
       </Button>
     </header>
 
@@ -99,7 +99,7 @@ const submit = () => {
       <aside class="flex flex-col gap-5">
         <section aria-labelledby="res-titulo" class="on-dark rounded-2xl bg-floresta p-5 text-white lg:sticky lg:top-6">
           <h2 id="res-titulo" class="text-lg font-semibold">Resultados</h2>
-          <p class="text-sm text-neblina">IMC, % de gordura, massas e TMB são calculados ao salvar e aparecem no histórico.</p>
+          <p class="text-sm text-neblina">IMC, % de gordura, massas e TMB são calculados ao salvar e aparecem na evolução.</p>
           <Button type="submit" variant="accent" class="mt-5 w-full" :disabled="form.processing">
             <Save aria-hidden="true" /> Salvar avaliação
           </Button>

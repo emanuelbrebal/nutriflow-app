@@ -1,110 +1,48 @@
 <script setup lang="ts">
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Link, usePage } from '@inertiajs/vue3';
+import { iniciais } from '@/lib/format';
+import { Link } from '@inertiajs/vue3';
+import { Activity, TrendingUp, UtensilsCrossed } from 'lucide-vue-next';
 import { route } from 'ziggy-js';
-import { UserX, FileText, Activity } from 'lucide-vue-next';
-import LinkPatientsCard from '@/Layouts/Components/MyProfile/LinkedNutritionist/LinkPatientsCard.vue';
 
-const props = defineProps<{
-  patients: any[],
-}>();
-
-const page = usePage();
-
-const currentUser = page.props.auth?.user;
-
-const getInitials = (name: string) => {
-  return name ? name.substring(0, 2).toUpperCase() : 'UN';
-};
+defineProps<{ patients: any[] }>();
 </script>
 
 <template>
-  <div v-if="patients.length === 0" class="flex flex-col items-center justify-center py-16 px-4 bg-superficie border border-dashed border-input rounded-lg">
-    <div class="mb-6">
-      <LinkPatientsCard :user-code="currentUser.user_code" />
-    </div>
-  </div>
-
-  <div v-else class="overflow-hidden rounded-2xl bg-superficie p-2 shadow-card sm:p-4">
-    <Table>
-      <TableCaption>Uma lista com todos os seus pacientes ativos.</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead class="w-20">Perfil</TableHead>
-          <TableHead>Paciente</TableHead>
-          <TableHead class="hidden md:table-cell">Contato</TableHead>
-          <TableHead class="text-center">Protocolo</TableHead>
-          <TableHead class="text-center">Avaliação</TableHead>
-          <TableHead class="text-center">Status</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        <TableRow v-for="patient in patients" :key="patient.id">
-          <TableCell>
-            <Avatar>
-              <AvatarImage
-                :src="patient.user?.profile_picture_path ? `/storage/${patient.user.profile_picture_path}` : ''"
-                :alt="patient.user?.name" />
-              <AvatarFallback>{{ getInitials(patient.user?.name) }}</AvatarFallback>
-            </Avatar>
-          </TableCell>
-
-          <TableCell class="font-medium">
-            <div class="flex flex-col">
-              <span class="text-tinta font-semibold">{{ patient.user?.name }}</span>
-              <span class="text-xs text-tinta-2 uppercase">{{ patient.user?.user_code }}</span>
+    <ul class="divide-y divide-linha rounded-2xl bg-superficie px-4 shadow-card sm:px-5">
+        <li v-for="patient in patients" :key="patient.id" class="flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
+            <div class="flex min-w-0 flex-[1_1_16rem] items-center gap-3">
+                <Avatar class="size-11 shrink-0">
+                    <AvatarImage :src="patient.user?.profile_picture_path ? `/storage/${patient.user.profile_picture_path}` : ''" alt="" />
+                    <AvatarFallback class="bg-menta-claro text-sm font-bold text-floresta">{{ iniciais(patient.user?.name) }}</AvatarFallback>
+                </Avatar>
+                <div class="min-w-0">
+                    <h2 class="flex flex-wrap items-center gap-x-2 font-sans font-semibold break-words">
+                        {{ patient.user?.name }}
+                        <Badge v-if="patient.user?.account_status !== 2" class="border-transparent bg-destructive/10 text-destructive">Inativo</Badge>
+                    </h2>
+                    <p class="text-sm break-all text-tinta-2">{{ patient.user?.email }}</p>
+                </div>
             </div>
-          </TableCell>
-
-          <TableCell class="hidden md:table-cell text-tinta-2">
-            {{ patient.user?.email }}
-          </TableCell>
-
-          <TableCell class="text-center">
-            <div class="flex flex-col items-center gap-1">
-              <Button as-child size="sm" variant="outline" class="w-full max-w-[120px]">
-                <Link :href="route('nutritionist.redirect.diet_builder', { patient: patient.id })">
-                <FileText aria-hidden="true" />
-                Dietas
-                </Link>
-              </Button>
-              <span class="text-[10px] text-tinta-2" v-if="patient.active_protocol">
-                Vence em: {{ patient.active_protocol.end_date }}
-              </span>
+            <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(5.75rem,1fr))] gap-2 md:flex md:w-auto">
+                <Button as-child size="sm" class="px-2.5" variant="secondary">
+                    <Link :href="route('nutritionist.evaluations.create', { patient: patient.id })"
+                        ><Activity aria-hidden="true" /> Avaliar<span class="sr-only"> {{ patient.user?.name }}</span></Link
+                    >
+                </Button>
+                <Button as-child size="sm" class="px-2.5" variant="outline">
+                    <Link :href="route('nutritionist.evaluations.index', { patient: patient.id })"
+                        ><TrendingUp aria-hidden="true" /> Evolução<span class="sr-only"> de {{ patient.user?.name }}</span></Link
+                    >
+                </Button>
+                <Button as-child size="sm" class="px-2.5" variant="outline">
+                    <Link :href="route('nutritionist.redirect.diet_builder', { patient: patient.id })"
+                        ><UtensilsCrossed aria-hidden="true" /> Dieta<span class="sr-only"> para {{ patient.user?.name }}</span></Link
+                    >
+                </Button>
             </div>
-          </TableCell>
-
-          <TableCell class="text-center">
-            <div class="flex flex-col items-center gap-1">
-              <Button as-child size="sm" variant="secondary" class="w-full max-w-[120px]">
-                <Link :href="route('nutritionist.evaluations.create', { patient: patient.id })">
-                <Activity aria-hidden="true" />
-                Avaliar
-                </Link>
-              </Button>
-            </div>
-          </TableCell>
-
-          <TableCell class="text-center">
-            <Badge variant="outline"
-                          :class="patient.user?.account_status === 2 ? 'bg-menta-claro text-floresta border-transparent' : 'bg-destructive/10 text-destructive border-transparent'">
-              {{ patient.user?.account_status === 2 ? 'Ativo' : 'Inativo' }}
-            </Badge>
-          </TableCell>
-
-        </TableRow>
-      </TableBody>
-    </Table>
-  </div>
+        </li>
+    </ul>
 </template>

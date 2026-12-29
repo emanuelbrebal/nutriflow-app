@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { PageProps } from '@inertiajs/core';
-import { useForm, Link, usePage } from '@inertiajs/vue3';
+import { useForm, usePage } from '@inertiajs/vue3';
 import UserLayout from '@/Layouts/UserLayout.vue';
 import Input from '@/components/ui/input/Input.vue';
 import Label from '@/components/ui/label/Label.vue';
@@ -79,11 +79,11 @@ const submitProfileUpdate = () => {
 </script>
 
 <template>
-    <div class="p-4 md:p-8">
-        <h1 class="text-3xl font-bold mb-6">Minha Conta</h1>
+    <div class="mx-auto max-w-6xl">
+        <h1 class="mb-6 text-3xl font-bold sm:text-4xl">Minha conta</h1>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <main class="lg:col-span-2">
+            <div class="min-w-0 lg:col-span-2">
 
                 <div class="mb-6">
                     <LinkedNutritionist v-if="user.patient?.nutritionist" :nutritionist="user.patient.nutritionist" />
@@ -153,7 +153,7 @@ const submitProfileUpdate = () => {
                             <div class="flex flex-col gap-2">
                                 <Label for="biological_sex">Sexo Biológico</Label>
                                 <Select v-model="form.biological_sex">
-                                    <SelectTrigger id="biological_sex"
+                                    <SelectTrigger class="w-full" id="biological_sex"
                                         :class="{ 'border-destructive': form.errors.biological_sex }">
                                         <SelectValue placeholder="Selecione…" />
                                     </SelectTrigger>
@@ -183,7 +183,7 @@ const submitProfileUpdate = () => {
                             <div class="flex flex-col gap-2 md:col-span-2">
                                 <Label for="main_objective">Objetivo Principal</Label>
                                 <Select v-model="form.main_objective">
-                                    <SelectTrigger id="main_objective">
+                                    <SelectTrigger class="w-full" id="main_objective">
                                         <SelectValue placeholder="Selecione seu objetivo" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -198,7 +198,7 @@ const submitProfileUpdate = () => {
                             <div class="flex flex-col gap-2 md:col-span-2">
                                 <Label for="activity_level">Nível de Atividade Física</Label>
                                 <Select v-model="form.activity_level">
-                                    <SelectTrigger id="activity_level"
+                                    <SelectTrigger class="w-full" id="activity_level"
                                         :class="{ 'border-destructive': form.errors.activity_level }">
                                         <SelectValue placeholder="Selecione seu nível" />
                                     </SelectTrigger>
@@ -221,7 +221,7 @@ const submitProfileUpdate = () => {
                         </CardFooter>
                     </Card>
                 </form>
-            </main>
+            </div>
 
             <aside class="lg:col-span-1 flex flex-col gap-6">
                 <div class="mb-6">
