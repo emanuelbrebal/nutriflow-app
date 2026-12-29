@@ -1,94 +1,85 @@
 # NutriFlow
 
-Aplicação web de acompanhamento nutricional que conecta nutricionistas e pacientes. É um **projeto de portfólio**: use **somente dados fictícios** (a conta de demonstração dos prints abaixo é inteiramente inventada).
+Avaliação física e dieta para nutricionistas e pacientes. O nutricionista registra as medidas e monta o plano alimentar; o paciente vincula a conta por código e vê a dieta.
 
-## Stack
+**Projeto de portfólio, em desenvolvimento.** Todos os dados das telas são fictícios. Ainda não há demonstração no ar.
 
-| Camada | Tecnologia |
+![Montador de dieta, com refeição preenchida e totais calculados](docs/screenshots/montador.png)
+
+## O que já funciona
+
+**Nutricionista**
+- Vínculo com o paciente por código. O acesso só começa depois do aceite.
+- Avaliação física com circunferências e dobras cutâneas. O app calcula IMC, % de gordura, massa magra e taxa metabólica basal.
+- Histórico de avaliações por paciente.
+- Montador de dieta com busca em uma seleção de alimentos da tabela TACO e totais de calorias e macronutrientes na hora.
+
+**Paciente**
+- Cadastro com consentimento para uso dos dados de saúde.
+- Plano alimentar ativo, por refeição.
+- Fim do vínculo e exclusão da conta quando quiser.
+
+## O que ainda não existe
+
+- Registro diário de refeições, água e peso. O painel do paciente aparece vazio, e a página inicial já descreve essa parte.
+- Planos pagos: a tela é só demonstração, sem cobrança.
+- Protocolos de dobras além do Pollock 3.
+
+## Decisões técnicas
+
+| Problema | Solução |
 | --- | --- |
-| Backend | PHP ^8.2, Laravel 12 |
-| Ponte backend/frontend | Inertia.js 2 |
-| Frontend | Vue 3.5, TypeScript 5, Vite 7 |
-| Estilo | Tailwind CSS 4, componentes estilo shadcn-vue (reka-ui) |
-| Banco | SQLite em desenvolvimento local; PostgreSQL 16 no CI |
-| Testes | PHPUnit (via `php artisan test`); Pest ainda não instalado |
+| Um nutricionista não pode ver o paciente de outro | Policies no servidor exigem vínculo e consentimento ativo. Os testes cobrem cada papel. |
+| Dado de saúde é sensível pela LGPD (art. 11) | O consentimento tem versão e pode ser revogado. Excluir a conta apaga os dados de saúde e anonimiza o usuário. |
+| Erro de cálculo muda a avaliação | O cálculo (Pollock 3 dobras, Siri e Mifflin-St Jeor) fica numa classe sem banco nem framework, com testes próprios. |
+| Medida impossível | O servidor recusa valores fora da faixa e dobras que gerem um resultado inviável. |
 
-Versões conferidas em `composer.json` e `package.json`.
+São 115 testes automatizados. O CI roda a suíte em PostgreSQL 16.
+
+## Telas
+
+| Histórico de avaliações | Meus pacientes |
+| --- | --- |
+| ![Histórico de avaliações](docs/screenshots/historico.png) | ![Lista de pacientes](docs/screenshots/pacientes.png) |
+
+| Minha dieta, no computador | No celular |
+| --- | --- |
+| ![Dieta do paciente no computador](docs/screenshots/minha-dieta.png) | <img src="docs/screenshots/minha-dieta-celular.png" alt="Dieta do paciente no celular" width="240"> |
+
+## Tecnologias
+
+Laravel 12, Inertia 2, Vue 3, TypeScript e Tailwind CSS 4. SQLite no desenvolvimento local e PostgreSQL no CI.
 
 ## Como rodar
 
-Requisitos: PHP 8.2+, Composer, Node 22+.
+Requisitos: PHP 8.2+, Composer e Node 22+.
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
 touch database/database.sqlite
-php artisan migrate --seed   # cria as tabelas e carrega a base de alimentos (TACO)
+php artisan migrate --seed   # cria as tabelas e carrega os alimentos
 npm ci
 npm run dev                  # em um terminal
 php artisan serve            # em outro terminal
 ```
 
-## Testes e qualidade
+Testes e verificações:
 
 ```bash
-php artisan test          # suíte completa (sqlite em memória por padrão)
-vendor/bin/pint --test    # estilo PHP
-npm run format:check      # prettier
-npx eslint .              # lint (há dívida pré-existente)
-npm run typecheck         # vue-tsc (há dívida pré-existente)
+php artisan test
+vendor/bin/pint --test
+npm run format:check
+npm run typecheck
 npm run build
 ```
 
-Para rodar a suíte contra PostgreSQL, exporte `DB_CONNECTION=pgsql` e as variáveis `DB_*` antes de `php artisan test` (é o que o CI faz).
-
-## Funcionalidades
-
-**Nutricionista**
-- Cadastro, onboarding profissional (CRN e especialidade) e lista de pacientes vinculados.
-- Vínculo por código: o nutricionista informa o código do paciente e o paciente precisa aceitar.
-- Avaliação física: formulário com circunferências e dobras (protocolo Pollock 3 dobras), resultado calculado (IMC, % de gordura, massa gorda e magra, TMB) e histórico por paciente.
-- Montador de dieta: refeições com horário, busca na base de alimentos (TACO) e totais de calorias e macros em tempo real.
-
-**Paciente**
-- Cadastro, onboarding com consentimento para tratamento de dados de saúde, e perfil.
-- Vínculo com nutricionista (aceitando o pedido recebido ou informando o código dele, com consentimento).
-- Visualização do plano alimentar ativo em "Minha Dieta".
-
-**Ainda não implementado**: dashboard do paciente com dados reais (a tela atual é de exemplo), diário de refeições, planos pagos, relatórios e insights com IA. Veja os milestones do GitHub.
-
-## Privacidade e LGPD
-
-Dados de saúde são dados pessoais sensíveis (LGPD, art. 11). O projeto:
-- registra consentimento versionado (tratamento de dados de saúde e acesso do nutricionista), revogável ao desvincular;
-- isola os dados por Policies: o nutricionista só acessa pacientes vinculados com consentimento ativo, e o paciente só os próprios;
-- permite excluir a conta com confirmação de senha, eliminando os dados de saúde e anonimizando o usuário;
-- publica a política em `/privacidade` (texto-base de demonstração, sem revisão jurídica).
-
-## Telas
-
-Capturadas com Chromium headless em 1366 px (desktop) e 390 px (mobile), com dados fictícios de demonstração (nutricionista, paciente, 3 avaliações e um protocolo de dieta). Os prints refletem o estado atual do código; o layout mobile ainda **não é responsivo** (menu lateral fixo e rolagem horizontal), o que está no backlog.
-
-| Tela | Desktop | Mobile |
-| --- | --- | --- |
-| Login | [desktop](docs/screenshots/01-login-desktop.png) | [mobile](docs/screenshots/01-login-mobile.png) |
-| Nutricionista: pacientes | [desktop](docs/screenshots/02-nutricionista-pacientes-desktop.png) | [mobile](docs/screenshots/02-nutricionista-pacientes-mobile.png) |
-| Paciente: painel (conteúdo de exemplo) | [desktop](docs/screenshots/03-paciente-painel-desktop.png) | [mobile](docs/screenshots/03-paciente-painel-mobile.png) |
-| Avaliação: nova | [desktop](docs/screenshots/04-avaliacao-nova-desktop.png) | [mobile](docs/screenshots/04-avaliacao-nova-mobile.png) |
-| Avaliação: histórico | [desktop](docs/screenshots/05-avaliacao-historico-desktop.png) | [mobile](docs/screenshots/05-avaliacao-historico-mobile.png) |
-| Dieta: montador | [desktop](docs/screenshots/06-dieta-montador-desktop.png) | [mobile](docs/screenshots/06-dieta-montador-mobile.png) |
-| Paciente: minha dieta | [desktop](docs/screenshots/07-paciente-dieta-desktop.png) | [mobile](docs/screenshots/07-paciente-dieta-mobile.png) |
-| Paciente: perfil | [desktop](docs/screenshots/08-paciente-perfil-desktop.png) | [mobile](docs/screenshots/08-paciente-perfil-mobile.png) |
-
-![Minha dieta (desktop)](docs/screenshots/07-paciente-dieta-desktop.png)
-![Histórico de avaliações (desktop)](docs/screenshots/05-avaliacao-historico-desktop.png)
-
-## Diagramas
+## Documentação
 
 - [Diagrama do banco de dados](docs/diagramas/banco-de-dados.md)
-- [Diagramas de atividades: vínculo com consentimento, avaliação e dieta](docs/diagramas/fluxo-de-atividades.md)
+- [Fluxos de vínculo, avaliação e dieta](docs/diagramas/fluxo-de-atividades.md)
 
-## Roadmap
+## Privacidade
 
-Acompanhado nos milestones do repositório no GitHub.
+Use só dados fictícios. Não coloque informação de saúde real no repositório nem em ambiente de demonstração. A política em `/privacidade` é um texto-base, sem revisão jurídica.
