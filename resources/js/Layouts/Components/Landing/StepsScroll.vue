@@ -2,9 +2,9 @@
 
 const passos = [
   { t: 'Avaliação', d: 'Na consulta, a nutricionista registra peso, medidas e dobras.' },
-  { t: 'Dieta', d: 'Monta as refeições e ajusta as quantidades até os totais baterem com a meta.' },
-  { t: 'Registro', d: 'O paciente marca o que comeu e a água ao longo do dia.' },
-  { t: 'Retorno', d: 'Na consulta seguinte, a nova avaliação aparece ao lado das anteriores.' },
+  { t: 'Dieta', d: 'Monta as refeições com a tabela de alimentos e vê os totais na hora.' },
+  { t: 'Dia a dia', d: 'O paciente abre o plano no celular e vê a próxima refeição.' },
+  { t: 'Retorno', d: 'Na consulta seguinte, a nova avaliação mostra o que mudou.' },
 ];
 
 </script>

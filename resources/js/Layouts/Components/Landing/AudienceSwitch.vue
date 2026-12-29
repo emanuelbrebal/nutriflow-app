@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { AnimatePresence, motion } from 'motion-v';
-import { ChartNoAxesCombined, ClipboardList, Droplet, Salad, Target, UsersRound } from 'lucide-vue-next';
+import { ChartNoAxesCombined, ClipboardList, Salad, Target, UsersRound, UtensilsCrossed } from 'lucide-vue-next';
 import { guardarNaUrl } from '@/lib/url';
 import { computed, ref, watch } from 'vue';
 
 const perfis = {
   nutri: {
     rotulo: 'Nutricionista',
-    titulo: 'Avaliação, dieta e histórico de cada paciente',
+    titulo: 'Avaliação, dieta e evolução de cada paciente',
     itens: [
-      { icon: ClipboardList, t: 'Registra peso, circunferências e dobras cutâneas (Pollock 7) e vê IMC, % de gordura, massa magra e TMB ao lado.' },
-      { icon: Salad, t: 'Monta a dieta por refeição, com substituições, e acompanha o total de calorias e macros contra a meta enquanto edita.' },
+      { icon: ClipboardList, t: 'Registra peso, circunferências e dobras (Pollock 3). IMC, % de gordura, massa magra e gasto basal saem calculados.' },
+      { icon: Salad, t: 'Monta a dieta por refeição e vê calorias e macros mudarem enquanto edita.' },
       { icon: UsersRound, t: 'Compara cada avaliação com a anterior: peso, % de gordura e massa magra.' },
     ],
     img: '/images/landing/historico-avaliacoes.webp',
@@ -18,14 +18,14 @@ const perfis = {
   },
   paciente: {
     rotulo: 'Paciente',
-    titulo: 'O dia de hoje e quanto falta para a meta',
+    titulo: 'O plano de hoje e a evolução do corpo',
     itens: [
-      { icon: Target, t: 'Calorias, proteínas, carboidratos e gorduras do dia contra a meta do protocolo.' },
-      { icon: Droplet, t: 'Água contada em copos de 250 ml.' },
-      { icon: ChartNoAxesCombined, t: 'Os últimos 7 dias em gráfico e o recado da nutricionista.' },
+      { icon: UtensilsCrossed, t: 'Refeições do dia, com horário, quantidades e a próxima em destaque.' },
+      { icon: Target, t: 'Calorias e macros de cada refeição e do dia.' },
+      { icon: ChartNoAxesCombined, t: '% de gordura, peso e massa magra em gráfico, a cada avaliação.' },
     ],
     img: '/images/landing/painel-celular.webp',
-    alt: 'Painel do paciente no celular: 1.240 de 2.000 kcal e 1,8 de 2,6 litros de água',
+    alt: 'Painel do paciente no celular: plano de 1.154 kcal e a próxima refeição',
   },
 } as const;
 type Chave = keyof typeof perfis;
@@ -44,7 +44,7 @@ function teclado(e: KeyboardEvent) {
 
 <template>
   <div>
-    <div role="tablist" aria-label="Escolha o perfil" class="inline-flex rounded-full bg-superficie p-1.5 shadow-card" @keydown="teclado">
+    <div role="tablist" aria-label="Escolha o perfil" class="inline-flex max-w-full flex-wrap rounded-[2rem] bg-superficie p-1.5 shadow-card" @keydown="teclado">
       <button
         v-for="(v, k) in perfis"
         :id="`aba-${k}`"

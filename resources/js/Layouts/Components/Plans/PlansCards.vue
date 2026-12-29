@@ -40,30 +40,20 @@ function goBack() {
   if (window.history.length > 2) {
    window.history.back();
   } else {
-    router.visit(route('dashboard')); 
+    router.visit('/');
   }
 }
 </script>
 
 <template>
-  <section class="w-full p-6 md:p-8">
+  <section class="w-full">
     
-    <header class="relative w-full text-center mb-12">
-      <Button 
-        @click.prevent="goBack" 
-        variant="outline" 
-        class="absolute left-0 top-0"
-      >
-        Voltar
-      </Button>
-
-      <h1 class="text-3xl font-bold">
-        Nossos Planos
-      </h1>
-      <p class="text-lg text-tinta-2 mt-2">
-        Escolha o plano que melhor se adapta aos seus objetivos e 
-        desbloqueie todo o potencial do Nutriflow.
-      </p>
+    <header class="mb-10 flex flex-col items-start gap-4">
+      <Button variant="outline" @click.prevent="goBack">Voltar</Button>
+      <div>
+        <h1 class="text-3xl font-bold sm:text-4xl">Planos</h1>
+        <p class="mt-2 text-lg text-tinta-2">Só demonstração: nada é cobrado.</p>
+      </div>
     </header>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">

@@ -4,10 +4,10 @@ import { ArrowLeft, ArrowRight } from 'lucide-vue-next';
 import { onMounted, ref, watch } from 'vue';
 
 const telas = [
-  { img: '/images/landing/painel-paciente.webp', titulo: 'Painel do paciente', texto: 'Calorias, macros e água do dia, e a semana em gráfico.' },
+  { img: '/images/landing/painel-paciente.webp', titulo: 'Painel do paciente', texto: 'O plano de hoje e a evolução do corpo.' },
   { img: '/images/landing/historico-avaliacoes.webp', titulo: 'Histórico de avaliações', texto: 'Cada consulta com a variação em relação à anterior.' },
-  { img: '/images/landing/montador-dieta.webp', titulo: 'Montador de dieta', texto: 'Refeições com substituições e os totais contra a meta.' },
-  { img: '/images/landing/meus-pacientes.webp', titulo: 'Meus pacientes', texto: 'Pacientes vinculados, com atalho para dieta e avaliação.' },
+  { img: '/images/landing/montador-dieta.webp', titulo: 'Montador de dieta', texto: 'Refeições e totais calculados enquanto edita.' },
+  { img: '/images/landing/meus-pacientes.webp', titulo: 'Meus pacientes', texto: 'Busca e atalhos para avaliar, ver a evolução e montar a dieta.' },
 ];
 
 const [emblaRef, emblaApi] = emblaCarouselVue({ align: 'start', loop: false, containScroll: 'trimSnaps' });
