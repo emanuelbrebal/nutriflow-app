@@ -23,6 +23,12 @@ Referências (Repo Inspo): "dashboard com coluna de KPIs em bloco de cor sólida
 
 Tipografia: Bricolage Grotesque (títulos e números grandes, utility `num`) + Figtree (texto e tabelas, `tabular-nums`). Raio: cards 16px, controles 12px; pílula só em chips e abas. Sombra suave em duas camadas (`shadow-card`), nunca sombra dura.
 
+## App
+
+- Até 1024 px: marca em cima, abas embaixo (`Shell/TabBar.vue`), sem menu escondido. Acima: barra lateral.
+- Tabela vira lista no celular; nada rola para o lado.
+- Números e datas por `lib/format.ts`; avaliações por `lib/evaluations.ts`. Peso e cintura não têm cor de melhora, porque dependem do objetivo.
+
 ## Regras
 
 - Contraste mínimo 4,5:1 em texto; foco visível em tudo (`:focus-visible`, amarelo dentro de `.on-dark`).
@@ -32,7 +38,7 @@ Tipografia: Bricolage Grotesque (títulos e números grandes, utility `num`) + F
 - Botão em carregamento mantém o rótulo e ganha o indicador (`BusyLabel`).
 - Ícones só do Lucide; nada de caractere Unicode no lugar de ícone.
 - Sem rótulo pequeno acima de título, sem fileira de números decorativos, sem grade de cards iguais com ícone + título + texto, sem vidro decorativo.
-- Texto: a língua do produto, verbo + objeto nos botões, sem frase de efeito nem promessa que o app não cumpre. Dados de demonstração vêm de `lib/demo.ts` e são declarados como fictícios.
+- Texto: a língua do produto, verbo + objeto nos botões, sem frase de efeito nem promessa que o app não cumpre. Tela logada só mostra o que está no banco; sem registro, uma frase diz quando o dado aparece.
 
 ## Revisão antes de dar como pronto
 
