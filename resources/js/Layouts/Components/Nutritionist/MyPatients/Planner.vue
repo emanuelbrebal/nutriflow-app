@@ -149,7 +149,7 @@ const totalCount = computed(() => tasks.value.length);
             
             <TableCell>
               <Badge 
-                :variant="task.priority === 'Alta' ? 'destructive' : (task.priority === 'Média' ? 'warning' : 'outline')"
+                :variant="task.priority === 'Alta' ? 'destructive' : 'outline'"
               >
                 {{ task.priority }}
               </Badge>

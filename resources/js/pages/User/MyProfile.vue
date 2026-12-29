@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PageProps } from '@inertiajs/core';
 import { useForm, Link, usePage } from '@inertiajs/vue3';
 import UserLayout from '@/Layouts/UserLayout.vue';
 import Input from '@/components/ui/input/Input.vue';
@@ -28,7 +29,7 @@ interface SelectOption {
     label: string;
 }
 
-interface PageEnums {
+interface PageEnums extends PageProps {
     linkRequests: LinkRequestItem[];
     consentTexts: { nutritionist_access: string };
     enums: {

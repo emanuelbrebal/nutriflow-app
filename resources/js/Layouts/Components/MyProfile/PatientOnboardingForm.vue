@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import BusyLabel from '@/Layouts/Components/Shell/BusyLabel.vue';
+import type { PageProps } from '@inertiajs/core';
 import { useForm, usePage } from '@inertiajs/vue3';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -27,7 +28,7 @@ interface SelectOption {
   label: string;
 }
 
-interface PageEnums {
+interface PageEnums extends PageProps {
   consentText: string;
   enums: {
     objectives: SelectOption[];
@@ -60,7 +61,7 @@ const handleFileChange = (e: Event) => {
 };
 
 const handlePhoneMask = (e: Event) => {
-  let value = e.target.value;
+  let value = (e.target as HTMLInputElement).value;
 
   value = value.replace(/\D/g, "");
 

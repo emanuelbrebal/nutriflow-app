@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { PageProps } from '@inertiajs/core';
 import { useForm, usePage } from '@inertiajs/vue3';
 import Input from '@/components/ui/input/Input.vue';
 import Label from '@/components/ui/label/Label.vue';
@@ -27,15 +28,13 @@ interface SelectOption {
     label: string;
 }
 
-interface PageEnums {
-    enums: {
-        specialty: SelectOption[];
-    }
+interface PageEnums extends PageProps {
+    enums: SelectOption[];
 }
 
 const page = usePage<PageEnums>();
 
-const options = page.props.enums || { specialty: [] };
+const options = page.props.enums || [];
 
 const form = useForm({
     name: props.user.name,
