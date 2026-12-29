@@ -6,15 +6,15 @@ import AppLayout from './AppLayout.vue';
 </script>
 
 <template>
-  <AppLayout>
-    <template #user-greeting>
-      <UserGreeting />
-    </template>
+    <AppLayout>
+        <template #user-greeting>
+            <UserGreeting />
+        </template>
 
-    <template #navigation-links>
-      <NavItem to="user.my-dashboard" label="Meu painel" :icon="LayoutDashboard" />
-      <NavItem to="user.my-diet" label="Minha dieta" :icon="UtensilsCrossed" />
-    </template>
-    <slot />
-  </AppLayout>
+        <template #navigation-links>
+            <NavItem to="user.my-dashboard" label="Meu painel" :icon="LayoutDashboard" />
+            <NavItem to="user.my-diet" label="Minha dieta" :icon="UtensilsCrossed" />
+        </template>
+        <slot />
+    </AppLayout>
 </template>
