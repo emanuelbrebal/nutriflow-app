@@ -1,0 +1,29 @@
+<script setup lang="ts">
+import UserLayout from '@/Layouts/UserLayout.vue';
+import { Head } from '@inertiajs/vue3';
+import { defineProps } from 'vue';
+
+import PatientOnboardingForm from '@/Layouts/Components/MyProfile/PatientOnboardingForm.vue';
+
+defineOptions({
+    layout: UserLayout,
+});
+
+const props = defineProps({
+    user: Object,
+});
+</script>
+
+<template>
+    <Head title="Nutriflow - Seu Dashboard">
+        <link rel="preconnect" href="https://rsms.me/" />
+        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    </Head>
+
+    <section id="main" class="flex w-full justify-center py-12">
+        <article id="left-page" class="flex w-full max-w-2xl flex-col gap-8">
+            <h1 class="text-center text-3xl font-bold">Quase lá, {{ props.user?.name }}!</h1>
+            <PatientOnboardingForm v-if="!user?.patient" />
+        </article>
+    </section>
+</template>

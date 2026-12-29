@@ -1,0 +1,52 @@
+name: linter
+
+on:
+  push:
+    branches:
+      - development
+      - main
+  pull_request:
+    branches:
+      - development
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: |
+          composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+          npm ci
+
+      - name: Pint (somente verificação)
+        run: vendor/bin/pint --test
+
+      - name: Prettier (somente verificação)
+        run: npm run format:check
+
+      # Dívida técnica pré-existente (24 erros de eslint e 17 de vue-tsc em 28/11/2026).
+      # Rodam e aparecem no log, mas não bloqueiam até serem zerados; remover `continue-on-error` depois.
+      - name: ESLint (sem correção automática)
+        run: npx eslint .
+        continue-on-error: true
+
+      - name: Type-check (vue-tsc)
+        run: npm run typecheck
+        continue-on-error: true
