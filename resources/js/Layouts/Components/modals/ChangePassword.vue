@@ -1,21 +1,27 @@
 <script setup lang="ts">
-import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-    AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import Input from '@/components/ui/input/Input.vue';
-import Label from '@/components/ui/label/Label.vue';
+import BusyLabel from '@/Layouts/Components/Shell/BusyLabel.vue';
 import { useForm } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+} from '@/components/ui/card';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { Button } from '@/components/ui/button';
+import Label from '@/components/ui/label/Label.vue';
+import Input from '@/components/ui/input/Input.vue';
 
 const form = useForm({
     current_password: '',
@@ -30,7 +36,7 @@ const handlePasswordChange = () => {
         },
         onError: () => {
             form.reset('current_password', 'password');
-        },
+        }
     });
 };
 </script>
@@ -41,63 +47,66 @@ const handlePasswordChange = () => {
             <CardTitle>Segurança da Conta</CardTitle>
         </CardHeader>
         <CardContent>
-            <p class="mb-4 text-sm text-gray-600">Deseja alterar sua senha de acesso?</p>
+            <p class="text-sm text-tinta-2 mb-4">
+                Deseja alterar sua senha de acesso?
+            </p>
 
             <AlertDialog>
                 <AlertDialogTrigger as-child>
-                    <Button variant="outline" class="w-full border-red-200 text-red-700 hover:bg-red-50 hover:text-red-800">
+                    <Button variant="outline" class="w-full border-destructive/40 text-destructive hover:bg-destructive/5 hover:text-destructive">
                         Alterar senha de acesso
                     </Button>
                 </AlertDialogTrigger>
-
+                
                 <AlertDialogContent>
                     <AlertDialogHeader>
-                        <AlertDialogTitle class="text-red-600"> Tem certeza que deseja alterar a sua senha? </AlertDialogTitle>
-
-                        <AlertDialogDescription class="text-gray-600">
+                        <AlertDialogTitle class="text-destructive">
+                            Tem certeza que deseja alterar a sua senha?
+                        </AlertDialogTitle>
+                        
+                        <AlertDialogDescription class="text-tinta-2">
                             Nossa equipe nunca entrará em contato solicitando dados sensíveis.
-                            <br />
+                            <br>
                             Ao suspeitar de algo, envie um e-mail para: suporte.nutriflow@email.com
                         </AlertDialogDescription>
                     </AlertDialogHeader>
 
-                    <div class="space-y-2 py-4">
+                    <div class="py-4 space-y-2">
                         <Label for="current_password">Senha atual</Label>
                         <Input
                             id="current_password"
                             type="password"
-                            placeholder="••••••••"
                             autocomplete="current-password"
                             v-model="form.current_password"
-                            :class="{ 'border-red-500': form.errors.current_password }"
+                            :class="{ 'border-destructive': form.errors.current_password }"
                         />
-                        <div v-if="form.errors.current_password" class="text-xs font-medium text-red-500">
+                        <div v-if="form.errors.current_password" class="text-destructive text-xs font-medium">
                             {{ form.errors.current_password }}
                         </div>
                         <Label for="password">Nova Senha</Label>
-                        <Input
-                            id="password"
-                            type="password"
-                            placeholder="••••••••"
+                        <Input 
+                            id="password" 
+                            type="password" 
                             v-model="form.password"
                             @keydown.enter.prevent="handlePasswordChange"
-                            :class="{ 'border-red-500': form.errors.password }"
+                            :class="{ 'border-destructive': form.errors.password }"
                         />
-                        <div v-if="form.errors.password" class="text-xs font-medium text-red-500">
+                        <div v-if="form.errors.password" class="text-destructive text-xs font-medium">
                             {{ form.errors.password }}
                         </div>
                     </div>
 
                     <AlertDialogFooter>
-                        <AlertDialogCancel :disabled="form.processing"> Cancelar </AlertDialogCancel>
+                        <AlertDialogCancel :disabled="form.processing">
+                            Cancelar
+                        </AlertDialogCancel>
 
-                        <AlertDialogAction
-                            @click.prevent="handlePasswordChange"
-                            class="bg-red-600 text-white hover:bg-red-700"
+                        <AlertDialogAction 
+                            @click.prevent="handlePasswordChange" 
+                            class="bg-destructive hover:bg-destructive/90 text-white"
                             :disabled="form.processing"
                         >
-                            <span v-if="form.processing">Alterando...</span>
-                            <span v-else>Sim, alterar senha</span>
+                            <BusyLabel :busy="form.processing" label="Alterar senha" />
                         </AlertDialogAction>
                     </AlertDialogFooter>
                 </AlertDialogContent>

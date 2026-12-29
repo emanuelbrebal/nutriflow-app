@@ -1,70 +1,46 @@
-<script setup>
-import UserLayout from '@/Layouts/UserLayout.vue';
-
+<script setup lang="ts">
 import { Button } from '@/components/ui/button';
-import { Head } from '@inertiajs/vue3';
+import UserLayout from '@/Layouts/UserLayout.vue';
+import { Head, usePage } from '@inertiajs/vue3';
+import { Droplet } from 'lucide-vue-next';
+import { computed } from 'vue';
 
-defineOptions({
-    layout: UserLayout,
-});
+defineOptions({ layout: UserLayout });
 
-import Achievements from '@/Layouts/Components/UserDashboard/Achievements.vue';
-import CaloriesLineChart from '@/Layouts/Components/UserDashboard/CaloriesLineChart.vue';
-import MacroLineChart from '@/Layouts/Components/UserDashboard/MacroLineChart.vue';
-import UserProgress from '@/Layouts/Components/UserDashboard/UserProgress.vue';
-import WaterLineChart from '@/Layouts/Components/UserDashboard/WaterLineChart.vue';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+const page = usePage();
+const nome = computed(() => ((page.props.auth?.user as any)?.name ?? '').split(' ')[0]);
+const dataHoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+// o back-end ainda não registra consumo, água nem peso: cada bloco fica vazio até existir dado real
+const blocos = [
+  { titulo: 'Calorias de hoje', classe: 'lg:col-span-4' },
+  { titulo: 'Proteínas', classe: 'lg:col-span-4' },
+  { titulo: 'Carboidratos', classe: 'lg:col-span-4' },
+  { titulo: 'Gorduras', classe: 'lg:col-span-4' },
+  { titulo: 'Água', classe: 'lg:col-span-4' },
+  { titulo: 'Meta de peso', classe: 'lg:col-span-4' },
+  { titulo: 'Sua semana', classe: 'lg:col-span-8' },
+  { titulo: 'Recado da nutricionista', classe: 'lg:col-span-4' },
+];
 </script>
 
 <template>
-    <Head title="Nutriflow - Seu Dashboard">
-        <link rel="preconnect" href="https://rsms.me/" />
-        <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-    </Head>
+  <Head title="Meu painel" />
 
-    <section id="main" class="mb-4 flex min-h-full w-full gap-6">
-        <article id="dashboard" class="w-full flex-col justify-between rounded border bg-white p-8 shadow">
-            <h2 class="text-xl font-bold">Bem-vindo ao seu Painel!</h2>
-            <div class="flex w-full justify-between gap-4 p-4">
-                <Button class="w-[400px] bg-green-500 text-white"> Registrar Refeições</Button>
-                <Button class="w-[400px] bg-blue-400 text-white"> Registrar Água</Button>
-            </div>
+  <div class="mx-auto flex max-w-6xl flex-col gap-6">
+    <header class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-sm font-semibold text-tinta-2 first-letter:uppercase">{{ dataHoje }}</p>
+        <h1 class="mt-1 text-3xl font-bold sm:text-4xl">Bom te ver, {{ nome || 'paciente' }}.</h1>
+      </div>
+      <Button variant="outline" disabled><Droplet aria-hidden="true" class="text-agua" /> Registrar água (em breve)</Button>
+    </header>
 
-            <!-- upper-dashboard -->
-            <section id="upper-dashboard" class="mt-8 flex w-full flex-row justify-between gap-10">
-                <!-- dividir gráficos e progressos em tabs -->
-                <Tabs default-value="macros" class="w-4/6">
-                    <TabsList>
-                        <TabsTrigger value="cals"> Calorias </TabsTrigger>
-                        <TabsTrigger value="macros"> Macronutrientes </TabsTrigger>
-                        <TabsTrigger value="water"> Água </TabsTrigger>
-                    </TabsList>
-
-                    <TabsContent value="cals">
-                        <article id="line-chart">
-                            <CaloriesLineChart />
-                        </article>
-                    </TabsContent>
-                    <TabsContent value="macros">
-                        <article id="line-chart">
-                            <MacroLineChart />
-                        </article>
-                    </TabsContent>
-                    <TabsContent value="water">
-                        <article id="line-chart">
-                            <WaterLineChart />
-                        </article>
-                    </TabsContent>
-                </Tabs>
-                <aside id="metrics" class="w-2/6">
-                    <UserProgress />
-                </aside>
-            </section>
-
-            <!-- lower-dashboard -->
-            <section id="lower-dashboard" class="mt-12 flex items-center justify-center">
-                <Achievements />
-            </section>
-        </article>
-    </section>
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <section v-for="b in blocos" :key="b.titulo" class="rounded-2xl bg-superficie p-5 shadow-card" :class="b.classe">
+        <h2 class="text-lg font-semibold">{{ b.titulo }}</h2>
+        <p class="mt-6 text-sm text-tinta-2">Sem registros ainda.</p>
+      </section>
+    </div>
+  </div>
 </template>

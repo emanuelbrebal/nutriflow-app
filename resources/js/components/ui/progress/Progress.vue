@@ -24,13 +24,13 @@ const delegatedProps = reactiveOmit(props, "class")
     v-bind="delegatedProps"
     :class="
       cn(
-        'relative h-2 w-full overflow-hidden rounded-full bg-primary/20',
+        'relative h-2.5 w-full overflow-hidden rounded-full bg-[var(--track,var(--muted))]',
         props.class,
       )
     "
   >
     <ProgressIndicator
-      class="h-full w-full flex-1 bg-primary transition-all"
+      class="h-full w-full flex-1 rounded-full bg-[var(--bar,var(--nf-menta))] transition-transform duration-500"
       :style="`transform: translateX(-${100 - (props.modelValue ?? 0)}%);`"
     />
   </ProgressRoot>

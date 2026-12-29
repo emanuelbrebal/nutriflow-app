@@ -1,20 +1,21 @@
 <script setup lang="ts">
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { useForm, usePage } from '@inertiajs/vue3';
 import Input from '@/components/ui/input/Input.vue';
 import Label from '@/components/ui/label/Label.vue';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { User } from '@/types';
-import { useForm, usePage } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
 
-import ChangePassword from '@/Layouts/Components/modals/ChangePassword.vue';
-import DeleteAccount from '@/Layouts/Components/modals/DeleteAccount.vue';
 import LinkPatientsCard from '@/Layouts/Components/MyProfile/LinkedNutritionist/LinkPatientsCard.vue';
 import ProfessionalLayout from '@/Layouts/ProfessionalLayout.vue';
+import { computed } from 'vue';
+import ChangePassword from '@/Layouts/Components/modals/ChangePassword.vue';
+import DeleteAccount from '@/Layouts/Components/modals/DeleteAccount.vue';
 
 const props = defineProps<{
-    user: User;
+    user: User
 }>();
 
 defineOptions({
@@ -29,7 +30,7 @@ interface SelectOption {
 interface PageEnums {
     enums: {
         specialty: SelectOption[];
-    };
+    }
 }
 
 const page = usePage<PageEnums>();
@@ -63,10 +64,11 @@ const submitProfileUpdate = () => {
 
 <template>
     <div class="p-4 md:p-8">
-        <h1 class="mb-6 text-3xl font-bold">Minha Conta Profissional</h1>
+        <h1 class="text-3xl font-bold mb-6">Minha Conta Profissional</h1>
 
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <main class="lg:col-span-2">
+
                 <div class="mb-6">
                     <LinkPatientsCard :user-code="user.user_code" />
                 </div>
@@ -75,43 +77,42 @@ const submitProfileUpdate = () => {
                     <Card>
                         <CardHeader>
                             <CardTitle>Informações Profissionais</CardTitle>
-                            <CardDescription> Mantenha seus dados de contato e registro profissional atualizados. </CardDescription>
+                            <CardDescription>
+                                Mantenha seus dados de contato e registro profissional atualizados.
+                            </CardDescription>
                         </CardHeader>
 
-                        <CardContent class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                            <div class="flex flex-col gap-2 md:col-span-2">
+                        <CardContent class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2 flex flex-col gap-2">
                                 <Label for="profile_picture">Foto de Perfil</Label>
-                                <input
-                                    id="profile_picture"
-                                    name="profile_picture"
-                                    type="file"
-                                    accept="image/*"
+                                <input id="profile_picture" name="profile_picture" type="file" accept="image/*"
                                     @change="handleFileChange"
-                                    class="flex h-10 w-full cursor-pointer rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:mr-4 file:rounded-md file:border-0 file:bg-green-50 file:px-2 file:py-1 file:text-sm file:font-medium file:text-green-700 placeholder:text-muted-foreground hover:file:bg-green-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-                                    :class="{ 'border-red-500': form.errors.profile_picture }"
-                                />
-                                <p v-if="form.errors.profile_picture" class="text-xs text-red-500">
+                                    class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer file:text-menta-texto file:bg-menta-claro file:rounded-md file:px-2 file:py-1 file:mr-4 hover:file:bg-menta-claro"
+                                    :class="{ 'border-destructive': form.errors.profile_picture }" />
+                                <p v-if="form.errors.profile_picture" class="text-xs text-destructive">
                                     {{ form.errors.profile_picture }}
                                 </p>
                             </div>
 
-                            <div class="flex flex-col gap-2 md:col-span-2">
+                            <div class="md:col-span-2 flex flex-col gap-2">
                                 <Label for="name">Nome Completo</Label>
                                 <Input id="name" type="text" v-model="form.name" />
-                                <div v-if="form.errors.name" class="text-sm text-red-500">
+                                <div v-if="form.errors.name" class="text-destructive text-sm">
                                     {{ form.errors.name }}
                                 </div>
                             </div>
 
                             <div class="flex flex-col gap-2">
                                 <Label for="email">E-mail (Login)</Label>
-                                <Input id="email" type="email" v-model="form.email" disabled class="cursor-not-allowed bg-gray-100 text-gray-500" />
+                                <Input id="email" type="email" v-model="form.email" disabled
+                                    class="bg-fundo text-tinta-2 cursor-not-allowed" />
                             </div>
 
                             <div class="flex flex-col gap-2">
                                 <Label for="mobile_number">Celular</Label>
-                                <Input id="mobile_number" type="tel" placeholder="(00) 00000-0000" v-model="form.mobile_number" />
-                                <div v-if="form.errors.mobile_number" class="text-sm text-red-500">
+                                <Input id="mobile_number" type="tel" placeholder="(00) 00000-0000"
+                                    v-model="form.mobile_number" />
+                                <div v-if="form.errors.mobile_number" class="text-destructive text-sm">
                                     {{ form.errors.mobile_number }}
                                 </div>
                             </div>
@@ -119,7 +120,7 @@ const submitProfileUpdate = () => {
                             <div class="flex flex-col gap-2">
                                 <Label for="crn">CRN</Label>
                                 <Input id="crn" type="text" placeholder="Digite seu registro" v-model="form.crn" />
-                                <div v-if="form.errors.crn" class="text-sm text-red-500">
+                                <div v-if="form.errors.crn" class="text-destructive text-sm">
                                     {{ form.errors.crn }}
                                 </div>
                             </div>
@@ -127,24 +128,26 @@ const submitProfileUpdate = () => {
                             <div class="flex flex-col gap-2">
                                 <Label for="specialty">Especialidade</Label>
                                 <Select v-model="form.specialty">
-                                    <SelectTrigger id="specialty" :class="{ 'border-red-500': form.errors.specialty }">
+                                    <SelectTrigger id="specialty" :class="{ 'border-destructive': form.errors.specialty }">
                                         <SelectValue placeholder="Selecione sua especialidade" />
                                     </SelectTrigger>
 
                                     <SelectContent>
-                                        <SelectItem v-for="option in options" :key="option.value" :value="String(option.value)">
+                                        <SelectItem v-for="option in options" :key="option.value"
+                                            :value="String(option.value)">
                                             {{ option.label }}
                                         </SelectItem>
                                     </SelectContent>
                                 </Select>
 
-                                <p v-if="form.errors.specialty" class="mt-1 text-xs text-red-500">
+                                <p v-if="form.errors.specialty" class="text-xs text-destructive mt-1">
                                     {{ form.errors.specialty }}
                                 </p>
                             </div>
                         </CardContent>
-                        <CardFooter class="flex justify-end border-t bg-gray-50/50 px-6 py-4">
-                            <Button type="submit" :disabled="form.processing" class="bg-green-600 text-white hover:bg-green-700">
+                        <CardFooter class="flex justify-end border-t bg-fundo px-6 py-4">
+                            <Button type="submit" :disabled="form.processing"
+                                class="bg-floresta hover:bg-floresta-2 text-white">
                                 <span v-if="form.processing">Salvando...</span>
                                 <span v-else>Salvar Alterações</span>
                             </Button>
@@ -153,7 +156,7 @@ const submitProfileUpdate = () => {
                 </form>
             </main>
 
-            <aside class="flex flex-col gap-6 lg:col-span-1">
+            <aside class="lg:col-span-1 flex flex-col gap-6">
                 <div class="mb-6">
                     <ChangePassword />
                 </div>
