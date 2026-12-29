@@ -109,7 +109,7 @@ const faq = [
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-4">
               <Button variant="accent" size="lg" as-child>
-                <Link :href="route('register.redirect')">Testar com dados de exemplo <ArrowRight aria-hidden="true" /></Link>
+                <Link :href="route('register.redirect')">Criar conta de teste <ArrowRight aria-hidden="true" /></Link>
               </Button>
               <a href="#telas" class="alvo rounded px-1 font-semibold text-white underline decoration-menta decoration-2 underline-offset-8 hover:decoration-amarelo">
                 Ver as telas
@@ -147,7 +147,7 @@ const faq = [
             <div>
               <h2 id="demo-titulo" class="text-4xl font-bold text-floresta sm:text-5xl">Teste as duas contas</h2>
               <p class="mt-4 max-w-md text-floresta">
-                Crie uma conta de nutricionista ou de paciente. As telas mostram dados de exemplo e nada é cobrado.
+                Crie uma conta de nutricionista ou de paciente. Nada é cobrado.
               </p>
             </div>
             <div class="flex flex-col gap-3">

@@ -27,48 +27,7 @@ import { Button } from '@/components/ui/button';
 import { Info, Plus } from 'lucide-vue-next';
 import Checkbox from '@/components/ui/checkbox/Checkbox.vue';
 
-const tasks = ref([
-  {
-    id: 1,
-    done: false,
-    task: 'Montar protocolo inicial',
-    patient: 'Paciente exemplo',
-    due: '20/10/2025',
-    priority: 'Alta',
-  },
-  {
-    id: 2,
-    done: false,
-    task: 'Revisar exames de sangue',
-    patient: 'Bruno Costa',
-    due: '21/10/2025',
-    priority: 'Alta',
-  },
-  {
-    id: 3,
-    done: true,
-    task: 'Fazer consulta de retorno',
-    patient: 'Carla Dias',
-    due: '19/10/2025',
-    priority: 'Média',
-  },
-  {
-    id: 4,
-    done: false,
-    task: 'Ajustar dieta (pós-avaliação)',
-    patient: 'USER001 (da sua tabela)',
-    due: '22/10/2025',
-    priority: 'Média',
-  },
-  {
-    id: 5,
-    done: false,
-    task: 'Enviar receitas novas',
-    patient: 'USER002 (da sua tabela)',
-    due: '23/10/2025',
-    priority: 'Baixa',
-  },
-]);
+const tasks = ref<{ id: number; done: boolean; task: string; patient: string; due: string; priority: string }[]>([]);
 
 const completedCount = computed(() => tasks.value.filter(t => t.done).length);
 const totalCount = computed(() => tasks.value.length);
