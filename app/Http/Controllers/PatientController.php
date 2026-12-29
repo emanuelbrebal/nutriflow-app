@@ -9,8 +9,10 @@ use App\Enums\ObjectivesEnum;
 use App\Http\Requests\CodeLinkRequest;
 use App\Http\Requests\PatientOnboardingUpdateRequest;
 use App\Models\LinkRequest;
+use App\Models\Patient;
 use App\Services\ConsentService;
 use App\Services\Diet\ProtocolService;
+use App\Services\Evaluation\EvaluationHistory;
 use App\Services\PatientService;
 use App\Services\UserService;
 use Exception;
@@ -25,51 +27,65 @@ class PatientController extends Controller
         private UserService $userService
     ) {}
 
-    public function redirectMyDashboard()
+    /** Painel: última avaliação e plano do dia, só com o que está registrado. */
+    public function redirectMyDashboard(ProtocolService $protocols, EvaluationHistory $history)
     {
-        $user = $this->userService->getAuthUser();
-        $user->load(['patient.activeProtocol.meals']);
+        $patient = $this->userService->getAuthUser()->patient;
 
         return Inertia::render('User/MyDashboard', [
-            'user' => $user,
+            'evaluations' => $history->for($patient),
+            'protocol' => $patient->linked_nutritionist ? $this->activeProtocolPayload($patient, $protocols) : null,
+            'nutritionist' => $patient->nutritionist?->user?->name,
+        ]);
+    }
+
+    /** Evolução: as avaliações do próprio paciente. */
+    public function redirectMyEvaluations(EvaluationHistory $history)
+    {
+        return Inertia::render('User/MyEvaluations', [
+            'evaluations' => $history->for($this->userService->getAuthUser()->patient),
         ]);
     }
 
     /** Protocolo ativo do paciente (rota exige vínculo com nutricionista). */
     public function redirectMyDiet(ProtocolService $protocols)
     {
-        $patient = $this->userService->getAuthUser()->patient;
+        return Inertia::render('User/MyDiet', [
+            'protocol' => $this->activeProtocolPayload($this->userService->getAuthUser()->patient, $protocols),
+        ]);
+    }
+
+    private function activeProtocolPayload(Patient $patient, ProtocolService $protocols): ?array
+    {
         $protocol = $patient->activeProtocol()->with('meals.foods')->first();
 
-        $payload = null;
-
-        if ($protocol) {
-            $totals = $protocols->totals($protocol);
-            $round = fn (array $macros) => array_map(fn ($value) => round($value, 2), $macros);
-
-            $payload = [
-                'title' => $protocol->title,
-                'start_date' => $protocol->start_date?->toDateString(),
-                'end_date' => $protocol->end_date?->toDateString(),
-                'message' => $protocol->message,
-                'totals' => $round($totals['total']),
-                'meals' => $protocol->meals->map(fn ($meal) => [
-                    'id' => $meal->id,
-                    'title' => $meal->title,
-                    'time' => substr((string) $meal->time, 0, 5),
-                    'totals' => $round($totals['meals'][$meal->id]),
-                    'foods' => $meal->foods->map(fn ($food) => [
-                        'id' => $food->id,
-                        'name' => $food->name,
-                        'quantity' => (float) $food->pivot->quantity,
-                        'unit' => $food->pivot->unit,
-                        'calories' => round((float) $food->calories * (float) $food->pivot->quantity / 100, 2),
-                    ])->values(),
-                ])->values(),
-            ];
+        if (! $protocol) {
+            return null;
         }
 
-        return Inertia::render('User/MyDiet', ['protocol' => $payload]);
+        $totals = $protocols->totals($protocol);
+        $round = fn (array $macros) => array_map(fn ($value) => round($value, 2), $macros);
+
+        return [
+            'title' => $protocol->title,
+            'start_date' => $protocol->start_date?->toDateString(),
+            'end_date' => $protocol->end_date?->toDateString(),
+            'message' => $protocol->message,
+            'totals' => $round($totals['total']),
+            'meals' => $protocol->meals->map(fn ($meal) => [
+                'id' => $meal->id,
+                'title' => $meal->title,
+                'time' => substr((string) $meal->time, 0, 5),
+                'totals' => $round($totals['meals'][$meal->id]),
+                'foods' => $meal->foods->map(fn ($food) => [
+                    'id' => $food->id,
+                    'name' => $food->name,
+                    'quantity' => (float) $food->pivot->quantity,
+                    'unit' => $food->pivot->unit,
+                    'calories' => round((float) $food->calories * (float) $food->pivot->quantity / 100, 2),
+                ])->values(),
+            ])->values(),
+        ];
     }
 
     public function redirectOnboardingForm()
