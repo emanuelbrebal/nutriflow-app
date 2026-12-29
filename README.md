@@ -11,17 +11,19 @@ Avaliação física e dieta para nutricionistas e pacientes. O nutricionista reg
 **Nutricionista**
 - Vínculo com o paciente por código. O acesso só começa depois do aceite.
 - Avaliação física com circunferências e dobras cutâneas. O app calcula IMC, % de gordura, massa magra e taxa metabólica basal.
-- Histórico de avaliações por paciente.
+- Evolução de cada paciente: gráfico e variação entre avaliações.
 - Montador de dieta com busca em uma seleção de alimentos da tabela TACO e totais de calorias e macronutrientes na hora.
 
 **Paciente**
 - Cadastro com consentimento para uso dos dados de saúde.
+- Painel com o plano do dia e a última avaliação.
 - Plano alimentar ativo, por refeição.
+- Evolução das próprias avaliações.
 - Fim do vínculo e exclusão da conta quando quiser.
 
 ## O que ainda não existe
 
-- Registro diário de refeições, água e peso. O painel do paciente aparece vazio, e a página inicial já descreve essa parte.
+- Registro diário de refeições, água e peso.
 - Planos pagos: a tela é só demonstração, sem cobrança.
 - Protocolos de dobras além do Pollock 3.
 
@@ -34,13 +36,13 @@ Avaliação física e dieta para nutricionistas e pacientes. O nutricionista reg
 | Erro de cálculo muda a avaliação | O cálculo (Pollock 3 dobras, Siri e Mifflin-St Jeor) fica numa classe sem banco nem framework, com testes próprios. |
 | Medida impossível | O servidor recusa valores fora da faixa e dobras que gerem um resultado inviável. |
 
-São 115 testes automatizados. O CI roda a suíte em PostgreSQL 16.
+São 118 testes automatizados. O CI roda a suíte em PostgreSQL 16.
 
 ## Telas
 
-| Histórico de avaliações | Meus pacientes |
+| Evolução do paciente | Meus pacientes |
 | --- | --- |
-| ![Histórico de avaliações](docs/screenshots/historico.png) | ![Lista de pacientes](docs/screenshots/pacientes.png) |
+| ![Evolução do paciente, com gráfico](docs/screenshots/historico.png) | ![Lista de pacientes](docs/screenshots/pacientes.png) |
 
 | Minha dieta, no computador | No celular |
 | --- | --- |

@@ -61,11 +61,11 @@ const submitProfileUpdate = () => {
 </script>
 
 <template>
-    <div class="p-4 md:p-8">
-        <h1 class="mb-6 text-3xl font-bold">Minha Conta Profissional</h1>
+    <div class="mx-auto max-w-6xl">
+        <h1 class="mb-6 text-3xl font-bold sm:text-4xl">Minha conta</h1>
 
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            <main class="lg:col-span-2">
+            <div class="min-w-0 lg:col-span-2">
                 <div class="mb-6">
                     <LinkPatientsCard :user-code="user.user_code" />
                 </div>
@@ -126,7 +126,7 @@ const submitProfileUpdate = () => {
                             <div class="flex flex-col gap-2">
                                 <Label for="specialty">Especialidade</Label>
                                 <Select v-model="form.specialty">
-                                    <SelectTrigger id="specialty" :class="{ 'border-destructive': form.errors.specialty }">
+                                    <SelectTrigger class="w-full" id="specialty" :class="{ 'border-destructive': form.errors.specialty }">
                                         <SelectValue placeholder="Selecione sua especialidade" />
                                     </SelectTrigger>
 
@@ -150,7 +150,7 @@ const submitProfileUpdate = () => {
                         </CardFooter>
                     </Card>
                 </form>
-            </main>
+            </div>
 
             <aside class="flex flex-col gap-6 lg:col-span-1">
                 <div class="mb-6">

@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Enums\BiologicalSexEnum;
 use App\Http\Requests\StoreEvaluationRequest;
 use App\Models\Patient;
-use App\Models\PhysicalEvaluations;
 use App\Services\Evaluation\BodyCompositionCalculator;
+use App\Services\Evaluation\EvaluationHistory;
 use App\Services\Evaluation\InvalidMeasurementException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -28,27 +28,11 @@ class EvaluationController extends Controller
     public function __construct(private BodyCompositionCalculator $calculator) {}
 
     /** Histórico de avaliações do paciente (autorização: `can:view,patient`). */
-    public function index(Patient $patient): Response
+    public function index(Patient $patient, EvaluationHistory $history): Response
     {
-        $evaluations = $patient->physicalEvaluations()
-            ->with('result')
-            ->orderByDesc('evaluation_date')
-            ->orderByDesc('id')
-            ->get()
-            ->map(fn (PhysicalEvaluations $e) => [
-                'id' => $e->id,
-                'evaluation_date' => $e->evaluation_date?->toDateString(),
-                'weight_kg' => $e->weight_kg,
-                'imc' => $e->result?->imc,
-                'body_fat_percentage' => $e->result?->body_fat_percentage,
-                'lean_mass' => $e->result?->lean_mass,
-                'basal_metabolic_rate' => $e->result?->basal_metabolic_rate,
-                'observations' => $e->observations,
-            ]);
-
         return Inertia::render('Nutritionist/EvaluationsHistory', [
             'patient' => ['id' => $patient->id, 'name' => $patient->user->name],
-            'evaluations' => $evaluations,
+            'evaluations' => $history->for($patient),
         ]);
     }
 

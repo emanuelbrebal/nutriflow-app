@@ -1,19 +1,22 @@
 <script setup lang="ts">
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import FlashMessages from '@/Layouts/Components/FlashMessages.vue';
+import type { NavLink } from '@/Layouts/Components/Shell/nav';
+import NavItem from '@/Layouts/Components/Shell/NavItem.vue';
+import TabBar from '@/Layouts/Components/Shell/TabBar.vue';
+import UserGreeting from '@/Layouts/Components/Shell/UserGreeting.vue';
 import Wordmark from '@/Layouts/Components/Shell/Wordmark.vue';
-import { Link, router, usePage } from '@inertiajs/vue3';
-import { LogOut, Menu, UserRound, X } from 'lucide-vue-next';
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { iniciais } from '@/lib/format';
+import { Link, usePage } from '@inertiajs/vue3';
+import { LogOut, UserRound } from 'lucide-vue-next';
+import { computed } from 'vue';
 import { route } from 'ziggy-js';
+
+defineProps<{ itens: NavLink[] }>();
 
 const page = usePage();
 const user = computed(() => page.props.auth.user as any);
-const initials = computed(() => (user.value?.name ?? 'NF').substring(0, 2).toUpperCase());
-
-const open = ref(false);
-const stop = router.on('navigate', () => (open.value = false));
-onBeforeUnmount(() => stop());
+const conta: NavLink = { to: 'user.my-profile', label: 'Meu perfil', curto: 'Conta', icon: UserRound };
 </script>
 
 <template>
@@ -26,32 +29,23 @@ onBeforeUnmount(() => stop());
     </a>
 
     <div class="min-h-screen bg-fundo lg:flex">
-        <!-- barra superior (até 1024px) -->
-        <header class="sticky top-0 z-40 flex items-center justify-between border-b border-linha bg-superficie/90 px-4 py-3 backdrop-blur lg:hidden">
+        <!-- celular e tablet: marca em cima, abas embaixo -->
+        <header class="flex items-center justify-between gap-3 px-4 pt-3 sm:px-6 lg:hidden">
             <Wordmark />
-            <button
+            <Link
+                :href="route('logout')"
+                method="post"
+                as="button"
                 type="button"
-                class="inline-flex size-11 press items-center justify-center rounded-lg border border-linha bg-superficie"
-                :aria-expanded="open"
-                aria-controls="menu-lateral"
-                @click="open = !open"
+                class="inline-flex min-h-11 press items-center gap-2 rounded-lg px-2 text-sm font-semibold text-tinta-2"
             >
-                <component :is="open ? X : Menu" class="size-5" aria-hidden="true" />
-                <span class="sr-only">{{ open ? 'Fechar menu' : 'Abrir menu' }}</span>
-            </button>
+                <LogOut class="size-[18px]" aria-hidden="true" /> Sair
+            </Link>
         </header>
 
-        <div v-if="open" class="fixed inset-0 z-40 bg-floresta/40 backdrop-blur-sm lg:hidden" aria-hidden="true" @click="open = false" />
-
-        <aside
-            id="menu-lateral"
-            class="fixed inset-y-0 left-0 z-50 w-72 border-r border-linha bg-superficie transition-transform duration-300 lg:static lg:w-64 lg:shrink-0 lg:translate-x-0"
-            :class="open ? 'translate-x-0' : '-translate-x-full'"
-        >
-            <div class="flex h-full flex-col overflow-y-auto overscroll-contain px-5 py-6 lg:sticky lg:top-0 lg:h-screen">
-                <div class="hidden px-2 lg:block">
-                    <Wordmark />
-                </div>
+        <aside class="hidden w-64 shrink-0 border-r border-linha bg-superficie lg:block">
+            <div class="sticky top-0 flex h-screen flex-col overflow-y-auto overscroll-contain px-5 py-6">
+                <div class="px-2"><Wordmark /></div>
 
                 <div v-if="user" class="mt-8 flex items-center gap-3 rounded-2xl bg-fundo p-3">
                     <Avatar class="size-11 shrink-0">
@@ -60,26 +54,17 @@ onBeforeUnmount(() => stop());
                             :alt="user.name"
                             class="object-cover"
                         />
-                        <AvatarFallback class="bg-floresta font-display text-sm font-bold text-white">{{ initials }}</AvatarFallback>
+                        <AvatarFallback class="bg-floresta font-display text-sm font-bold text-white">{{ iniciais(user.name) }}</AvatarFallback>
                     </Avatar>
-                    <div class="min-w-0">
-                        <slot name="user-greeting" />
-                    </div>
+                    <div class="min-w-0"><UserGreeting /></div>
                 </div>
 
                 <nav aria-label="Navegação principal" class="mt-6 flex flex-1 flex-col gap-1">
-                    <p class="px-4 pb-2 text-xs font-semibold tracking-wider text-tinta-2 uppercase">Menu</p>
-                    <slot name="navigation-links" />
+                    <NavItem v-for="i in itens" :key="i.to" :item="i" />
                 </nav>
 
                 <div class="flex flex-col gap-1 border-t border-linha pt-4">
-                    <Link
-                        :href="route('user.my-profile')"
-                        class="flex press items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-semibold text-tinta-2 hover:bg-fundo hover:text-tinta pointer-coarse:min-h-11"
-                    >
-                        <UserRound class="size-[18px]" aria-hidden="true" />
-                        Meu perfil
-                    </Link>
+                    <NavItem :item="conta" />
                     <Link
                         :href="route('logout')"
                         method="post"
@@ -94,13 +79,15 @@ onBeforeUnmount(() => stop());
             </div>
         </aside>
 
-        <div class="flex min-h-screen min-w-0 flex-1 flex-col">
-            <main id="conteudo" class="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+        <div class="flex min-w-0 flex-1 flex-col lg:min-h-screen">
+            <main id="conteudo" class="flex-1 px-4 pt-5 pb-28 sm:px-6 lg:px-10 lg:py-8">
                 <slot />
             </main>
-            <footer class="px-4 pb-6 text-xs text-tinta-2 sm:px-6 lg:px-10">
+            <footer class="hidden px-10 pb-6 text-xs text-tinta-2 lg:block">
                 © {{ new Date().getFullYear() }} NutriFlow · projeto de portfólio com dados fictícios
             </footer>
         </div>
+
+        <TabBar :itens="[...itens, conta]" />
     </div>
 </template>

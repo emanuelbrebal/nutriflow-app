@@ -44,7 +44,7 @@ const submit = () => {
             <div>
                 <Label class="mb-2 block" for="account_type">Tipo de conta</Label>
                 <Select v-model="form.account_type">
-                    <SelectTrigger id="account_type">
+                    <SelectTrigger class="w-full" id="account_type">
                         <SelectValue placeholder="Selecione seu perfil" />
                     </SelectTrigger>
                     <SelectContent>

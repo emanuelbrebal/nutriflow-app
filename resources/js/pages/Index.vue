@@ -36,13 +36,13 @@ const faq = [
     },
     {
         q: 'Com que tecnologias foi feito?',
-        a: 'Laravel 12, Inertia 2, Vue 3 com TypeScript, Tailwind 4, shadcn-vue, Unovis, Motion, NumberFlow, Embla e PostgreSQL.',
+        a: 'Laravel 12, Inertia 2, Vue 3 com TypeScript, Tailwind 4, shadcn-vue, Motion, NumberFlow, Embla e PostgreSQL.',
     },
 ];
 </script>
 
 <template>
-    <Head title="Dieta, avaliação e registro diário" />
+    <Head title="Avaliação física e dieta" />
 
     <MotionConfig reduced-motion="user">
         <div class="bg-fundo text-tinta">
@@ -91,7 +91,10 @@ const faq = [
                     />
                 </svg>
 
-                <nav aria-label="Principal" class="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+                <nav
+                    aria-label="Principal"
+                    class="relative z-10 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-8"
+                >
                     <Link href="/" class="alvo rounded-lg" aria-label="NutriFlow, início"><Wordmark tone="light" /></Link>
                     <ul class="hidden items-center gap-7 text-sm font-semibold text-neblina md:flex">
                         <li v-for="l in nav" :key="l.href">
@@ -109,9 +112,9 @@ const faq = [
                 <div
                     class="relative z-10 mx-auto grid max-w-6xl items-center gap-14 px-5 pt-10 pb-24 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-16 lg:pb-32"
                 >
-                    <div>
+                    <div class="min-w-0">
                         <h1
-                            class="font-display text-[2.6rem] leading-[1.02] font-extrabold sm:text-6xl lg:text-[4.2rem]"
+                            class="font-display text-[min(2.6rem,12.4vw)] leading-[1.02] font-extrabold sm:text-6xl lg:text-[4.2rem]"
                             aria-label="A dieta da consulta, acompanhada no dia a dia."
                         >
                             <span class="flex max-w-[12ch] flex-wrap gap-x-[0.24em]" aria-hidden="true">
@@ -129,10 +132,10 @@ const faq = [
                             </span>
                         </h1>
                         <p class="mt-6 max-w-md text-lg text-neblina">
-                            A nutricionista registra a avaliação e monta o protocolo. O paciente marca refeições e água e vê quanto falta para a meta.
+                            A nutricionista registra a avaliação e monta a dieta. O paciente vê o plano do dia e a própria evolução.
                         </p>
                         <div class="mt-8 flex flex-wrap items-center gap-4">
-                            <Button variant="accent" size="lg" as-child>
+                            <Button variant="accent" size="lg" class="h-auto min-h-11 max-w-full whitespace-normal" as-child>
                                 <Link :href="route('register.redirect')">Criar conta de teste <ArrowRight aria-hidden="true" /></Link>
                             </Button>
                             <a
@@ -171,11 +174,13 @@ const faq = [
 
                 <section id="demo" aria-labelledby="demo-titulo" class="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-8 lg:pb-28">
                     <div class="grid items-center gap-10 rounded-3xl bg-menta-claro p-7 sm:p-12 lg:grid-cols-[1.2fr_1fr]">
-                        <div>
-                            <h2 id="demo-titulo" class="text-4xl font-bold text-floresta sm:text-5xl">Teste as duas contas</h2>
+                        <div class="min-w-0">
+                            <h2 id="demo-titulo" class="text-[min(2.25rem,11vw)] leading-tight font-bold text-floresta sm:text-5xl">
+                                Teste as duas contas
+                            </h2>
                             <p class="mt-4 max-w-md text-floresta">Crie uma conta de nutricionista ou de paciente. Nada é cobrado.</p>
                         </div>
-                        <div class="flex flex-col gap-3">
+                        <div class="flex min-w-0 flex-col gap-3">
                             <Link
                                 :href="route('register.redirect')"
                                 class="group flex press items-center justify-between gap-4 rounded-2xl bg-floresta p-5 text-white hover:bg-floresta-2"
@@ -197,7 +202,7 @@ const faq = [
                                     <Smartphone class="size-6 text-menta-texto" aria-hidden="true" />
                                     <span
                                         ><span class="block font-semibold">Criar conta de paciente</span
-                                        ><span class="text-sm text-tinta-2">Painel do dia e histórico</span></span
+                                        ><span class="text-sm text-tinta-2">Plano do dia e evolução</span></span
                                     >
                                 </span>
                                 <ArrowRight class="size-5 transition-transform group-hover:translate-x-1" aria-hidden="true" />

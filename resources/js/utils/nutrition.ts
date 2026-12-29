@@ -1,3 +1,5 @@
+import { fmt } from '@/lib/format';
+
 export interface Macros {
     calories: number;
     proteins: number;
@@ -35,4 +37,15 @@ export const sumMacros = (items: Macros[]): Macros =>
         emptyMacros(),
     );
 
-export const fmtMacro = (value: number, digits = 1): string => value.toFixed(digits);
+export const fmtMacro = (value: number, digits = 1): string => fmt.dec(value, digits);
+
+/** Quanto cada macro pesa nas calorias: 4 kcal por grama de proteína e carboidrato, 9 de gordura. */
+export const macroShare = (m: Macros) => {
+    const partes = [
+        { label: 'Proteínas', gramas: m.proteins, kcal: m.proteins * 4, cor: 'var(--nf-proteina)' },
+        { label: 'Carboidratos', gramas: m.carbos, kcal: m.carbos * 4, cor: 'var(--nf-carbo)' },
+        { label: 'Gorduras', gramas: m.fats, kcal: m.fats * 9, cor: 'var(--nf-gordura)' },
+    ];
+    const total = partes.reduce((soma, p) => soma + p.kcal, 0) || 1;
+    return partes.map((p) => ({ ...p, parte: p.kcal / total }));
+};

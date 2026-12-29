@@ -156,7 +156,7 @@ const submit = () => {
                         <Field>
                             <FieldLabel for="specialty">Especialidade Principal</FieldLabel>
                             <Select v-model="form.specialty">
-                                <SelectTrigger id="specialty" :class="{ 'border-destructive': form.errors.specialty }">
+                                <SelectTrigger class="w-full" id="specialty" :class="{ 'border-destructive': form.errors.specialty }">
                                     <SelectValue placeholder="Selecione sua área…" />
                                 </SelectTrigger>
                                 <SelectContent>
